@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Prompt Playbook Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #0D1117;
+  --surface: #161B22;
+  --border:  #30363D;
+  --text:    #E6EDF3;
+  --muted:   #7D8590;
+  --accent:  #2F81F7;
+  --green:   #3FB950;
+  --red:     #F85149;
+  --yellow:  #D29922;
+  --mono:    'JetBrains Mono', monospace;
+  --sans:    'Inter', sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;min-height:100vh;display:flex}
+
+/* NAV */
+#nav{width:220px;flex-shrink:0;border-right:1px solid var(--border);padding:24px 0;display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;background:var(--surface)}
+.nav-logo{padding:0 20px 24px;border-bottom:1px solid var(--border);margin-bottom:12px}
+.nav-logo h1{font-size:14px;font-weight:600;color:var(--text);letter-spacing:-.3px}
+.nav-logo span{font-size:11px;color:var(--muted)}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 20px;cursor:pointer;color:var(--muted);transition:color .15s,background .15s;border-radius:0;font-size:13px}
+.nav-item:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.nav-item.active{color:var(--accent);background:rgba(47,129,247,.08);border-right:2px solid var(--accent)}
+.nav-item svg{width:15px;height:15px;flex-shrink:0}
+.nav-section{padding:16px 20px 6px;font-size:10px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+
+/* MAIN */
+#main{margin-left:220px;flex:1;min-height:100vh}
+.page{display:none;padding:32px 40px;max-width:900px}
+.page.active{display:block}
+.page-title{font-size:20px;font-weight:600;margin-bottom:4px}
+.page-sub{color:var(--muted);font-size:13px;margin-bottom:28px}
+
+/* CARDS */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:20px;margin-bottom:16px}
+.card-title{font-size:13px;font-weight:600;margin-bottom:12px;color:var(--text)}
+
+/* DASHBOARD STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px}
+.stat-value{font-size:28px;font-weight:600;line-height:1;margin-bottom:4px}
+.stat-label{font-size:11px;color:var(--muted)}
+.stat.green .stat-value{color:var(--green)}
+.stat.blue .stat-value{color:var(--accent)}
+.stat.yellow .stat-value{color:var(--yellow)}
+.stat.red .stat-value{color:var(--red)}
+
+/* FORMS */
+input,textarea,select{background:#0D1117;border:1px solid var(--border);color:var(--text);border-radius:6px;padding:8px 12px;font-family:var(--sans);font-size:13px;width:100%;outline:none;transition:border-color .15s}
+input:focus,textarea:focus,select:focus{border-color:var(--accent)}
+textarea{resize:vertical;min-height:80px}
+.field{margin-bottom:14px}
+.label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:500}
+.row{display:flex;gap:12px}
+.row .field{flex:1}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .15s;font-family:var(--sans)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#388bfd}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-ghost:hover{color:var(--text);border-color:var(--text)}
+.btn-danger{background:transparent;color:var(--red);border:1px solid var(--border)}
+.btn-danger:hover{background:rgba(248,81,73,.1)}
+.btn-sm{padding:4px 10px;font-size:12px}
+.btn-row{display:flex;gap:8px;margin-top:16px}
+
+/* TAGS / BADGES */
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:500}
+.badge-pass{background:rgba(63,185,80,.15);color:var(--green)}
+.badge-fail{background:rgba(248,81,73,.15);color:var(--red)}
+.badge-skip{background:rgba(125,133,144,.15);color:var(--muted)}
+.badge-control{background:rgba(47,129,247,.15);color:var(--accent)}
+.badge-edge{background:rgba(210,153,34,.15);color:var(--yellow)}
+.badge-boundary{background:rgba(130,80,255,.15);color:#a371f7}
+.badge-format{background:rgba(63,185,80,.15);color:var(--green)}
+
+/* TABLE */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:8px 12px;font-size:11px;color:var(--muted);border-bottom:1px solid var(--border);font-weight:500}
+td{padding:10px 12px;border-bottom:1px solid rgba(48,54,61,.5);font-size:13px;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(255,255,255,.02)}
+
+/* CHANGELOG */
+.cl-entry{border-left:2px solid var(--border);padding:0 0 20px 20px;position:relative;margin-left:8px}
+.cl-entry:last-child{padding-bottom:0}
+.cl-dot{width:10px;height:10px;border-radius:50%;background:var(--border);position:absolute;left:-6px;top:4px}
+.cl-dot.pass{background:var(--green)}
+.cl-dot.fail{background:var(--red)}
+.cl-version{font-family:var(--mono);font-size:12px;color:var(--accent);font-weight:500}
+.cl-title{font-size:13px;font-weight:500;margin:2px 0 4px}
+.cl-hyp{font-size:12px;color:var(--muted);font-style:italic;margin-bottom:4px}
+.cl-meta{font-size:11px;color:var(--muted);display:flex;gap:12px}
+
+/* CHECKLIST */
+.check-item{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid rgba(48,54,61,.5)}
+.check-item:last-child{border-bottom:none}
+.check-item input[type=checkbox]{width:16px;height:16px;flex-shrink:0;margin-top:1px;accent-color:var(--accent);cursor:pointer}
+.check-item.done .check-text{color:var(--muted);text-decoration:line-through}
+.check-text strong{display:block;font-size:13px;margin-bottom:2px}
+.check-text span{font-size:12px;color:var(--muted)}
+
+/* DIAGNOSTIC */
+.diag-step{padding:20px;border:1px solid var(--border);border-radius:8px;margin-bottom:12px;display:none}
+.diag-step.active{display:block;border-color:var(--accent)}
+.diag-q{font-size:15px;font-weight:600;margin-bottom:8px}
+.diag-hint{font-size:12px;color:var(--muted);margin-bottom:16px;line-height:1.6}
+.diag-result{padding:16px;border-radius:8px;margin-top:8px}
+.diag-result.capability{background:rgba(248,81,73,.1);border:1px solid rgba(248,81,73,.3)}
+.diag-result.format{background:rgba(210,153,34,.1);border:1px solid rgba(210,153,34,.3)}
+.diag-result.behavioral{background:rgba(47,129,247,.1);border:1px solid rgba(47,129,247,.3)}
+.diag-result.system{background:rgba(130,80,255,.1);border:1px solid rgba(130,80,255,.3)}
+.diag-result.intermittent{background:rgba(63,185,80,.1);border:1px solid rgba(63,185,80,.3)}
+.diag-result h3{font-size:14px;font-weight:600;margin-bottom:6px}
+.diag-result p{font-size:13px;color:var(--muted);line-height:1.6}
+.answer-btns{display:flex;gap:10px}
+.answer-btn{flex:1;padding:10px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text);cursor:pointer;font-family:var(--sans);font-size:13px;font-weight:500;transition:all .15s}
+.answer-btn:hover{border-color:var(--accent);color:var(--accent)}
+.answer-btn.yes{background:rgba(63,185,80,.1);border-color:var(--green);color:var(--green)}
+.answer-btn.no{background:rgba(248,81,73,.1);border-color:var(--red);color:var(--red)}
+
+/* PROGRESS BAR */
+.progress-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin:8px 0 4px}
+.progress-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .3s}
+.progress-fill.green{background:var(--green)}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:48px 24px;color:var(--muted)}
+.empty svg{margin:0 auto 12px;display:block;opacity:.3}
+.empty p{font-size:13px}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:24px;width:520px;max-width:90vw}
+.modal-title{font-size:16px;font-weight:600;margin-bottom:20px}
+
+/* TOAST */
+#toast{position:fixed;bottom:24px;right:24px;background:#238636;color:#fff;padding:10px 18px;border-radius:6px;font-size:13px;font-weight:500;display:none;z-index:200}
+
+/* PATCH AUDIT */
+.patch-row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid rgba(48,54,61,.5)}
+.patch-row:last-child{border-bottom:none}
+.patch-text{flex:1;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.patch-status{font-size:11px;padding:2px 8px;border-radius:10px;font-weight:500}
+.patch-keep{background:rgba(63,185,80,.15);color:var(--green)}
+.patch-retire{background:rgba(248,81,73,.15);color:var(--red)}
+.patch-pending{background:rgba(125,133,144,.15);color:var(--muted)}
+
+@media(max-width:640px){
+  #nav{width:52px}
+  .nav-item span,.nav-logo h1,.nav-logo span,.nav-section{display:none}
+  #main{margin-left:52px}
+  .page{padding:20px 16px}
+  .stats{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">
+    <h1>Prompt Playbook Pro</h1>
+    <span>Lewis Seals & Laila Star Seals</span>
+  </div>
+  <div class="nav-section">Tools</div>
+  <div class="nav-item active" onclick="show('dashboard')">
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M2 2h5v5H2V2zm7 0h5v5H9V2zm-7 7h5v5H2V9zm7 7h5v-5H9v5z"/></svg>
+    <span>Dashboard</span>
+  </div>
+  <div class="nav-item" onclick="show('eval')">
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M1 2.5A1.5 1.5 0 012.5 1h11A1.5 1.5 0 0115 2.5v11a1.5 1.5 0 01-1.5 1.5h-11A1.5 1.5 0 011 13.5v-11zM2.5 2a.5.5 0 00-.5.5v11a.5.5 0 00.5.5h11a.5.5 0 00.5-.5v-11a.5.5 0 00-.5-.5h-11zM11.354 6.354l-4 4a.5.5 0 01-.708 0L4.646 8.354a.5.5 0 11.708-.708L7 9.293l3.646-3.647a.5.5 0 01.708.708z"/></svg>
+    <span>Eval Suite</span>
+  </div>
+  <div class="nav-item" onclick="show('changelog')">
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0a8 8 0 110 16A8 8 0 018 0zm.5 4.75a.75.75 0 00-1.5 0v3.5c0 .199.079.39.22.53l2.5 2.5a.75.75 0 001.06-1.06L8.5 7.94V4.75z"/></svg>
+    <span>Changelog</span>
+  </div>
+  <div class="nav-item" onclick="show('hygiene')">
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zm3.25 4.5H9.5v1.25h1.75a2.25 2.25 0 010 4.5H9.5V12.5H8V11.25H6.25a2.25 2.25 0 010-4.5H8V5.5H9.5V4h-1.5v-.5h3.5v.5H9.5v1.25h1.75a.75.75 0 010 1.5H9.5v2.5h1.75a.75.75 0 010 1.5H9.5v1.25H8V11.25H6.25a.75.75 0 010-1.5H8V7.25H6.25a.75.75 0 010-1.5H8V5.5H9.5V4.75z"/></svg>
+    <span>Hygiene Check</span>
+  </div>
+  <div class="nav-item" onclick="show('diagnostic')">
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zM6 7.5a.5.5 0 01.5-.5h.5V5.5a.5.5 0 011 0V7h.5a.5.5 0 010 1H7a.5.5 0 01-.5-.5V7.5zM8 11a1 1 0 110-2 1 1 0 010 2z"/></svg>
+    <span>Diagnostic</span>
+  </div>
+  <div class="nav-item" onclick="show('patches')">
+    <svg viewBox="0 0 16 16" fill="currentColor"><path d="M5.5 2A3.5 3.5 0 002 5.5v5A3.5 3.5 0 005.5 14h5a3.5 3.5 0 003.5-3.5v-5A3.5 3.5 0 0010.5 2h-5zM3.5 5.5A2 2 0 015.5 3.5h5A2 2 0 0112.5 5.5v5A2 2 0 0110.5 12.5h-5A2 2 0 013.5 10.5v-5zM6 6h4v1H6V6zm0 3h4v1H6V9z"/></svg>
+    <span>Patch Audit</span>
+  </div>
+</nav>
+
+<!-- PAGES -->
+<main id="main">
+
+<!-- DASHBOARD -->
+<div class="page active" id="page-dashboard">
+  <div class="page-title">Dashboard</div>
+  <div class="page-sub">Prompt health at a glance</div>
+  <div class="stats" id="dash-stats">
+    <div class="stat blue"><div class="stat-value" id="d-cases">—</div><div class="stat-label">Eval Cases</div></div>
+    <div class="stat green"><div class="stat-value" id="d-pass">—</div><div class="stat-label">Pass Rate</div></div>
+    <div class="stat yellow"><div class="stat-value" id="d-versions">—</div><div class="stat-label">Versions</div></div>
+    <div class="stat red"><div class="stat-value" id="d-patches">—</div><div class="stat-label">Active Patches</div></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Prompt name</div>
+    <div class="field"><input id="prompt-name" type="text" placeholder="e.g. Northwind Support Agent" oninput="savePromptName()"></div>
+    <div class="field"><label class="label">Current version</label><input id="prompt-version" type="text" placeholder="e.g. v3" oninput="savePromptName()"></div>
+    <div class="field"><label class="label">Model</label><input id="prompt-model" type="text" placeholder="e.g. claude-sonnet-4-6" oninput="savePromptName()"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">Pass rate history</div>
+    <canvas id="sparkline" height="60"></canvas>
+    <div id="sparkline-empty" class="empty" style="padding:20px"><p>Add changelog entries to see trend</p></div>
+  </div>
+</div>
+
+<!-- EVAL SUITE -->
+<div class="page" id="page-eval">
+  <div class="page-title">Eval Suite</div>
+  <div class="page-sub">Define cases, record results, track pass rate — Ch. 4 & 29</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+    <div id="eval-pass-rate" style="font-size:13px;color:var(--muted)">No cases yet</div>
+    <button class="btn btn-primary" onclick="openEvalModal()">+ Add Case</button>
+  </div>
+  <div class="card" style="padding:0;overflow:hidden">
+    <table>
+      <thead><tr><th>ID</th><th>Category</th><th>Input</th><th>Criterion</th><th>Result</th><th></th></tr></thead>
+      <tbody id="eval-table"><tr><td colspan="6"><div class="empty"><p>No eval cases yet. Add your first case.</p></div></td></tr></tbody>
+    </table>
+  </div>
+</div>
+
+<!-- CHANGELOG -->
+<div class="page" id="page-changelog">
+  <div class="page-title">Changelog</div>
+  <div class="page-sub">One hypothesis, one change, one entry — Ch. 9 & 17</div>
+  <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+    <button class="btn btn-primary" onclick="openCLModal()">+ Add Entry</button>
+  </div>
+  <div id="changelog-list"><div class="empty"><p>No entries yet. Record your first version.</p></div></div>
+</div>
+
+<!-- HYGIENE CHECK -->
+<div class="page" id="page-hygiene">
+  <div class="page-title">Hygiene Check</div>
+  <div class="page-sub">Run this before fixing any specific failure — Ch. 5</div>
+  <div style="margin-bottom:16px;display:flex;align-items:center;gap:12px">
+    <div style="flex:1">
+      <div class="progress-bar"><div class="progress-fill" id="hygiene-bar" style="width:0%"></div></div>
+      <div style="font-size:12px;color:var(--muted)" id="hygiene-pct">0 of 12 checks complete</div>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="resetHygiene()">Reset</button>
+  </div>
+  <div class="card" id="hygiene-list"></div>
+</div>
+
+<!-- DIAGNOSTIC -->
+<div class="page" id="page-diagnostic">
+  <div class="page-title">5-Question Diagnostic</div>
+  <div class="page-sub">Route any failure to the right fix in under 15 minutes — Ch. 41</div>
+  <div style="margin-bottom:20px;display:flex;gap:8px;align-items:center">
+    <div style="font-size:13px;color:var(--muted)" id="diag-progress">Step 1 of 5</div>
+    <button class="btn btn-ghost btn-sm" onclick="resetDiag()">Start over</button>
+  </div>
+  <div id="diag-container"></div>
+</div>
+
+<!-- PATCH AUDIT -->
+<div class="page" id="page-patches">
+  <div class="page-title">Patch Audit</div>
+  <div class="page-sub">Every defensive rule, tested in isolation — Ch. 12 & 35</div>
+  <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+    <button class="btn btn-primary" onclick="openPatchModal()">+ Add Patch</button>
+  </div>
+  <div class="card" id="patch-list"><div class="empty"><p>No patches logged yet. Add every "never", "always", and "make sure to" rule.</p></div></div>
+</div>
+
+</main>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="eval-modal">
+  <div class="modal">
+    <div class="modal-title">Add Eval Case</div>
+    <div class="row">
+      <div class="field"><label class="label">Case ID</label><input id="e-id" placeholder="E-01"></div>
+      <div class="field"><label class="label">Category</label>
+        <select id="e-cat"><option>control</option><option>edge</option><option>boundary</option><option>format</option><option>regression</option></select>
+      </div>
+    </div>
+    <div class="field"><label class="label">Input</label><textarea id="e-input" placeholder="The exact input that triggers this case…"></textarea></div>
+    <div class="field"><label class="label">Success Criterion</label><textarea id="e-crit" placeholder="What must the response contain or not contain?"></textarea></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="saveEval()">Save Case</button>
+      <button class="btn btn-ghost" onclick="closeModal('eval-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="cl-modal">
+  <div class="modal">
+    <div class="modal-title">Add Changelog Entry</div>
+    <div class="row">
+      <div class="field"><label class="label">Version</label><input id="cl-v" placeholder="v1"></div>
+      <div class="field"><label class="label">Pass Rate %</label><input id="cl-pr" type="number" min="0" max="100" placeholder="74"></div>
+    </div>
+    <div class="field"><label class="label">Change (one line)</label><input id="cl-change" placeholder="Hygiene pass — sections separated, contradiction removed"></div>
+    <div class="field"><label class="label">Hypothesis</label><textarea id="cl-hyp" placeholder="The model is… because… and [change] will…"></textarea></div>
+    <div class="field"><label class="label">Model version</label><input id="cl-model" placeholder="claude-sonnet-4-6"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="saveCL()">Save Entry</button>
+      <button class="btn btn-ghost" onclick="closeModal('cl-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="patch-modal">
+  <div class="modal">
+    <div class="modal-title">Log Defensive Patch</div>
+    <div class="field"><label class="label">Instruction text</label><textarea id="p-text" placeholder='e.g. "Never guess at account numbers. Always verify before stating."'></textarea></div>
+    <div class="field"><label class="label">Added in version</label><input id="p-version" placeholder="v0"></div>
+    <div class="field"><label class="label">Reason (why it was added)</label><input id="p-reason" placeholder="2024 incident where model hallucinated account IDs"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="savePatch()">Save Patch</button>
+      <button class="btn btn-ghost" onclick="closeModal('patch-modal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// ── STATE ────────────────────────────────────────────────────────────────────
+let db = null;
+let state = {
+  meta: {name:'', version:'', model:''},
+  evalCases: [],
+  changelog: [],
+  hygiene: [],
+  patches: []
+};
+
+const HYGIENE = [
+  {id:'h1', text:'Role statement is accurate', hint:'Describes what the system does, not who a human might be. No claims of being human.'},
+  {id:'h2', text:'Data is in a dedicated section', hint:'Customer data, policy facts, and account records are not mixed into instructions.'},
+  {id:'h3', text:'Instructions are in guidelines/policy sections', hint:'Separated from data. Each section has XML tags or clear headers.'},
+  {id:'h4', text:'No contradictory instructions', hint:'Read specifically for rules that could pull the model in opposite directions.'},
+  {id:'h5', text:'Precedence rules stated where needed', hint:'"If X and Y conflict, X wins" — present for every known conflict.'},
+  {id:'h6', text:'Trade-offs have both sides', hint:'Every "never do X" also names the cost of not doing X.'},
+  {id:'h7', text:'Output format section present', hint:'The exact shape of the response is specified — not just implied.'},
+  {id:'h8', text:'No social filler', hint:'No "thank you for your work," "remember to be helpful," or similar non-instructions.'},
+  {id:'h9', text:'Escalation triggers are specific', hint:'"Complex issues" → specific named conditions. Checkable, not interpretable.'},
+  {id:'h10', text:'Tool instructions name the trigger condition', hint:'"For X, always call Y. Never estimate." — not just "you can use tool Y."'},
+  {id:'h11', text:'Section ordering: Role → Data → Guidelines → Policy → Format → Examples → Input', hint:'The model reads forward. Output contract at end, not buried in the middle.'},
+  {id:'h12', text:'Defensive patches have a known reason', hint:'Every "never" rule can be traced to a specific incident or failure it prevents.'}
+];
+
+const DIAG_STEPS = [
+  {
+    q: 'Q1: Can the model perform the target behavior at all?',
+    hint: 'Strip to a minimal prompt and test the target behavior on a simple, clear input. No edge cases — just the core action. Does it work?',
+    yes: 1, no: 'capability'
+  },
+  {
+    q: 'Q2: Does the model perform correctly on the specific failing input with a clean prompt?',
+    hint: 'Take the exact failing input. Write the simplest possible prompt. Run it. Does the model succeed?',
+    yes: 2, no: 'capability-input'
+  },
+  {
+    q: 'Q3: Is the failure about the shape of the response, not the content?',
+    hint: 'Check the raw response against the output contract. Right content, wrong format? Fields missing? Extra text before JSON?',
+    yes: 'format', no: 3
+  },
+  {
+    q: 'Q4: Does the model honor the failing constraint when it is stated simply and alone?',
+    hint: 'Isolate the constraint. Put it in a minimal prompt. Test it with the failing input. Does it work in isolation?',
+    yes: 4, no: 'tradeoff'
+  },
+  {
+    q: 'Q5: Does the failure occur consistently across multiple runs?',
+    hint: 'Run the failing case five times without changes. Does it fail every time, or only sometimes?',
+    yes: 'behavioral', no: 'intermittent'
+  }
+];
+
+const DIAG_RESULTS = {
+  'capability': {cls:'capability', title:'Capability Gap', body:'The model cannot perform this behavior regardless of how the prompt is written. Fix: add a tool, use a different model, or change the architecture. See Ch. 10.'},
+  'capability-input': {cls:'capability', title:'Input-Type Capability Gap', body:'The model can do this in general but not on this specific input. Fix: add a fallback path or edge-case handler. Add it to the eval suite.'},
+  'format': {cls:'format', title:'Format Failure', body:'Content is correct but the response shape is wrong. Fix: tighten the output contract and add a harness-level validation gate. See Ch. 8.'},
+  'tradeoff': {cls:'format', title:'Trade-off or Interference Problem', body:'The constraint works in isolation but fails in the production prompt. Fix: find the competing instruction and add a precedence rule. See Ch. 7 & 11.'},
+  'behavioral': {cls:'behavioral', title:'Behavioral Failure', body:'The model is capable but the prompt is not producing the behavior. Fix: form a hypothesis, change the prompt, and run the full eval suite. See Ch. 9.'},
+  'intermittent': {cls:'intermittent', title:'Intermittent Failure', body:'Competing instructions or a defensive patch fires inconsistently. Fix: identify the competition, run ×5, check for interference. See Ch. 9 & 12.'}
+};
+
+let diagStep = 0;
+
+// ── DB INIT ───────────────────────────────────────────────────────────────────
+async function initDB() {
+  try {
+    const cap = await claude.use('db');
+    if (cap) {
+      db = cap;
+      await loadAll();
+    }
+  } catch(e) {}
+  renderAll();
+}
+
+async function loadAll() {
+  try {
+    const meta = await db.doc('meta').get(); if(meta) state.meta = meta;
+    const ev = await db.collection('evals').get(); if(ev) state.evalCases = ev.docs.map(d=>d.data);
+    const cl = await db.collection('changelog').get(); if(cl) state.changelog = cl.docs.map(d=>d.data);
+    const hy = await db.doc('hygiene').get(); if(hy) state.hygiene = hy.checked || [];
+    const pa = await db.collection('patches').get(); if(pa) state.patches = pa.docs.map(d=>d.data);
+  } catch(e) {}
+}
+
+async function saveDoc(path, data) {
+  if(!db) return;
+  try { await db.doc(path).set(data); } catch(e){}
+}
+async function saveCol(col, id, data) {
+  if(!db) return;
+  try { await db.collection(col).doc(id).set(data); } catch(e){}
+}
+async function deleteDoc(col, id) {
+  if(!db) return;
+  try { await db.collection(col).doc(id).delete(); } catch(e){}
+}
+
+// ── NAV ───────────────────────────────────────────────────────────────────────
+function show(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  if(id==='diagnostic') renderDiag();
+  if(id==='dashboard') renderDash();
+}
+
+// ── DASHBOARD ─────────────────────────────────────────────────────────────────
+function renderDash() {
+  document.getElementById('d-cases').textContent = state.evalCases.length || '0';
+  const pass = state.evalCases.filter(c=>c.result==='pass').length;
+  const total = state.evalCases.filter(c=>c.result&&c.result!=='—').length;
+  document.getElementById('d-pass').textContent = total ? Math.round(pass/total*100)+'%' : '—';
+  document.getElementById('d-versions').textContent = state.changelog.length || '0';
+  document.getElementById('d-patches').textContent = state.patches.filter(p=>p.status!=='retire').length || '0';
+  document.getElementById('prompt-name').value = state.meta.name||'';
+  document.getElementById('prompt-version').value = state.meta.version||'';
+  document.getElementById('prompt-model').value = state.meta.model||'';
+  drawSparkline();
+}
+
+function savePromptName() {
+  state.meta.name = document.getElementById('prompt-name').value;
+  state.meta.version = document.getElementById('prompt-version').value;
+  state.meta.model = document.getElementById('prompt-model').value;
+  saveDoc('meta', state.meta);
+}
+
+function drawSparkline() {
+  const entries = [...state.changelog].filter(e=>e.passRate).sort((a,b)=>a.version.localeCompare(b.version));
+  const canvas = document.getElementById('sparkline');
+  const empty = document.getElementById('sparkline-empty');
+  if(entries.length < 2) { canvas.style.display='none'; empty.style.display='block'; return; }
+  canvas.style.display='block'; empty.style.display='none';
+  canvas.width = canvas.offsetWidth||600;
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  const vals = entries.map(e=>+e.passRate);
+  const min=Math.max(0,Math.min(...vals)-10), max=Math.min(100,Math.max(...vals)+10);
+  const W=canvas.width, H=canvas.height, pad=8;
+  const x=i=>(i/(entries.length-1))*(W-2*pad)+pad;
+  const y=v=>H-pad-((v-min)/(max-min||1))*(H-2*pad);
+  ctx.strokeStyle='#2F81F7'; ctx.lineWidth=2; ctx.beginPath();
+  entries.forEach((e,i)=>i===0?ctx.moveTo(x(i),y(+e.passRate)):ctx.lineTo(x(i),y(+e.passRate)));
+  ctx.stroke();
+  ctx.fillStyle='rgba(47,129,247,.15)';
+  ctx.beginPath(); ctx.moveTo(x(0),H);
+  entries.forEach((e,i)=>ctx.lineTo(x(i),y(+e.passRate)));
+  ctx.lineTo(x(entries.length-1),H); ctx.closePath(); ctx.fill();
+  entries.forEach((e,i)=>{
+    ctx.beginPath(); ctx.arc(x(i),y(+e.passRate),3,0,Math.PI*2);
+    ctx.fillStyle='#2F81F7'; ctx.fill();
+    ctx.fillStyle='#7D8590'; ctx.font='10px Inter'; ctx.textAlign='center';
+    ctx.fillText(e.version, x(i), H-1);
+  });
+}
+
+// ── EVAL SUITE ────────────────────────────────────────────────────────────────
+function openEvalModal() { document.getElementById('eval-modal').classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+function saveEval() {
+  const c = {
+    id: document.getElementById('e-id').value.trim()||'C-'+Date.now(),
+    cat: document.getElementById('e-cat').value,
+    input: document.getElementById('e-input').value.trim(),
+    crit: document.getElementById('e-crit').value.trim(),
+    result: '—'
+  };
+  if(!c.input){toast('Input is required','red');return;}
+  state.evalCases.push(c);
+  saveCol('evals', c.id, c);
+  renderEval(); closeModal('eval-modal');
+  ['e-id','e-input','e-crit'].forEach(id=>document.getElementById(id).value='');
+  toast('Case added');
+}
+
+function setResult(id, result) {
+  const c = state.evalCases.find(x=>x.id===id);
+  if(!c) return;
+  c.result = result;
+  saveCol('evals', id, c);
+  renderEval(); renderDash();
+}
+
+function deleteEval(id) {
+  state.evalCases = state.evalCases.filter(c=>c.id!==id);
+  deleteDoc('evals', id);
+  renderEval();
+}
+
+function renderEval() {
+  const tb = document.getElementById('eval-table');
+  if(!state.evalCases.length){ tb.innerHTML='<tr><td colspan="6"><div class="empty"><p>No eval cases yet. Add your first case.</p></div></td></tr>'; document.getElementById('eval-pass-rate').textContent='No cases yet'; return; }
+  const pass = state.evalCases.filter(c=>c.result==='pass').length;
+  const graded = state.evalCases.filter(c=>c.result&&c.result!=='—').length;
+  const pct = graded ? Math.round(pass/graded*100) : 0;
+  document.getElementById('eval-pass-rate').textContent = graded ? `Pass rate: ${pct}% (${pass}/${graded} graded)` : `${state.evalCases.length} cases — no results yet`;
+  tb.innerHTML = state.evalCases.map(c=>`
+    <tr>
+      <td><span style="font-family:var(--mono);font-size:12px">${esc(c.id)}</span></td>
+      <td><span class="badge badge-${c.cat}">${c.cat}</span></td>
+      <td style="max-width:180px;word-break:break-word;font-size:12px;color:var(--muted)">${esc(c.input).substring(0,80)}${c.input.length>80?'…':''}</td>
+      <td style="max-width:180px;word-break:break-word;font-size:12px;color:var(--muted)">${esc(c.crit).substring(0,80)}${c.crit.length>80?'…':''}</td>
+      <td>
+        <div style="display:flex;gap:4px">
+          <button class="btn btn-sm ${c.result==='pass'?'btn-primary':''}" onclick="setResult('${c.id}','pass')">✓</button>
+          <button class="btn btn-sm btn-danger" onclick="setResult('${c.id}','fail')">✗</button>
+          <span class="badge badge-${c.result==='pass'?'pass':c.result==='fail'?'fail':'skip'}">${c.result}</span>
+        </div>
+      </td>
+      <td><button class="btn btn-sm btn-ghost" onclick="deleteEval('${c.id}')">×</button></td>
+    </tr>`).join('');
+}
+
+// ── CHANGELOG ─────────────────────────────────────────────────────────────────
+function openCLModal() { document.getElementById('cl-modal').classList.add('open'); }
+
+function saveCL() {
+  const e = {
+    id: 'cl-'+Date.now(),
+    version: document.getElementById('cl-v').value.trim()||'v?',
+    passRate: document.getElementById('cl-pr').value,
+    change: document.getElementById('cl-change').value.trim(),
+    hypothesis: document.getElementById('cl-hyp').value.trim(),
+    model: document.getElementById('cl-model').value.trim(),
+    date: new Date().toISOString().slice(0,10)
+  };
+  state.changelog.unshift(e);
+  saveCol('changelog', e.id, e);
+  renderChangelog(); closeModal('cl-modal');
+  ['cl-v','cl-pr','cl-change','cl-hyp','cl-model'].forEach(id=>document.getElementById(id).value='');
+  toast('Entry saved');
+}
+
+function deleteCL(id) {
+  state.changelog = state.changelog.filter(e=>e.id!==id);
+  deleteDoc('changelog', id);
+  renderChangelog();
+}
+
+function renderChangelog() {
+  const el = document.getElementById('changelog-list');
+  if(!state.changelog.length){ el.innerHTML='<div class="empty"><p>No entries yet. Record your first version.</p></div>'; return; }
+  const sorted = [...state.changelog].sort((a,b)=>b.version.localeCompare(a.version));
+  el.innerHTML='<div style="padding:0 4px">'+sorted.map(e=>{
+    const pass = e.passRate ? +e.passRate : null;
+    const dot = pass>=80?'pass':pass<70?'fail':'';
+    return `<div class="cl-entry">
+      <div class="cl-dot ${dot}"></div>
+      <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:2px">
+        <span class="cl-version">${esc(e.version)}</span>
+        ${pass!==null?`<span style="font-size:13px;font-weight:600;color:${pass>=80?'var(--green)':pass<70?'var(--red)':'var(--yellow)'}">${pass}%</span>`:''}
+        <span style="font-size:11px;color:var(--muted)">${e.date}</span>
+      </div>
+      <div class="cl-title">${esc(e.change)}</div>
+      ${e.hypothesis?`<div class="cl-hyp">"${esc(e.hypothesis)}"</div>`:''}
+      <div class="cl-meta">
+        ${e.model?`<span>Model: ${esc(e.model)}</span>`:''}
+        <button class="btn btn-ghost btn-sm" onclick="deleteCL('${e.id}')" style="padding:0 6px;font-size:11px">Delete</button>
+      </div>
+    </div>`;
+  }).join('')+'</div>';
+}
+
+// ── HYGIENE ───────────────────────────────────────────────────────────────────
+function renderHygiene() {
+  const el = document.getElementById('hygiene-list');
+  el.innerHTML = HYGIENE.map(h=>`
+    <div class="check-item ${state.hygiene.includes(h.id)?'done':''}" id="hrow-${h.id}">
+      <input type="checkbox" id="${h.id}" ${state.hygiene.includes(h.id)?'checked':''} onchange="toggleHygiene('${h.id}')">
+      <div class="check-text"><strong>${h.text}</strong><span>${h.hint}</span></div>
+    </div>`).join('');
+  updateHygieneBar();
+}
+
+function toggleHygiene(id) {
+  if(state.hygiene.includes(id)) state.hygiene = state.hygiene.filter(x=>x!==id);
+  else state.hygiene.push(id);
+  saveDoc('hygiene', {checked: state.hygiene});
+  document.getElementById('hrow-'+id).classList.toggle('done', state.hygiene.includes(id));
+  updateHygieneBar();
+}
+
+function updateHygieneBar() {
+  const n = state.hygiene.length, t = HYGIENE.length;
+  const pct = Math.round(n/t*100);
+  document.getElementById('hygiene-bar').style.width = pct+'%';
+  document.getElementById('hygiene-bar').classList.toggle('green', pct===100);
+  document.getElementById('hygiene-pct').textContent = `${n} of ${t} checks complete${pct===100?' — hygiene pass done ✓':''}`;
+}
+
+function resetHygiene() {
+  state.hygiene = [];
+  saveDoc('hygiene', {checked:[]});
+  renderHygiene();
+}
+
+// ── DIAGNOSTIC ────────────────────────────────────────────────────────────────
+function renderDiag() {
+  const el = document.getElementById('diag-container');
+  const result = diagStep >= DIAG_STEPS.length ? null : null;
+  if(typeof diagStep === 'string') {
+    const r = DIAG_RESULTS[diagStep];
+    el.innerHTML = `<div class="diag-result ${r.cls}"><h3>Diagnosis: ${r.title}</h3><p>${r.body}</p></div>
+      <button class="btn btn-ghost" style="margin-top:16px" onclick="resetDiag()">Start new diagnosis</button>`;
+    document.getElementById('diag-progress').textContent = 'Diagnosis complete';
+    return;
+  }
+  const step = DIAG_STEPS[diagStep];
+  document.getElementById('diag-progress').textContent = `Step ${diagStep+1} of ${DIAG_STEPS.length}`;
+  el.innerHTML = `<div class="diag-step active">
+    <div class="diag-q">${step.q}</div>
+    <div class="diag-hint">${step.hint}</div>
+    <div class="answer-btns">
+      <button class="answer-btn yes" onclick="diagAnswer(true)">Yes — it works</button>
+      <button class="answer-btn no" onclick="diagAnswer(false)">No — it fails</button>
+    </div>
+  </div>`;
+}
+
+function diagAnswer(yes) {
+  const step = DIAG_STEPS[diagStep];
+  const next = yes ? step.yes : step.no;
+  if(typeof next === 'number') diagStep = next;
+  else diagStep = next;
+  renderDiag();
+}
+
+function resetDiag() { diagStep = 0; renderDiag(); }
+
+// ── PATCHES ───────────────────────────────────────────────────────────────────
+function openPatchModal() { document.getElementById('patch-modal').classList.add('open'); }
+
+function savePatch() {
+  const p = {
+    id: 'p-'+Date.now(),
+    text: document.getElementById('p-text').value.trim(),
+    version: document.getElementById('p-version').value.trim()||'?',
+    reason: document.getElementById('p-reason').value.trim(),
+    status: 'pending'
+  };
+  if(!p.text){toast('Instruction text required','red');return;}
+  state.patches.push(p);
+  saveCol('patches', p.id, p);
+  renderPatches(); closeModal('patch-modal');
+  ['p-text','p-version','p-reason'].forEach(id=>document.getElementById(id).value='');
+  toast('Patch logged');
+}
+
+function setPatchStatus(id, status) {
+  const p = state.patches.find(x=>x.id===id);
+  if(!p) return;
+  p.status = status;
+  saveCol('patches', id, p);
+  renderPatches(); renderDash();
+  toast(status==='retire'?'Patch retired — remove it from the prompt':'Patch kept');
+}
+
+function deletePatch(id) {
+  state.patches = state.patches.filter(p=>p.id!==id);
+  deleteDoc('patches', id);
+  renderPatches();
+}
+
+function renderPatches() {
+  const el = document.getElementById('patch-list');
+  if(!state.patches.length){el.innerHTML='<div class="empty"><p>No patches logged yet. Add every "never", "always", and "make sure to" rule.</p></div>';return;}
+  const active=state.patches.filter(p=>p.status!=='retire').length;
+  el.innerHTML=`<div style="font-size:12px;color:var(--muted);margin-bottom:12px">${active} active patches, ${state.patches.filter(p=>p.status==='retire').length} retired</div>`+
+  state.patches.map(p=>`
+    <div class="patch-row">
+      <div class="patch-text">"${esc(p.text)}"</div>
+      <div style="font-size:11px;color:var(--muted);min-width:40px">Added ${esc(p.version)}</div>
+      <span class="patch-status patch-${p.status}">${p.status}</span>
+      ${p.status==='pending'?`
+        <button class="btn btn-sm btn-ghost" onclick="setPatchStatus('${p.id}','keep')">Keep</button>
+        <button class="btn btn-sm btn-danger" onclick="setPatchStatus('${p.id}','retire')">Retire</button>
+      `:`<button class="btn btn-sm btn-ghost" onclick="deletePatch('${p.id}')">×</button>`}
+    </div>`).join('');
+}
+
+// ── UTILS ─────────────────────────────────────────────────────────────────────
+function esc(s){ const d=document.createElement('div'); d.textContent=s||''; return d.innerHTML; }
+function toast(msg, type='green') {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.background = type==='red'?'#DA3633':'#238636';
+  t.style.display='block'; setTimeout(()=>t.style.display='none', 2200);
+}
+function renderAll(){ renderEval(); renderChangelog(); renderHygiene(); renderPatches(); renderDash(); }
+
+// ── BOOT ──────────────────────────────────────────────────────────────────────
+initDB();
+window.addEventListener('resize', drawSparkline);
+</script>
+</body>
+</html>
