@@ -35,3 +35,8 @@ Acceptance: no system Python contamination; exact provenance; PyTorch absent in 
 ## Additional installer boundary
 
 The pinned Linux/macOS service installer defaults systemd/launchd to 127.0.0.1:8888. A 0.0.0.0 LAN bind is an explicit environment override. The installer can attempt to install bubblewrap; if bwrap is absent or cannot create a namespace, tool execution is described as having software safeguards rather than an OS sandbox. Do not treat this fallback as OS isolation. This validation work order does not authorize installer execution, package installation, driver changes or model downloads.
+
+
+## Docker-specific safety gate
+
+The pinned Studio Dockerfile runs services as root, exposes Studio/Jupyter ports and can print generated credentials to logs. If Docker is selected later, require explicit loopback-only port bindings, user-supplied secrets or protected generated-secret handling, and no SSH port publishing by default. Do not copy the upstream sample port mappings unchanged. Docker build/run is not authorized by this work order.
