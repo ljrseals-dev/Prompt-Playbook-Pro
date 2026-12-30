@@ -35,10 +35,12 @@ The implementation commits and GitHub operations in this work session were perfo
 
 ## Performance and reference-data update — 2026-12-30
 
-- Lux PR #6 is open as a draft: https://github.com/ljrseals-dev/Lux/pull/6.
+- Lux PR #6 was merged by `ljrseals-dev` as `f106aa4f564d843c91e5f28b442f45e6d5e0f554`.
+- Lux PR #7 is open as a draft evidence-only follow-up: https://github.com/ljrseals-dev/Lux/pull/7.
 - Benchmark workflow run #17 / `52747278291` compared M2 commit `148b2ec9b13b313766d4d11fcf7466f0a64eb91e` with candidate commit `d6f366b5c9d306df6c5e1ec79d1176bb537a4249` on the same Ubuntu 22.04.5 / Python 3.12.16 runner.
-- Import median improved from 48.115 ms to 16.328 ms; XYZ integration from 0.1201 ms to 0.0779 ms. Unique-spectrum CCT and full-analysis calls remain slower than M2; no overall speedup claim is made.
+- Two benchmark runs (#17 and #18) are recorded. Import and XYZ integration are consistently faster; repeated CCT/Duv is near parity to faster. Unique-spectrum CCT/full analysis and CMF evaluation remain slower than M2; no overall speedup claim is made.
 - CI run #140 / `52747314505`: 100 tests passed on Python 3.8, 3.12 and 3.13.
+- After PR #5/#6 merges, main CI run #146 / `52747582108`: 100 tests passed on Python 3.8, 3.12 and 3.13.
 - Official CIE 1931 2-degree dataset identified: DOI `10.25039/CIE.DS.xvudnb9b`, CIE 018:2019 Table 6, 360–830 nm at 1 nm, CC BY-SA 4.0, publisher-declared SHA-256 `fa663e3535a7e0763a745993a1f0a192eb0275ac46ad2d1befd7626841e713c1`.
 - A user-invoked fetcher verifies publisher metadata and checksums; no dataset was downloaded or bundled in this execution.
 - Independent falsification remains NOT RUN. Human acceptance of the remaining scientific gates remains outstanding.
