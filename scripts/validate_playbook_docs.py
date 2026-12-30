@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     json_files = sorted((ROOT / "prompts").rglob("work-order.json"))
     if not json_files:
-        print("No prompt work-order JSON files in this documentation-only change; JSON check skipped")
+        print("No prompt work-order JSON files in this change; JSON checks skipped")
     for path in json_files:
         data = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(data, dict):
