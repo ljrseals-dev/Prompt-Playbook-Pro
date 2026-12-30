@@ -201,7 +201,12 @@
     "security_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/27",
     "security_branch": "5sh/minicpm-o55-security-mainline-027",
     "runtime_build_artifact_sha256": "4863a57e1f84f2eea171283613d25f665acbbf8c58e734ce08dbb19f18361bc1",
-    "container_unshare_result": "BLOCKED — Operation not permitted"
+    "container_unshare_result": "BLOCKED — Operation not permitted",
+    "prompt_playbook_pr": "https://github.com/ljrseals-dev/Prompt-Playbook-Pro/pull/5",
+    "prompt_playbook_branch": "feat/5sh-mainline-playbook-003",
+    "hearings_security_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/27",
+    "hearings_security_test_run": 52704574692,
+    "hearings_security_test_count": 96
   },
   "corpus": {
     "status": "TESTED — WITH RECORDED RESULTS",
@@ -260,6 +265,6 @@
     ],
     "actual_unshare_execution": "BLOCKED — /usr/bin/unshare exists, but `unshare --net --fork -- true` failed: Operation not permitted",
     "real_model_security_falsification": "NOT_RUN",
-    "ci_status": "IN_PROGRESS — latest security branch tests had failures; fixes committed and rerun queued"
+    "ci_status": "TESTED — WITH RECORDED RESULTS; Python 3.11/3.12 suites passed 96 tests each in run 52704574692; dependent runtime build pending"
   }
 }
