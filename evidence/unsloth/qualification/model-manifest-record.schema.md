@@ -6,7 +6,7 @@ Required integrity fields: complete file inventory, relative artifact paths, byt
 
 Required governance fields: explicit license status and source, usage restrictions, provenance, publisher, acquisition source and review date.
 
-Required compatibility fields: OS, architecture, Python/runtime versions, accelerator backend, driver requirements, memory measurements and workload-specific limitations.
+Required runtime compatibility fields: OS, architecture, Python/runtime versions, accelerator backend, driver requirements, memory measurements and workload-specific limitations.
 
 Required acceptance fields: verification state, evidence references, timestamp, operator, test IDs, actual execution result, and unresolved risks.
 
