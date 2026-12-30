@@ -1,6 +1,6 @@
 # MiniCPM-o 5.5 — dedicated engineering and acceptance prompts
 
-Version: 1.0.0  
+Version: 1.1.0  
 Work order: `5SH-MINICPM-O55-INTEGRATION-001`  
 Target: `ljrseals-dev/5-Senses-hearings`  
 Upstream: `OpenBMB/MiniCPM-o`, `OpenBMB/CPM-o-Desktop`
@@ -161,3 +161,88 @@ Reconcile all stacked PRs, pinned model artifacts, engine, runtime, packaging, p
 **Evidence:** release SHA, PR graph, model manifest, licenses, hashes, real acceptance reports, CI IDs, hardware matrix, limitations and sign-off.
 
 **Reject/stop:** any mandatory gate missing, any unverified capability marketed as supported, or a model marked accepted without reproducible inference.
+
+
+## 19. Pinned llama.cpp-omni O5 runtime build and output contract
+
+Inspect the exact immutable runtime commit recorded in the target repository's
+model manifest. Do not infer support from the default-branch README. Verify the
+actual O5 enum/pipeline, CMake targets, model-path resolution, audio API, output
+path, TTS behavior and streaming implementation. Record stale documentation
+and absent targets as integration findings.
+
+Build only the pinned source and the minimal adapter target. Do not download
+model weights in ordinary CI. Keep source, build configuration and output
+wrapper in separate review boundaries. Record compiler, CMake version, build
+flags, source commit, submodule commits, binary SHA-256 and build-artifact path.
+Verify the source checkout is clean and exactly pinned.
+
+When the upstream CLI does not expose the generated text needed by the
+application, prefer a separately reviewed wrapper around the public runtime API
+over parsing debug logs or enabling unrelated TTS components. The wrapper must
+consume the actual generated text queue, preserve runtime errors, support
+timeout/cancellation and return non-empty output only after real inference.
+Do not modify upstream source silently.
+
+**Evidence:** exact upstream file paths and commit, CMake target list, build
+command/log, binary hashes, source/submodule identity, wrapper interface, raw
+model output and a clear WRITTEN — NOT COMPILED/RUN or COMPILED — NOT FUNCTIONALLY
+VERIFIED status.
+
+**Reject/stop:** runtime revision drift, missing target, path resolver mismatch,
+unreviewed upstream patch, empty/mock output, or claims of streaming/full-duplex
+based only on a sequential file test.
+
+## 20. Ten-artifact integrity, licensing and network-denied acceptance
+
+Use the existing immutable model manifest. Verify that exactly ten declared
+artifacts are present under the approved local model root. Reject absolute
+paths, parent traversal, symlink escape, non-regular files, incorrect sizes,
+invalid GGUF magic and SHA-256 mismatch. Record expected and actual size/hash
+for each artifact. Do not download missing files automatically.
+
+Treat upstream license declaration and downstream review state separately.
+If license review is REVIEW_REQUIRED, do not load or execute the model even if
+file hashes match. A hash proves identity against a manifest, not license
+permission or safety.
+
+For strict offline acceptance, prove OS-level network denial before loading
+the model. An environment variable or the absence of a remote fallback in
+application code is not sufficient. On Linux, a network namespace must show
+loopback-only interfaces and no default IPv4/IPv6 route; run the inference
+process inside a separately created isolated namespace. If isolation cannot
+be established, return BLOCKED.
+
+Capture model/runtime revisions, artifact hashes, audio hash and duration,
+hardware/RAM/VRAM/disk, quantization, inference time, real-time factor, peak
+memory, actual generated output and reproducibility metadata. Keep generated
+audio descriptions separate from verified transcripts; compute WER/CER only
+when a transcript and valid reference exist. Streaming and full duplex remain
+separate gates.
+
+**Evidence:** ten-file verification report, per-file hashes/sizes, license
+disposition, offline namespace proof, real inference report, raw output,
+hardware/resource data and exact reproduction command.
+
+**Reject/stop:** missing artifacts, REVIEW_REQUIRED license, hash/path failure,
+network egress, fake inference, unmeasured hardware compatibility or green
+acceptance without a real report.
+
+## Execution 003 findings (not an acceptance result)
+
+- Model revision: 409762fc4236f3ed9b1e32bbcd68522a6ca4817f.
+- Runtime revision: 151327f1755f0f63c5dd5e3b7ad1245d160ae09f.
+- Ten artifacts total 24,663,487,616 bytes (22.97 GiB).
+- The pinned runtime source contains O5 code, while its README describes 4.5;
+  the pinned CMake target list has no llama-omni-server.
+- Hearings has written a separate C++ wrapper around the O5 API to retrieve
+  generated text without enabling TTS.
+- The model license remains REVIEW_REQUIRED; local artifacts and actual
+  inference are NOT_RUN.
+- The current adapter is one-shot audio-only. Streaming/full-duplex, SQLite
+  provenance, application UI and full security falsification remain separate
+  work packages.
+- The Linux reference environment had 5.8 GiB RAM and 30 GiB free disk; it is
+  insufficient for real-model acceptance.
+
+These are implementation findings and blockers, not a successful model run.
