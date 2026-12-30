@@ -197,7 +197,9 @@
     "prompt_playbook_main_current_sha": "acc99ac372cc3d8c3daec0418fad2c89806c3d29",
     "corpus_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/26",
     "corpus_dataset_revision": "6e1c1eced6e68bb35b1f1d89c56478229201a2f7",
-    "corpus_metadata_commit": "45036fcc6ee2b31e8240b712be92c987b781db0a"
+    "corpus_metadata_commit": "45036fcc6ee2b31e8240b712be92c987b781db0a",
+    "security_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/27",
+    "security_branch": "5sh/minicpm-o55-security-mainline-027"
   },
   "corpus": {
     "status": "WRITTEN — NOT COMPILED/RUN",
@@ -236,5 +238,24 @@
       "No real MiniCPM inference or WER/CER results"
     ],
     "hearings_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/26"
+  },
+  "security": {
+    "status": "WRITTEN — NOT COMPILED/RUN",
+    "hearings_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/27",
+    "branch": "5sh/minicpm-o55-security-mainline-027",
+    "offline_verification": "Current-process network namespace verification replaces the weaker child-unshare capability probe",
+    "wrapper": "scripts/run_network_denied.sh",
+    "acceptance_offline": "BLOCKED unless current process is in verified loopback-only namespace with no default routes and failed external TCP/DNS probes",
+    "app_concurrency_limit": 1,
+    "additional_tests": [
+      "network isolation decision logic",
+      "offline acceptance fail-closed",
+      "concurrent MiniCPM request returns HTTP 429",
+      "corrupt SQLite database fails closed",
+      "failed cascade deletion rolls back all provenance"
+    ],
+    "actual_unshare_execution": "NOT_RUN",
+    "real_model_security_falsification": "NOT_RUN",
+    "ci_status": "PENDING at last check"
   }
 }
