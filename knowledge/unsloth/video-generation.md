@@ -5,7 +5,7 @@ Release notes advertise LTX-2.5 and MiniMax-H3; their exact task roles must be r
 
 ## Sources
 - https://github.com/unslothai/unsloth/releases
-- https://github.com/unslothai/unsloth/blob/main/studio/backend/main.py
+- https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/studio/backend/main.py
 
 ## Example
 Capture OpenAPI for video create/status/cancel; generate only with approved model revision. Validate container, codec, dimensions, frame rate, duration, audio stream and synchronization.
