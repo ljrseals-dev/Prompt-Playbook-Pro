@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "work_order_id": "5SH-REAL-MODEL-ACCEPTANCE",
+  "playbook_version": "1.0.0",
+  "target_repository": "ljrseals-dev/5-Senses-hearings",
+  "companion_repository": "ljrseals-dev/Prompt-Playbook-Pro",
+  "ground_truth": "current GitHub default-branch SHA, resolved at execution time",
+  "execution": {
+    "mode": ["offline-first", "privacy-preserving", "reproducible", "evidence-driven"],
+    "orchestrator": "Apple Cider when available; report unavailable otherwise",
+    "branch_policy": "new branch from reconciled dependency base; no force-push; no direct main writes",
+    "runtime_dependency_on_companion": false
+  },
+  "capabilities": ["whisper_asr", "speaker_embedding_diarization", "acoustic_event_classification"],
+  "required_evidence": [
+    "repository_and_pr_reconciliation",
+    "model_source_revision_license_and_file_sha256",
+    "runtime_dependency_and_hardware_inventory",
+    "real_inference_command_and_raw_outputs",
+    "corpus_provenance_and_consent_basis",
+    "metrics_and_resource_measurements",
+    "offline_execution_evidence",
+    "security_privacy_falsification_results",
+    "ci_run_ids_and_packaging_results"
+  ],
+  "statuses": ["NOT_RUN", "BLOCKED", "FAILED", "PASSED", "PASSED_WITH_LIMITATIONS", "REVIEW_REQUIRED"],
+  "stop_conditions": [
+    "missing_or_ambiguous_model_provenance",
+    "unclear_or_incompatible_license",
+    "unsafe_pickle_or_executable_remote_code",
+    "hash_mismatch_or_path_escape",
+    "unexpected_network_access",
+    "missing_consent_or_consent_withdrawal_failure",
+    "failed_or_missing_required_ci",
+    "no reproducible real inference evidence"
+  ],
+  "release_rule": "No capability is accepted from mocks; no release claim exceeds the verified evidence."
+}
