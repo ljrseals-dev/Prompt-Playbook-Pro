@@ -1,0 +1,37 @@
+name: Unsloth qualification QA
+
+on:
+  pull_request:
+    paths:
+      - "evidence/unsloth/**"
+      - "knowledge/unsloth/**"
+      - "tests/unsloth/**"
+      - "tools/unsloth/**"
+      - "work-orders/unsloth/**"
+      - ".github/workflows/unsloth-qualification.yml"
+  push:
+    branches: [main, "ppp/unsloth-upstream-research"]
+    paths:
+      - "evidence/unsloth/**"
+      - "knowledge/unsloth/**"
+      - "tests/unsloth/**"
+      - "tools/unsloth/**"
+      - "work-orders/unsloth/**"
+      - ".github/workflows/unsloth-qualification.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  qualification-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile qualification utilities and tests
+        run: python -m compileall -q tests/unsloth tools/unsloth
+      - name: Run dependency-free qualification tests
+        run: python -m unittest discover -s tests/unsloth -p "test_*.py" -v
