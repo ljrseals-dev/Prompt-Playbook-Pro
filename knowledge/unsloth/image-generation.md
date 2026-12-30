@@ -5,7 +5,7 @@ Release notes advertise FLUX-3 and Qwen-Image-2.1. Exact model repositories, rev
 
 ## Sources
 - https://github.com/unslothai/unsloth/releases
-- https://github.com/unslothai/unsloth/blob/main/studio/backend/main.py
+- https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/studio/backend/main.py
 
 ## Example
 Use only a schema captured from pinned Studio OpenAPI and a model revision approved by license review. Record prompt, seed, dimensions, steps, scheduler, model hash and output hash.
