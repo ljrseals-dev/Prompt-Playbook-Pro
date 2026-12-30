@@ -47,3 +47,8 @@ No local Studio URL or host inventory authorization was provided. No runtime API
 ## Companion repository base refresh
 
 Prompt-Playbook-Pro main now includes PR #5 at `e0388e76d33d42bb840e16c0422292766800d3f1`. This update is documentation-only. The qualification CI must be rerun on the current PR merge ref; runtime Studio, model, hardware and live integration evidence remain NOT RUN / NOT AVAILABLE / INSUFFICIENT EVIDENCE.
+
+
+## Companion repository integration refresh
+
+Prompt-Playbook-Pro main now includes PR #5 (`e0388e76d33d42bb840e16c0422292766800d3f1`), shared-validator fix PR #10 (`0cc93559df7e810ee28b7c50d8262a8ef0176bae`), and Lux work-order PR #7 (`06cb46441a9d0c0afab36e606d3fd021c48dced4`). Re-run Unsloth qualification and shared documentation QA against the current PR merge ref before integration. Runtime Studio, model, hardware and live integration evidence remain NOT RUN / NOT AVAILABLE / INSUFFICIENT EVIDENCE.
