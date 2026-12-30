@@ -1,0 +1,267 @@
+# Unsloth Upstream Intelligence and Learning Report
+
+**Work order:** `PPP-UNSLOTH-CREATIVE-STUDIO-LEARNING-INTEGRATION-001`  
+**Repository:** `ljrseals-dev/Prompt-Playbook-Pro`  
+**Upstream:** `unslothai/unsloth`  
+**Research date:** 2026-12-30  
+**Report status:** INITIAL SOURCE AUDIT — NOT RUNTIME VALIDATED
+
+## 1. Executive findings
+
+Unsloth is a multi-layer local AI product rather than a single model runtime. Upstream presents three principal user-facing forms:
+
+1. **Unsloth Desktop** — native desktop distribution.
+2. **Unsloth Studio** — local web UI and backend service.
+3. **Unsloth Core** — code-oriented Python package for training/inference workflows.
+
+The repository README also documents local model serving, agent/MCP integration, diffusion, video, audio, GGUF, MLX, and training. The current backend source registers both OpenAI-compatible `/v1` routes and Unsloth-specific `/api/inference` routes. The route registration explicitly comments that Unsloth-only video endpoints are not exposed on the OpenAI-compatible prefix. Therefore a generic OpenAI chat client is not a sufficient integration contract for every media workflow.
+
+The release's lightweight installation is conditional: upstream documents `UNSLOTH_NO_TORCH=1` to skip PyTorch. The README says that this supports GGUF models, images, speech and documents, plus MLX models on Apple Silicon; training requires the full installation. This is a product packaging statement, not proof that every model pipeline or every GPU backend works without PyTorch.
+
+**Decision:** proceed with source learning and a provider-independent adapter specification. Do not install or download models yet. Do not treat a chat API as a universal media API. Do not assume the named models share a runtime or license.
+
+## 2. Release identity and provenance
+
+| Field | Result |
+|---|---|
+| Tag | `v0.1.944-beta` |
+| Release name | Unsloth Creative Studio |
+| Short commit shown on release | `286bf61` |
+| Full commit SHA | `286bf614d873407cbeff6c5cd54a4abe1c7eedd6` |
+| Publication | 2026-12-30 |
+| Commit signature | GitHub reports verified |
+| GPG key ID | `B5690EEEBB952194` |
+| Release channel | Beta |
+| Source repository | https://github.com/unslothai/unsloth |
+
+The full SHA was independently returned by GitHub commit search for the supplied short SHA. The release page states that the commit was created on GitHub and has a verified signature.
+
+**Not yet established:** signed installer status, installer hashes, release asset byte sizes, reproducible build provenance, or a trusted checksum manifest for every desktop artifact. A verified Git commit is not equivalent to signed desktop binaries.
+
+Release notes highlight Creative Studio image/video/audio workflows, MiniMax-H3 and Image, FLUX-3, Qwen-Image-2.1, LTX-2.5, Kokoro, Qwen TTS, a GGUF chat-template safety scanner, and on-demand PyTorch packaging. These are upstream claims to be decomposed into independently testable capabilities.
+
+## 3. Repository and project baseline
+
+GitHub repository metadata confirms:
+
+- `ljrseals-dev/Prompt-Playbook-Pro` is public, default branch `main`.
+- Observed Prompt-Playbook-Pro main SHA: `acc99ac372cc3d8c3daec0418fad2c89806c3d29`.
+- The upstream `unslothai/unsloth` repository is public, default branch `main`.
+- Prompt-Playbook-Pro README describes a dependency-free browser application. The Unsloth learning material is being added as documentation/work orders, not as a runtime dependency of the app.
+
+Existing Prompt-Playbook-Pro open PRs were inspected before creating this branch. Existing work was left untouched. New work is isolated on `ppp/unsloth-upstream-research`.
+
+## 4. Product architecture — source-grounded initial model
+
+The architecture should be understood as separable layers:
+
+```text
+Desktop shell / Studio web frontend
+              |
+        Studio backend
+              |
+    Provider and task routing
+       /       |        \
+   Chat      Media     Training
+    |       / | \         |
+ llama.cpp  image video audio  training stack
+    |        |    |    |
+ GGUF/MLX  diffusion / media engines
+              |
+       Model/artifact storage
+```
+
+This is a conceptual decomposition, not a claim that every pipeline shares a process or dependency set.
+
+### Source observations
+
+- `pyproject.toml` declares the Python package as Apache-2.0 and defines a `studio` optional dependency group separately from base dependencies.
+- `pyproject.toml` defines optional extras including `gguf`, `torchao`, `triton`, and `huggingfacenotorch`. The existence of an extra does not prove that a given model can run with it alone.
+- The README distinguishes Desktop, Studio and Core installation.
+- The backend `studio/backend/main.py` registers `/v1` inference and video routers and separate `/api/inference` routers. It comments that Unsloth-specific text-to-video endpoints are not exposed on the `/v1` OpenAI-compatible prefix.
+- The backend exposes OpenAPI schema/docs routes when enabled.
+- Official `studio/MCP.md` documents tools for status, model inventory, load/unload, load planning, downloads, jobs, media history, voice management, training, export and cancellation.
+
+### Integration consequence
+
+Implement capability discovery rather than endpoint guessing. A provider adapter must discover server version, advertised model kinds, available workflows, and route support. Chat, image, video, speech, transcription, music, training and voice cloning must have separate capability contracts.
+
+## 5. Installation profiles and PyTorch boundary
+
+Upstream documents:
+
+- `UNSLOTH_NO_TORCH=1` to skip PyTorch during Studio installation.
+- This is described as a lightweight profile for GGUF, images, speech and documents, with MLX models on Apple Silicon.
+- Training requires the full installation.
+- `UNSLOTH_LLAMA_CPP_BACKEND` selects `vulkan`, `cpu`, `cuda`, `rocm` or `auto` for GGUF chat. This is a llama.cpp backend selector, not a universal selector for diffusion/video/audio.
+- The README documents Linux, Windows, WSL and macOS at the product level, and separate install paths and caveats.
+- Core installation uses a Python environment and GPU-specific dependency selection. `pyproject.toml` contains optional and platform-marked dependency groups.
+
+| Profile | Intended scope | Current evidence state |
+|---|---|---|
+| Lightweight inference | GGUF chat and selected media tasks without PyTorch | DOC-CLAIM; NOT RUN |
+| Image/video | Diffusion/media pipelines | DOC-CLAIM; per-model runtime audit required |
+| Audio/voice | Speech, transcription and audio generation | DOC-CLAIM; model/runtime audit required |
+| Full training | LoRA/QLoRA and supported training tasks | DOC-CLAIM; full dependency stack required |
+| Developer/test | Source, tests, tooling, GPU backend | NOT RUN |
+
+Do not run the installer in this work order until a separate installation approval names the host, install destination, network policy, and acceptable dependency footprint.
+
+## 6. API and agent interfaces
+
+Source-backed route families include:
+
+| Interface | Evidence | Integration interpretation |
+|---|---|---|
+| `/v1` | Backend registers inference and video OpenAI-compatible routers | Inspect generated OpenAPI and each route schema; do not infer full feature parity |
+| `/api/inference` | Backend registers inference, studio-specific, video and restyle routers | Unsloth-specific API surface; version and schema must be pinned |
+| `/v1/audio/*` | Official MCP/API documentation and backend body-limit paths identify speech/transcription routes | Verify per-operation request schema and auth |
+| `/v1/videos` | Backend explicitly lists multipart upload path and video router | Verify create/retrieve/cancel semantics and response contract |
+| `/mcp` | Backend registers MCP middleware and Studio MCP tools are documented | Optional agent interface; tool permissions must be constrained |
+
+The official MCP guide describes model listing, model load/unload, load planning, model download jobs, job status, media listing, voice CRUD, training, export and cancellation. It also describes upload limits and local-path restrictions. MCP tool support is not a substitute for a stable application API.
+
+**API schema acceptance:** retrieve the actual OpenAPI JSON from a pinned runtime; save it with the server version; derive generated clients from that schema; test every used request/response pair. No unverified endpoint or request body is permitted in the adapter.
+
+## 7. Model/capability inventory — initial disposition
+
+The release page advertises the following names. The exact model repository, revision, license, quantization, task and minimum hardware still need individual verification.
+
+| User-supplied capability name | Initial disposition | Required follow-up |
+|---|---|---|
+| MiniMax-H3 | Name appears in release notes, but its exact role must be resolved; do not presume it is the video generator | Identify model card, task, runtime and revision |
+| LTX-2.5 | Release-highlighted video model | Verify official model repo, audio/video outputs, pipeline, VRAM |
+| FLUX 3 / FLUX-3 | Release-highlighted image model | Resolve exact family/version and model license |
+| Qwen-Image-2.1 | Release-highlighted image generation/editing model | Verify model source, editing modes, quantization and VRAM |
+| PocketTTS | Not confirmed by inspected release excerpt | Search upstream source/catalog and identify exact revision |
+| Kokoro | Release-highlighted speech model | Verify model variant, voice/license, engine and output |
+| Qwen3-TTS / Qwen TTS | Release uses Qwen TTS wording | Resolve exact model revision and authorized voice-cloning behavior |
+| Music stem separation | Release announces music/stem workflows | Identify actual engine/model, stems, supported formats and licenses |
+| GGUF chat models | README and lightweight installer docs describe GGUF | Verify model compatibility, template scanner and backend |
+| LoRA/QLoRA | Core package and training docs describe fine-tuning | Verify model/task-specific training matrix and full stack |
+
+No model license is inferred from the Unsloth application license.
+
+## 8. Security findings and required controls
+
+Upstream release notes identify a GGUF chat-template scanner. Treat this as one defense, not a complete model sandbox or a proof of safety.
+
+The README documents browser/computer-use, file editing, server-side tools, LAN access and remote HTTPS deployment. The README cautions that server-side tools are enabled by default and recommends care when exposing Studio. It documents password setup and trusted-proxy configuration.
+
+Our integration defaults must be stricter than a convenience deployment:
+
+1. Bind loopback only.
+2. Never expose LAN/public access by default.
+3. Require explicit approval for network exposure.
+4. Require authentication and test it for every used endpoint.
+5. Restrict filesystem access to explicit staging/output directories.
+6. Enforce upload, output, disk, memory, concurrency and time limits.
+7. Disable command execution, browser/computer-use and remote tools unless independently approved.
+8. Treat prompts, model metadata, templates, media and tool outputs as untrusted.
+9. Record model source, revision, file hashes, license status, runtime, and generation parameters.
+10. Require documented consent and rights for source voices; prohibit unauthorized impersonation.
+11. Do not equate hash match with trustworthiness.
+12. Do not show a green verification state without a corresponding evidence record.
+
+## 9. Hardware compatibility — current evidence limits
+
+Upstream advertises NVIDIA, AMD, Intel, CPU, Vulkan, multi-GPU, Windows, Linux, WSL and macOS support at product level. The README also contains platform-specific installation caveats. This is not enough to certify every model on every backend.
+
+| Platform/backend | Initial status | What must be tested |
+|---|---|---|
+| Linux x86_64 CPU | Documented product/runtime options | Chat and each CPU-capable media model separately |
+| Linux NVIDIA CUDA | Documented | Driver/CUDA/PyTorch compatibility and per-model VRAM |
+| Linux AMD ROCm | Documented separately | Supported GPU/ROCm combinations, runtime build and models |
+| Vulkan | Documented for llama.cpp GGUF backend; media support is distinct | Backend/model support and measured performance |
+| Intel GPU | Product-level claim and separate guides | Exact GPU generation, driver, backend and workload |
+| Windows x64 | Documented | Installer, security controls, memory/pagefile and model tests |
+| Windows ARM64 | Desktop package documented; Core limitations exist | Native support per model/runtime |
+| macOS Apple Silicon | README documents MLX; Studio/desktop advertised | MLX vs PyTorch pipeline boundaries and per-model support |
+| Linux ARM64 | Some install/package paths documented | Native wheel/backend availability and workload support |
+| Multi-GPU | Product-level claim | Per-pipeline device placement, sharding and scaling |
+
+CPU support must never be presented as practical video generation without measured duration, memory and throughput.
+
+## 10. Required learning curriculum
+
+Every lesson must contain a technical explanation, pinned source references, a verified example or explicit NOT RUN label, failure conditions, security implications and acceptance criteria.
+
+| Lesson | Core competency | Acceptance evidence |
+|---|---|---|
+| Installation | Isolated profiles, dependency lock and rollback | Reproducible install logs and package inventory |
+| Runtime initialization | Detect backend, version, health and process lifecycle | Startup/health/unload tests |
+| GGUF | Discover, verify, inspect templates, load/unload | Hash manifest and real inference transcript |
+| Image | Select image pipeline and schema | Real image, parameters and integrity hash |
+| Video | Select video pipeline, queue and poll jobs | Validated video metadata and audio sync |
+| Audio | TTS, STT, generation and file handling | Real audio and format/provenance checks |
+| Voice cloning | Consent, source provenance and access control | Authorized fixture only; refusal tests |
+| Music | Stem engine and alignment | Licensed fixture and stem quality report |
+| Hardware | Runtime/model/backend compatibility | Host inventory and reproducible benchmarks |
+| API/MCP | Schema-driven client and job lifecycle | Contract tests against local server |
+| Security | Sandbox, auth, path/network/resource boundaries | Adversarial tests with no unauthorized side effects |
+| Licensing | Application/model/voice/dataset/output rights | Per-artifact license and attribution record |
+
+## 11. Work-order sequence
+
+1. **M1 — Learn:** finish upstream inventory and curriculum.
+2. **M2 — Understand:** inspect source modules and derive architecture/API/security details.
+3. **M3 — Reproduce:** only after installation authorization; install and run small test fixtures.
+4. **M4 — Build:** implement an optional provider-neutral adapter with contract tests.
+5. **M5 — Evaluate:** produce separate Lux, Filmtool, 5-Senses Hearings and Cryptnode assessments.
+6. **M6 — Integrate:** only after each project assessment is approved.
+7. **M7 — Verify:** run security, regression and performance gates.
+8. **M8 — Report:** publish final evidence ledger and PR/CI state.
+
+## 12. Current evidence ledger
+
+| Item | State | Evidence |
+|---|---|---|
+| Prompt-Playbook-Pro repository identity/default branch | SOURCE-VERIFIED | GitHub repository metadata |
+| Prompt-Playbook-Pro main baseline | SOURCE-VERIFIED | `acc99ac372cc3d8c3daec0418fad2c89806c3d29` |
+| Upstream repository identity/default branch | SOURCE-VERIFIED | GitHub repository metadata |
+| v0.1.944-beta tag and release date | SOURCE-VERIFIED | Official release page |
+| Full release commit SHA | SOURCE-VERIFIED | GitHub commit search |
+| Commit signature | SOURCE-VERIFIED | GitHub reports verified |
+| Unsloth app/package license | SOURCE-VERIFIED | upstream `pyproject.toml` says Apache-2.0 |
+| Lightweight no-PyTorch install claim | DOC-CLAIM | upstream README |
+| API route families | SOURCE-VERIFIED | upstream `studio/backend/main.py` |
+| MCP lifecycle tools | DOC-CLAIM | upstream `studio/MCP.md` |
+| Desktop artifact hashes | NOT VERIFIED | no checksum evidence recorded |
+| Installer signatures | NOT VERIFIED | not inspected |
+| Install/download size/time | NOT RUN | no installation authorized |
+| GGUF inference | NOT RUN | no runtime/model download |
+| Image/video/audio generation | NOT RUN | no runtime/model download |
+| Security adversarial tests | NOT RUN | no local server |
+| Performance benchmarks | NOT RUN | no hardware run |
+
+## 13. Blockers and unresolved questions
+
+- Need release asset inventory, exact asset sizes and verifiable hashes.
+- Need verify installer signing per platform; GitHub's commit signature is not an installer signature.
+- Need inspect the pinned release source rather than relying only on mutable `main`.
+- Need exact model IDs/revisions/licenses for all advertised media models.
+- Need inspect the current OpenAPI schema and route modules to record request/response contracts.
+- Need establish actual GPU/CPU hardware and OS before selecting test matrix.
+- Need determine whether the intended Unsloth Studio instance is local-only or LAN-enabled; default recommendation is loopback.
+- Need confirm whether PocketTTS is present in the pinned release or a separately installed integration.
+- Need identify the music stem-separation implementation and its model/license provenance.
+
+## 14. Sources
+
+Primary:
+- https://github.com/unslothai/unsloth
+- https://github.com/unslothai/unsloth/releases
+- https://github.com/unslothai/unsloth/commit/286bf614d873407cbeff6c5cd54a4abe1c7eedd6
+- https://github.com/unslothai/unsloth/blob/main/pyproject.toml
+- https://github.com/unslothai/unsloth/blob/main/studio/backend/main.py
+- https://github.com/unslothai/unsloth/blob/main/studio/MCP.md
+- https://unsloth.ai/docs/basics/api
+- https://unsloth.ai/docs/get-started/install/docker
+
+Research citations:
+- Official release notes: https://github.com/unslothai/unsloth/releases
+- Lightweight install/backend selector: upstream README
+- Backend route registration and OpenAPI: upstream `studio/backend/main.py`
+- MCP lifecycle and file transfer constraints: upstream `studio/MCP.md`
+
+**Final status:** MILESTONE 1 IN PROGRESS. This report is a source-grounded initial audit, not proof of installation, inference, media generation, security, or performance.
