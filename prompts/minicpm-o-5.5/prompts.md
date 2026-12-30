@@ -298,3 +298,19 @@ The current Hearings runtime PR #23 compiled successfully in Linux CI:
 The runtime is now `COMPILED — NOT FUNCTIONALLY VERIFIED`. PR #24's full Python 3.11/3.12 suites and runtime build passed in run `52700298175`. PR #25 adds optional anonymous speaker clustering and acoustic classification; its full Python 3.11/3.12 suites and dependent runtime build passed in run `52700981117`. Its runtime artifact is ID `18221060150`, SHA-256 `f887669cfa0626a9aaae806d1de64f1a710ac519f060468ce0e24286457f25ac`.
 
 No model artifacts are present, license review remains `REVIEW_REQUIRED`, and no real MiniCPM-o inference, WER/CER, model memory/latency benchmark or OS network-denial result exists. The build emitted an upstream infinite-recursion warning in the unused TTS `token2wav-impl.cpp` path; TTS is disabled in the Hearings wrapper and was not exercised. The pinned README/help examples still contain 4.5 filenames despite the O5 mode in the source; review remains required.
+
+
+### 21. Pinned real-audio corpus and benchmark
+
+Use the Hearings corpus work package as the acceptance authority:
+- Pin dataset repository and immutable revision; pin metadata repository commit separately.
+- Preserve per-file source, license, attribution, modifications, reference transcript, speaker turns, language and duration.
+- Acquire audio only with an explicit command. Ordinary CI must not download model weights or corpus audio.
+- Record actual byte size and SHA-256 at acquisition; verify those records in strict offline mode.
+- Keep original audio immutable. Synthetic noise/music/silence/environmental augmentations must be labeled synthetic and record seed, source audio, SNR and generation settings.
+- Compare Faster-Whisper to reference transcripts using WER/CER only when a valid transcript reference exists.
+- Treat MiniCPM-o audio descriptions as descriptions, never transcripts; never calculate WER/CER against them.
+- Preserve raw outputs, model/runtime revisions, artifact hashes, hardware, inference duration, RTF and memory.
+- Speaker DER is approximate unless a standards-compliant overlap-aware scorer and collar policy are used.
+- Missing corpus/model artifacts or blocked network acquisition must produce BLOCKED, never a passing acceptance result.
+- Natural environmental/music/noise samples require per-file license and attribution review; do not treat synthetic rain/noise/music as real-world recordings.
