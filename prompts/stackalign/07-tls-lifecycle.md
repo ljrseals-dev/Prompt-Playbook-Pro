@@ -1,6 +1,7 @@
 # STACKALIGN-TLS-LIFECYCLE
 
 **Work order:** `STACKALIGN-P1-TLS-001`  
+**Objective:** define safe, independently gated certificate issuance, activation and renewal.  
 **Dependency:** accepted P0 config/security and the relevant hosting validation gate.
 
 Define certificate lineage and ownership; ACME client selection; HTTP-01 and DNS-01 flows; challenge routing; credential transport; DNS API secret handling; staging; atomic activation; renewal scheduling; failure detection; service reload validation; expiry alerts and recovery.
