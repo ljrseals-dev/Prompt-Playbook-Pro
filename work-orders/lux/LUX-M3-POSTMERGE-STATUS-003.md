@@ -44,3 +44,11 @@ The implementation commits and GitHub operations in this work session were perfo
 - Official CIE 1931 2-degree dataset identified: DOI `10.25039/CIE.DS.xvudnb9b`, CIE 018:2019 Table 6, 360–830 nm at 1 nm, CC BY-SA 4.0, publisher-declared SHA-256 `fa663e3535a7e0763a745993a1f0a192eb0275ac46ad2d1befd7626841e713c1`.
 - A user-invoked fetcher verifies publisher metadata and checksums; no dataset was downloaded or bundled in this execution.
 - Independent falsification remains NOT RUN. Human acceptance of the remaining scientific gates remains outstanding.
+
+
+## Evidence-only follow-up verification — 2026-12-30
+
+- Lux PR #7 is open as a draft: https://github.com/ljrseals-dev/Lux/pull/7.
+- Exact PR-head CI run #153 / `52747801023`: SUCCESS, 100 tests on Python 3.8, 3.12 and 3.13.
+- Benchmark workflow run #21 / `52747801070`: SUCCESS; artifact #`18240070854`, SHA-256 `b1972f9e6cab2cf3f0f4ddae950a92274677e8d57f92cbc5fd52719cdc32c0bf`.
+- PR #7 changes evidence/documentation only; application source is unchanged.
