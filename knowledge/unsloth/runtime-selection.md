@@ -5,7 +5,7 @@ Do not collapse all workloads into one backend. Upstream README documents `UNSLO
 
 ## Sources
 - https://github.com/unslothai/unsloth
-- https://github.com/unslothai/unsloth/blob/main/pyproject.toml
+- https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/pyproject.toml
 
 ## Example
 Resolve `(task, model revision, format, OS, architecture, accelerator, runtime version)` to a supported configuration. Unknown combinations must return unsupported/unverified.
