@@ -44,6 +44,7 @@ Never promote DOC-CLAIM to TESTED.
 - [Upstream intelligence report](../../evidence/unsloth/UNSLOTH-UPSTREAM-INTELLIGENCE-AND-LEARNING-REPORT.md)
 - [Release verification and asset digests](../../evidence/unsloth/release-verification.md)
 - [Upstream issue and PR snapshot](../../evidence/unsloth/upstream-issues-and-prs.md)
+- [Upstream test suite and CI map](../../evidence/unsloth/test-suite-map.md)
 - [Desktop, Studio, Core and Docker architecture](../../evidence/unsloth/desktop-architecture.md)
 - [Model compatibility matrix](../../evidence/unsloth/model-compatibility-matrix.md)
 - [Model revision inventory](../../evidence/unsloth/model-revision-inventory.md)
