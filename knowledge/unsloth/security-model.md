@@ -6,7 +6,7 @@ Unsloth release notes describe a GGUF chat-template scanner; README documents sa
 ## Sources
 - https://github.com/unslothai/unsloth/releases
 - https://github.com/unslothai/unsloth
-- https://github.com/unslothai/unsloth/blob/main/studio/backend/main.py
+- https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/studio/backend/main.py
 
 ## Example
 Threat model each boundary: model file, template, prompt, upload, plugin/tool, filesystem, process, network listener, API key and generated artifact.
