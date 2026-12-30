@@ -126,3 +126,13 @@ Return initial/current main SHA; M2 baseline evidence; PR #3 merge SHA; new bran
 ## Final directive
 
 Build the integrated application. Do not stop at colorimetry, gel recommendations, fixture metadata, flicker calculations or CLI scaffolding. Prioritize scientific correctness and honest uncertainty. Return working software, executable tests, reviewable commits, CI evidence and independent falsification—not another proposal.
+
+---
+
+## Post-merge status addendum — 2026-12-30
+
+Lux PR #4 has now been merged as `6f604b3a0b08bff8602279cd6904e733f716e49d`. Its measured gel, fixture, flicker, camera, integrated lighting recommendation and CLI implementation passed merge CI run #102 / `52744844836`: 91 tests on Python 3.8, 3.12 and 3.13.
+
+The next work must start from the live current `main`, not the already-merged continuation branch. Remaining acceptance gates are authoritative CIE reference comparison, independent scientific falsification, reproducible performance/memory benchmarks and broader measured-data validation. See `LUX-M3-POSTMERGE-STATUS-003.md`.
+
+Apple Cider remains the designated orchestrator, but no Apple Cider execution is claimed for the direct GitHub work recorded here.
