@@ -1,0 +1,1 @@
+"""Offline security acceptance catalogue tests."""
