@@ -103,8 +103,8 @@
     "current_runtime_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/23",
     "current_memory_app_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/24",
     "full_python_suite_status": "PASSED — Python 3.11 and 3.12 in PR #23 run 52700233239",
-    "latest_runtime_build_run_id": 52700543439,
-    "latest_runtime_build_status": "PASSED — both C++ targets compiled; both CLI help checks passed",
+    "latest_runtime_build_run_id": 52700981117,
+    "latest_runtime_build_status": "PASSED — pinned runtime and wrapper compiled; both CLI help checks passed",
     "latest_cmake_workaround": "CMake DIRECTORY scope set explicitly to ${LLAMA_OMNI_SOURCE_DIR}/src; build script verifies -fpermissive in the exact llama-model-loader.cpp compile command",
     "pr21_runtime_preflight_failure_run_id": 52700027761,
     "pr21_runtime_preflight_failure": "The root-directory source property did not apply to the upstream src directory; preflight correctly stopped before compilation.",
@@ -131,7 +131,12 @@
       "unused-variable warnings"
     ],
     "pr25_speaker_acoustic_ci_run_id": 52700981117,
-    "pr25_speaker_acoustic_ci_status": "PASSED — Python 3.11/3.12; dependent runtime build still in progress at last check"
+    "pr25_speaker_acoustic_ci_status": "PASSED — Python 3.11/3.12 full suite and dependent runtime build",
+    "pr25_runtime_build_run_id": 52700981117,
+    "pr25_runtime_build_artifact_id": 18221060150,
+    "pr25_runtime_build_artifact_sha256": "f887669cfa0626a9aaae806d1de64f1a710ac519f060468ce0e24286457f25ac",
+    "latest_runtime_build_artifact_id": 18221060150,
+    "latest_runtime_build_artifact_sha256": "f887669cfa0626a9aaae806d1de64f1a710ac519f060468ce0e24286457f25ac"
   },
   "implementation_status": {
     "one_shot_audio_understanding": "WRITTEN — NOT COMPILED/RUN",
@@ -143,7 +148,7 @@
     "sqlite_memory_provenance": "TESTED — WITH RECORDED RESULTS",
     "application_backend_ui": "TESTED — WITH RECORDED RESULTS; no real model inference",
     "runtime_build": "COMPILED — NOT FUNCTIONALLY VERIFIED",
-    "speaker_acoustic": "TESTED — WITH RECORDED RESULTS; no actual model files"
+    "speaker_acoustic": "COMPILED — NOT FUNCTIONALLY VERIFIED; no local CAM++ or acoustic model weights supplied"
   },
   "acceptance_rules": {
     "real_inference_required": true,
@@ -180,10 +185,11 @@
     "pr23_runtime_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/23",
     "pr24_memory_app_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/24",
     "latest_full_test_run": 52700981117,
-    "latest_runtime_build_run": 52700543439,
+    "latest_runtime_build_run": 52700981117,
     "pr23_runtime_build_status": "IN_PROGRESS",
     "pr24_runtime_build_status": "IN_PROGRESS",
-    "runtime_build_artifact_id": 18220675766,
-    "pr25_speaker_acoustic_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/25"
+    "runtime_build_artifact_id": 18221060150,
+    "pr25_speaker_acoustic_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/25",
+    "pr25_runtime_build_status": "PASSED"
   }
 }
