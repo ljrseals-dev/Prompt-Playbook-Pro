@@ -399,3 +399,10 @@ GitHub releases API snapshot (2026-12-30) shows v0.1.944-beta as the newest appl
 A distinct Windows-signed-files release (2026-12-30) is not an application installer. It contains 344 signed Windows library archives totaling about 9.56 GB, plus signed_files.json and SOURCES.md. Pinned source verifies archive hash, old/new file hashes and that PE replacements add certificate data only. The manifest itself is fetched over HTTPS and is not independently signed by this code; the release targets mutable main. The mechanism only activates when Windows Smart App Control is enabled. No assets were downloaded or verified locally.
 
 Relevant open upstream issues on snapshot date: #28668 (queue slots), #28654 (embedding GGUF quant recognition), #28299 (KV cache invalidation on long chats), #28524 (SSD/offload concerns). Open PRs #28745, #28744, #28741 and #28738 address queue admission, embedding quant recognition, PyTorch update preservation and Windows pagefile-aware load planning, respectively. None was merged at snapshot. Do not assume fixes are in pinned v0.1.944-beta. See upstream-issues-and-prs.md.
+
+ 
+## 22. Upstream test and CI inventory
+
+The pinned repository includes dedicated CI for clean-machine install, no-PyTorch GGUF/API smoke, backend tests, frontend CI, native Tauri tests, live OS sandbox tests, Windows inference/installer smoke, Docker, CodeQL and dependency/security audits. The no-torch smoke explicitly uses install.sh --local --no-torch and downloads a public GGUF model; the Studio contract suite separately installs CPU PyTorch. This distinction must be preserved when evaluating the lightweight installer. Test path inventory includes GGUF cache/load, image, video job lifecycle, audio.cpp workflows/separation, MCP permissions, model lifecycle and account isolation. See test-suite-map.md.
+
+No upstream CI job was executed by this work order. No test run IDs exist for our work. The test suite map is source inventory, not pass evidence.
