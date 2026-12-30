@@ -283,17 +283,3 @@ Both current Hearings PRs now have successful full Python 3.11/3.12 test matrice
 - Memory/application PR #24: run `52700298175` — Python 3.11 and 3.12 passed; dependent Linux runtime build still running.
 
 This does not satisfy runtime acceptance. The current GCC workaround uses the explicit upstream `src` CMake directory scope and must still pass the compile-command preflight, compile both binaries, and execute both CLI help checks.
-
-### Runtime build completed — functional acceptance still blocked
-
-The current Hearings runtime PR #23 compiled successfully in Linux CI:
-- Run: `52700543439`
-- GCC 13.3.0 / CMake 3.31.6 / Ubuntu 24.04 x86_64.
-- The exact `src/llama-model-loader.cpp` compile command passed the scoped `-fpermissive` preflight.
-- `llama-omni-cli` and `senses-hearing-omni-cli` compiled; both `--help` checks passed.
-- No model weights downloaded.
-- Artifact ID `18220675766`, 6,776,917 bytes, SHA-256 `e0a0d7e0189fed621ae27073443177d05b6e9933b9de6dff24ee12b969ce1b52`.
-
-The runtime is now `COMPILED — NOT FUNCTIONALLY VERIFIED`. PR #24's full Python 3.11/3.12 suites and runtime build passed in run `52700298175`. PR #25 adds optional anonymous speaker clustering and acoustic classification; its full Python 3.11/3.12 suites passed in run `52700981117`, while its dependent runtime build remained in progress at the last check.
-
-No model artifacts are present, license review remains `REVIEW_REQUIRED`, and no real MiniCPM-o inference, WER/CER, model memory/latency benchmark or OS network-denial result exists. The build emitted an upstream infinite-recursion warning in the unused TTS `token2wav-impl.cpp` path; TTS is disabled in the Hearings wrapper and was not exercised. The pinned README/help examples still contain 4.5 filenames despite the O5 mode in the source; review remains required.
