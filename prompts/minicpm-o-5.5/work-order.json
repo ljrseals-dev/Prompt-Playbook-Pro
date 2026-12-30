@@ -93,7 +93,12 @@
     "runtime_build_status": "WRITTEN — NOT COMPILED/RUN",
     "real_inference_status": "NOT_RUN",
     "streaming_status": "NOT_IMPLEMENTED",
-    "offline_gate": "Linux unshare -n with loopback-only interfaces and no default IPv4/IPv6 route"
+    "offline_gate": "Linux unshare -n with loopback-only interfaces and no default IPv4/IPv6 route",
+    "first_runtime_build_run_id": 52697730525,
+    "first_runtime_build_result": "FAILED",
+    "first_runtime_build_issue": "With LLAMA_BUILD_COMMON and LLAMA_BUILD_TOOLS enabled, GCC failed at src/llama-model-loader.cpp:517 due to duplicate explicit instantiation of get_key_or_arr<std::array<unsigned int, 512>>.",
+    "compiler_workaround": "GNU C++ only: -fpermissive scoped to the pinned upstream src/llama-model-loader.cpp translation unit; upstream source is unchanged.",
+    "corrected_runtime_build_status": "NOT_RUN"
   },
   "implementation_status": {
     "one_shot_audio_understanding": "WRITTEN — NOT COMPILED/RUN",
@@ -127,6 +132,9 @@
       "swap_gib": 0,
       "free_disk_gib": 30,
       "gpu": "not detected"
-    }
+    },
+    "hearings_main_after_pr12_merge": "5c3d2af92e42717945a7c5895ea63e48bb9ce987",
+    "pr12_status": "MERGED_TO_MAIN_AFTER_CI_RUN_52695883386",
+    "pr13_status": "MERGED_TO_STACKED_BRANCH_ONLY; NOT_IN_MAIN"
   }
 }
