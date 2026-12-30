@@ -16,6 +16,14 @@ A browser-based tool that puts the book's ten disciplines into practice.
 | 5-Question Diagnostic — route any failure to the right fix | Ch. 41 |
 | Patch Audit — log, test, and retire defensive rules | Ch. 12, 35 |
 
+## Reusable engineering playbooks
+
+- [5-Senses Hearings — real model acceptance playbook](prompts/5-senses-hearings/README.md)
+- [Machine-readable work-order metadata](prompts/5-senses-hearings/work-order.json)
+- [Twelve reusable prompts](prompts/5-senses-hearings/prompts.md)
+
+The hearing playbook extends the Eval Suite, Changelog, Hygiene Checklist, Diagnostic and Patch Audit practices with model provenance, real inference, offline verification, privacy falsification and release evidence. It is a copy/adapt documentation resource; downstream projects do not acquire a runtime dependency on Prompt-Playbook-Pro.
+
 ## Usage
 
 Open `index.html` in any modern browser. No build step. No dependencies.
