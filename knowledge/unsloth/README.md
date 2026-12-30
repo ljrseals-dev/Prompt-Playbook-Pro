@@ -56,6 +56,9 @@ Never promote DOC-CLAIM to TESTED.
 - [Installation validation](../../work-orders/unsloth/installation-validation.md)
 - [Media adapter contract](../../work-orders/unsloth/media-adapter-contract.md)
 - [Security validation](../../work-orders/unsloth/security-validation.md)
+- [Image integration study](../../work-orders/unsloth/image-integration.md)
+- [Video integration study](../../work-orders/unsloth/video-integration.md)
+- [Audio integration study](../../work-orders/unsloth/audio-integration.md)
 
 ## Engineering rules
 
