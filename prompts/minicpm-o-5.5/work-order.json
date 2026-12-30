@@ -190,6 +190,10 @@
     "pr24_runtime_build_status": "IN_PROGRESS",
     "runtime_build_artifact_id": 18221060150,
     "pr25_speaker_acoustic_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/25",
-    "pr25_runtime_build_status": "PASSED"
+    "pr25_runtime_build_status": "PASSED",
+    "prompt_playbook_main_revert_notes": [
+      "Commit 2c5dcd33123df6c7a15863052b0a118e05d12573 briefly updated prompts/minicpm-o-5.5/prompts.md on main after a missing branch argument; revert acc99ac372cc3d8c3daec0418fad2c89806c3d29 restored the prior file content. The intended update is on feat/5sh-mainline-playbook-002."
+    ],
+    "prompt_playbook_main_current_sha": "acc99ac372cc3d8c3daec0418fad2c89806c3d29"
   }
 }
