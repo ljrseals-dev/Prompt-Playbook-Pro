@@ -1,0 +1,35 @@
+name: StackAlign prompt QA
+
+on:
+  pull_request:
+    paths:
+      - "prompts/stackalign/**"
+      - "scripts/validate_stackalign_prompts.py"
+      - "tests/test_stackalign_prompt_validator.py"
+      - "tests/adversarial_stackalign_prompt_cases.json"
+      - ".github/workflows/stackalign-prompt-qa.yml"
+  push:
+    branches: [main, "stackalign/**"]
+    paths:
+      - "prompts/stackalign/**"
+      - "scripts/validate_stackalign_prompts.py"
+      - "tests/test_stackalign_prompt_validator.py"
+      - "tests/adversarial_stackalign_prompt_cases.json"
+      - ".github/workflows/stackalign-prompt-qa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  prompt-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate prompt collection
+        run: python scripts/validate_stackalign_prompts.py
+      - name: Run validator unit tests
+        run: python -m unittest discover -s tests -p "test_stackalign_prompt_validator.py" -v
