@@ -283,3 +283,46 @@ Both current Hearings PRs now have successful full Python 3.11/3.12 test matrice
 - Memory/application PR #24: run `52700298175` — Python 3.11 and 3.12 passed; dependent Linux runtime build still running.
 
 This does not satisfy runtime acceptance. The current GCC workaround uses the explicit upstream `src` CMake directory scope and must still pass the compile-command preflight, compile both binaries, and execute both CLI help checks.
+
+
+### Runtime build completed — functional acceptance still blocked
+
+The current Hearings runtime PR #23 compiled successfully in Linux CI:
+- Run: `52700543439`
+- GCC 13.3.0 / CMake 3.31.6 / Ubuntu 24.04 x86_64.
+- The exact `src/llama-model-loader.cpp` compile command passed the scoped `-fpermissive` preflight.
+- `llama-omni-cli` and `senses-hearing-omni-cli` compiled; both `--help` checks passed.
+- No model weights downloaded.
+- Artifact ID `18220675766`, 6,776,917 bytes, SHA-256 `e0a0d7e0189fed621ae27073443177d05b6e9933b9de6dff24ee12b969ce1b52`.
+
+The runtime is now `COMPILED — NOT FUNCTIONALLY VERIFIED`. PR #24's full Python 3.11/3.12 suites and runtime build passed in run `52700298175`. PR #25 adds optional anonymous speaker clustering and acoustic classification; its full Python 3.11/3.12 suites and dependent runtime build passed in run `52700981117`. Its runtime artifact is ID `18221060150`, SHA-256 `f887669cfa0626a9aaae806d1de64f1a710ac519f060468ce0e24286457f25ac`.
+
+No model artifacts are present, license review remains `REVIEW_REQUIRED`, and no real MiniCPM-o inference, WER/CER, model memory/latency benchmark or OS network-denial result exists. The build emitted an upstream infinite-recursion warning in the unused TTS `token2wav-impl.cpp` path; TTS is disabled in the Hearings wrapper and was not exercised. The pinned README/help examples still contain 4.5 filenames despite the O5 mode in the source; review remains required.
+
+
+### 21. Pinned real-audio corpus and benchmark
+
+Use the Hearings corpus work package as the acceptance authority:
+- Pin dataset repository and immutable revision; pin metadata repository commit separately.
+- Preserve per-file source, license, attribution, modifications, reference transcript, speaker turns, language and duration.
+- Acquire audio only with an explicit command. Ordinary CI must not download model weights or corpus audio.
+- Record actual byte size and SHA-256 at acquisition; verify those records in strict offline mode.
+- Keep original audio immutable. Synthetic noise/music/silence/environmental augmentations must be labeled synthetic and record seed, source audio, SNR and generation settings.
+- Compare Faster-Whisper to reference transcripts using WER/CER only when a valid transcript reference exists.
+- Treat MiniCPM-o audio descriptions as descriptions, never transcripts; never calculate WER/CER against them.
+- Preserve raw outputs, model/runtime revisions, artifact hashes, hardware, inference duration, RTF and memory.
+- Speaker DER is approximate unless a standards-compliant overlap-aware scorer and collar policy are used.
+- Missing corpus/model artifacts or blocked network acquisition must produce BLOCKED, never a passing acceptance result.
+- Natural environmental/music/noise samples require per-file license and attribution review; do not treat synthetic rain/noise/music as real-world recordings.
+
+
+### 22. Strict offline execution and security falsification
+
+Do not treat an offline environment variable or a successful child namespace probe as proof that inference itself was isolated. Require the actual acceptance/app process to run inside a network-denied namespace:
+- Linux reference: `scripts/run_network_denied.sh -- <command>`.
+- Verify the current process has loopback-only interfaces, no default IPv4/IPv6 routes, and failed external TCP/DNS probes.
+- Fail closed when `unshare` is unavailable or namespace creation is denied. Do not label another OS offline-verified until its provider is implemented and independently tested.
+- Require `acceptance.py --offline` to verify the current process; a missing proof is BLOCKED, not PASSED.
+- Serialize MiniCPM inference when the runtime is not proven safe for concurrent execution.
+- Test transactional deletion rollback, corrupted database handling, cancellation, consent withdrawal, malformed inputs, unsafe artifacts, resource limits and no-side-effect denials.
+- Keep real-model security falsification separate from unit-level tests. No passing release status without a model-loaded test run and preserved evidence.
