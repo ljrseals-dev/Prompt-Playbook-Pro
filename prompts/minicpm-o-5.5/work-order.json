@@ -206,7 +206,9 @@
     "prompt_playbook_branch": "feat/5sh-mainline-playbook-003",
     "hearings_security_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/27",
     "hearings_security_test_run": 52704574692,
-    "hearings_security_test_count": 96
+    "hearings_security_test_count": 96,
+    "hearings_corpus_acquisition_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/28",
+    "hearings_corpus_acquisition_validation_run": 52705117807
   },
   "corpus": {
     "status": "TESTED — WITH RECORDED RESULTS",
@@ -246,7 +248,9 @@
     ],
     "hearings_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/26",
     "runtime_artifact_id": 18221471189,
-    "runtime_artifact_sha256": "4863a57e1f84f2eea171283613d25f665acbbf8c58e734ce08dbb19f18361bc1"
+    "runtime_artifact_sha256": "4863a57e1f84f2eea171283613d25f665acbbf8c58e734ce08dbb19f18361bc1",
+    "manual_acquisition_workflow_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/28",
+    "manual_acquisition_workflow_status": "TESTED — PR validation passed in run 52705117807; acquisition job is workflow_dispatch-only and was not dispatched"
   },
   "security": {
     "status": "WRITTEN — NOT COMPILED/RUN",
