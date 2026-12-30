@@ -5,7 +5,7 @@ Release notes advertise music creation and stem splitting, but the precise separ
 
 ## Sources
 - https://github.com/unslothai/unsloth/releases
-- https://github.com/unslothai/unsloth/blob/main/studio/MCP.md
+- https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/studio/MCP.md
 
 ## Example
 Use only a properly licensed fixture; preserve source sample rate and measure alignment, duration and clipping across stems.
