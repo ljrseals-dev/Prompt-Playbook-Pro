@@ -19,7 +19,7 @@ The repository checkout attempt was blocked because this execution environment c
 | #5 | docs(playbook): integrate 5-Senses Hearings and MiniCPM-o collections | `feat/5sh-mainline-playbook-003` | `main` | `f200b806816c07db67b42b1bceef7d10483bcad8` | Clean mainline continuation; PR #3 description says its useful work was carried forward | TESTS_MISSING / REVIEW_REQUIRED |
 | #6 | docs(stackalign): add specialist engineering prompt framework | `stackalign/engineering-prompt-framework-001` | `main` | `56fb36225f19250dfcca4c19cbdae56a2642dac0` | Companion to StackAlign master work orders in #4 | READY_FOR_REVIEW; broader independent acceptance remains outstanding |
 | #7 | docs(lux): add M3 final autonomous engineering work orders | `lux/m3-final-engineering-002` | `main` | `c3fd4bfc48c60a531647bab9bb000255eb63c857` | Lux M3 documentation/work-order set | CI_MISSING / REVIEW_REQUIRED |
-| #8 | docs(unsloth): add upstream intelligence and learning curriculum | `ppp/unsloth-upstream-research` | `main` | `566a2c8f890e29065e549e8eecfcacd57b4a857d` | Unsloth qualification work order; target application repositories explicitly out of scope | READY_FOR_INDEPENDENT_REVIEW / RUNTIME_EVIDENCE_INCOMPLETE |
+| #8 | docs(unsloth): add upstream intelligence and learning curriculum | `ppp/unsloth-upstream-research` | `main` | `2db6f55ff74ab83b8067b273ac18880c656c5caa` | Unsloth qualification work order; target application repositories explicitly out of scope | READY_FOR_INDEPENDENT_REVIEW / RUNTIME_EVIDENCE_INCOMPLETE |
 
 All five PRs were reported open and draft at the initial live metadata read. Review submissions and inline review threads returned empty for all five. Exact-head Actions lookup returned no runs for #4, #5, #7, or #8. PR #6 returned one successful Actions run, detailed below.
 
@@ -59,7 +59,7 @@ The compare API reported current `main` and merge base `acc99ac372cc3d8c3daec041
 - Added `.github/workflows/unsloth-qualification.yml` on the existing PR branch; it compiles qualification utilities/tests and runs the dependency-free unittest suite on Python 3.12.
 - First run [52855462883](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52855462883) failed on the first test head: 33 tests ran, two assertions failed because the test/schema wording was inconsistent.
 - Repaired the schema heading to explicitly say `runtime compatibility fields` and corrected the integration-contract test to assert the existing phrase `offline behavior must be explicit`.
-- Final exact-head run [52855567408](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52855567408) on `566a2c8f890e29065e549e8eecfcacd57b4a857d`: SUCCESS; compile and unittest steps passed.
+- Final exact-head run [52855939369](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52855939369) on `2db6f55ff74ab83b8067b273ac18880c656c5caa`: SUCCESS; compile and all 33 unittest steps passed. Earlier run 52855567408 passed on its own earlier head.
 - PR #8 was moved from draft to ready for independent review. No review is recorded yet.
 - Reviewed the OpenAPI contract test, evidence-envelope test, and qualification test record from the PR branch.
 - The test record explicitly reports runtime API capture as `NOT AVAILABLE — NO LOCAL INSTANCE PROVIDED`, hardware compatibility as `INSUFFICIENT EVIDENCE`, and CI integration as `NOT RUN`.
