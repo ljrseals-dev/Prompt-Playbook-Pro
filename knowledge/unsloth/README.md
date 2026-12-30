@@ -58,6 +58,8 @@ Never promote DOC-CLAIM to TESTED.
 - [Desktop validation](../../work-orders/unsloth/desktop-validation.md)
 - [Runtime adapter](../../work-orders/unsloth/runtime-adapter.md)
 - [Installation validation](../../work-orders/unsloth/installation-validation.md)
+- [GGUF inference validation](../../work-orders/unsloth/gguf-inference-validation.md)
+- [LoRA/QLoRA training validation](../../work-orders/unsloth/training-validation.md)
 - [Media adapter contract](../../work-orders/unsloth/media-adapter-contract.md)
 - [Security validation](../../work-orders/unsloth/security-validation.md)
 - [Security source assessment](../../evidence/unsloth/security-assessment.md)
