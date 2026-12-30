@@ -82,3 +82,25 @@ Never promote DOC-CLAIM to TESTED.
 ## Current status
 
 The release tag and full commit are verified. GitHub reports the commit signature as valid and provides SHA-256 digests for release assets; binary hash recomputation/signature verification has not been performed. Installation, model downloads, inference, media generation, API contract tests, hardware benchmarks and security tests remain NOT RUN.
+
+
+## Continuation 003 — acceptance and integration readiness
+
+- [Acceptance harness specification](../../evidence/unsloth/acceptance-harness-specification.md)
+- [Versioned adapter contract v1](../../evidence/unsloth/adapter-contract-v1.md)
+- [OpenAPI and MCP schema capture procedure](../../evidence/unsloth/api-schema-capture-procedure.md)
+- [Capability negotiation matrix](../../evidence/unsloth/capability-negotiation-matrix.md)
+- [No-PyTorch claim reconciliation](../../evidence/unsloth/no-torch-claim-reconciliation.md)
+- [Workload runtime/dependency matrix](../../evidence/unsloth/workload-runtime-dependency-matrix.md)
+- [Security threat model](../../evidence/unsloth/security-threat-model.md)
+- [Security negative-test matrix](../../evidence/unsloth/security-negative-test-matrix.md)
+- [Model supply-chain policy](../../evidence/unsloth/model-supply-chain-policy.md)
+- [Hardware qualification procedure](../../evidence/unsloth/hardware-qualification-procedure.md)
+- [Model qualification manifest specification](../../evidence/unsloth/model-qualification-manifest.schema.md)
+- [Shared adapter architecture](../../evidence/unsloth/integration-readiness/shared-adapter-architecture.md)
+- [Filmtool readiness](../../evidence/unsloth/integration-readiness/filmtool.md)
+- [Lux readiness](../../evidence/unsloth/integration-readiness/lux.md)
+- [5-Senses Hearings readiness](../../evidence/unsloth/integration-readiness/5-senses-hearings.md)
+- [Cryptnode readiness](../../evidence/unsloth/integration-readiness/cryptnode.md)
+
+The continuation is documentation-only. OpenAPI capture, local hardware qualification, model execution, negative security tests and target-project integration remain NOT RUN or BLOCKED pending approval.
