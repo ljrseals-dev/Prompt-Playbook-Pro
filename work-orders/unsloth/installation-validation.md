@@ -30,3 +30,8 @@ Reproduce pinned Unsloth Studio/Desktop install on a named Linux host, first usi
 10. Verify clean shutdown and rollback in isolated directory.
 
 Acceptance: no system Python contamination; exact provenance; PyTorch absent in light profile verified from package inventory; loopback only; no model weights downloaded; install/start/stop/uninstall evidence retained. All steps currently NOT RUN. This document does not authorize installation.
+
+
+## Additional installer boundary
+
+The pinned Linux/macOS service installer defaults systemd/launchd to 127.0.0.1:8888. A 0.0.0.0 LAN bind is an explicit environment override. The installer can attempt to install bubblewrap; if bwrap is absent or cannot create a namespace, tool execution is described as having software safeguards rather than an OS sandbox. Do not treat this fallback as OS isolation. This validation work order does not authorize installer execution, package installation, driver changes or model downloads.
