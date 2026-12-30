@@ -5,7 +5,7 @@ The upstream README documents `UNSLOTH_NO_TORCH=1` as a lightweight install path
 
 ## Sources
 - https://github.com/unslothai/unsloth
-- https://github.com/unslothai/unsloth/blob/main/pyproject.toml
+- https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/pyproject.toml
 - https://unsloth.ai/docs/get-started/install/docker
 
 ## Example
