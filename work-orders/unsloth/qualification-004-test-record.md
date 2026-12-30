@@ -42,3 +42,8 @@
 ## Limitations
 
 No local Studio URL or host inventory authorization was provided. No runtime API capture, model workload, hardware benchmark, live security test, live MCP operation, or cross-platform runtime test was executed. The CI suite validates documentation, contract fixtures, source syntax, and host-qualification safety properties; it does not establish real Studio runtime or hardware acceptance. No target application repository was modified. No model files were downloaded or executed.
+
+
+## Companion repository base refresh
+
+Prompt-Playbook-Pro main now includes PR #5 at `e0388e76d33d42bb840e16c0422292766800d3f1`. This update is documentation-only. The qualification CI must be rerun on the current PR merge ref; runtime Studio, model, hardware and live integration evidence remain NOT RUN / NOT AVAILABLE / INSUFFICIENT EVIDENCE.
