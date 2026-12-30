@@ -350,3 +350,10 @@ A second-stage web review of official Hugging Face model cards refined the catal
 - Qwen3-TTS-12Hz-1.7B-VoiceDesign identifies Apache-2.0. Exact Unsloth integrated variant still needs verification.
 
 Official model cards were read at mutable public main URLs; immutable model revisions and license file hashes are still required before use. PocketTTS remains unverified as an Unsloth-supported model. Updated matrices capture these distinctions.
+
+
+## 17. Installer and security source review
+
+Pinned install.sh and install.ps1 were inspected without execution. The Linux/macOS service setup defaults to 127.0.0.1:8888, with explicit environment overrides for LAN binding. The installer can attempt to install bubblewrap and tests namespace sandbox availability; when bwrap is absent or blocked, it reports that tool calls use software safeguards rather than an OS sandbox. Backend secure mode is enabled only by UNSLOTH_SECURE=1, and CORS behavior is mode-dependent; CORS is not authentication. These findings require separate runtime auth, bind-address and sandbox tests. See security-assessment.md.
+
+No install, package installation, model download, driver change or host modification occurred.
