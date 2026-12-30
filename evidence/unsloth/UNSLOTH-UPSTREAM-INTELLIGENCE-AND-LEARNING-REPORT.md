@@ -335,3 +335,18 @@ The pinned route modules were inspected, beyond router registration:
 This refines the earlier route table: image generation is in the Studio-specific router; video has both Studio-specific and OpenAI-compatible router families; audio operations exist in the inference router and additional Studio audio tools. Route decorators establish source presence, not runtime success. Every adapter operation still requires pinned OpenAPI schemas and contract tests.
 
 Capability-specific work orders were added for image, video and audio/voice studies. These are source-audit/design tasks only and do not authorize installation or model downloads.
+
+ 
+## 16. Official model-card license cross-check
+
+A second-stage web review of official Hugging Face model cards refined the catalog screening:
+- FLUX 3 Image Klein uses the FLUX Kommunity License v1.0: non-commercial model use with a limited commercial-output exception for qualifying users under US$5M gross annualized revenue including affiliates. It is not blanket permission for commercial fine-tuning or redistribution.
+- Qwen-Image-2.1 uses the Qwen Research License Agreement: non-commercial research/evaluation only unless a separate commercial license is obtained.
+- MiniMax-H3-Image license excludes the United States, EU, UK and Republic of Korea from its applicable territory; it describes a separate licensing path for excluded territories.
+- LTX-2.5 uses the LTX-2.x Community License: commercial/production use at no cost under US$10M annual revenue; fine-tune transfer may require a paid license.
+- Wan2.2-TI2V-5B-Diffusers identifies Apache-2.0.
+- NVIDIA Cosmos3 Edge/Nano identify OpenMDW1.1 and state global commercial and non-commercial use.
+- Kokoro-82M identifies Apache-2.0 weights; its inference stack can include separately licensed code/dependencies.
+- Qwen3-TTS-12Hz-1.7B-VoiceDesign identifies Apache-2.0. Exact Unsloth integrated variant still needs verification.
+
+Official model cards were read at mutable public main URLs; immutable model revisions and license file hashes are still required before use. PocketTTS remains unverified as an Unsloth-supported model. Updated matrices capture these distinctions.
