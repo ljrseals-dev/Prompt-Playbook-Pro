@@ -24,5 +24,5 @@ class IntegrationContractTests(unittest.TestCase):
     def test_no_implicit_auth_or_privilege_inheritance(self):
         body = (ROOT / "evidence/unsloth/qualification/integration-contract.md").read_text(encoding="utf-8").lower()
         for phrase in ("no implicit authentication inheritance", "no privilege inheritance",
-                       "explicit offline behavior", "independent adapter boundary"):
+                       "offline behavior must be explicit", "independent adapter boundary"):
             self.assertIn(phrase, body)
