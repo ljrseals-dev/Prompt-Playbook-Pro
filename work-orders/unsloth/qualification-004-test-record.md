@@ -10,7 +10,7 @@
 ## Repository identity
 
 - Base revision: acc99ac372cc3d8c3daec0418fad2c89806c3d29
-- Historical source revision recorded by the original qualification snapshot: 8e4e10f92a3f3f4a23ee316050b8bda41799986d
+- Source revision (historical qualification snapshot): 8e4e10f92a3f3f4a23ee316050b8bda41799986d
 - PR head tested by the latest completed qualification workflow: 566a2c8f890e29065e549e8eecfcacd57b4a857d
 - Upstream revision: 286bf614d873407cbeff6c5cd54a4abe1c7eedd6
 - Release: v0.1.944-beta
