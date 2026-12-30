@@ -5,7 +5,7 @@ GGUF is a model/container format commonly served by llama.cpp; it is not a unive
 
 ## Sources
 - https://github.com/unslothai/unsloth
-- https://github.com/unslothai/unsloth/blob/main/studio/MCP.md
+- https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/studio/MCP.md
 - https://unsloth.ai/docs/basics/inference-and-deployment/saving-to-gguf
 
 ## Example
