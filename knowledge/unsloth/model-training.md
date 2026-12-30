@@ -4,7 +4,7 @@
 The upstream package defines separate training-related extras and describes LoRA/QLoRA and other fine-tuning methods. The lightweight no-PyTorch profile is not a training profile; upstream says training requires full installation.
 
 ## Sources
-- https://github.com/unslothai/unsloth/blob/main/pyproject.toml
+- https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/pyproject.toml
 - https://unsloth.ai/docs/get-started/fine-tuning-for-beginners/unsloth-requirements
 
 ## Example
