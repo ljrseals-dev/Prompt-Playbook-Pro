@@ -110,7 +110,10 @@
     "pr21_runtime_preflight_failure": "The root-directory source property did not apply to the upstream src directory; preflight correctly stopped before compilation.",
     "pr22_memory_app_ci_run_id": 52700298175,
     "pr22_memory_app_ci_status": "Python 3.11 passed; Python 3.12 and runtime build in progress at last check",
-    "apple_cider_status": "NOT_AVAILABLE_IN_EXECUTION_SURFACE; direct GitHub/CI workflow used; no agents claimed"
+    "apple_cider_status": "NOT_AVAILABLE_IN_EXECUTION_SURFACE; direct GitHub/CI workflow used; no agents claimed",
+    "pr24_memory_app_ci_status": "PASSED — full Python 3.11 and 3.12 suites; dependent runtime build still in progress",
+    "pr24_memory_app_ci_run_id": 52700298175,
+    "latest_full_test_status": "PASSED — PR #23 run 52700233239 and PR #24 run 52700298175, Python 3.11 and 3.12"
   },
   "implementation_status": {
     "one_shot_audio_understanding": "WRITTEN — NOT COMPILED/RUN",
@@ -156,7 +159,9 @@
     ],
     "pr23_runtime_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/23",
     "pr24_memory_app_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/24",
-    "latest_full_test_run": 52700233239,
-    "latest_runtime_build_run": 52700233239
+    "latest_full_test_run": 52700298175,
+    "latest_runtime_build_run": 52700233239,
+    "pr23_runtime_build_status": "IN_PROGRESS",
+    "pr24_runtime_build_status": "IN_PROGRESS"
   }
 }
