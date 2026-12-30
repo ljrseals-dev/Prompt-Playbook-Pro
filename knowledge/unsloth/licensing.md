@@ -4,7 +4,7 @@
 Upstream `pyproject.toml` identifies the Unsloth Python package license as Apache-2.0. This says nothing about separately downloaded model weights, datasets, voices, audio, images, code bundled from other projects or generated output terms.
 
 ## Sources
-- https://github.com/unslothai/unsloth/blob/main/pyproject.toml
+- https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/pyproject.toml
 - Individual model cards and license files (to be pinned per model)
 
 ## Example
