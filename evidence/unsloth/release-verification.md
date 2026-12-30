@@ -37,3 +37,10 @@ These are GitHub API-provided asset digests, not hashes recomputed from download
 Sources: https://api.github.com/repos/unslothai/unsloth/releases/tags/v0.1.944-beta ; https://api.github.com/repos/unslothai/unsloth/commits/286bf614d873407cbeff6c5cd54a4abe1c7eedd6
 
 Acceptance: release identity and commit signature SOURCE-VERIFIED; asset digests SOURCE-VERIFIED as GitHub-reported; local hash recomputation, binary signature validation, installation and runtime tests NOT RUN.
+
+
+## Auxiliary release: Windows-signed-files
+
+GitHub releases API also lists Windows-signed-files, published 2026-12-30T04:35:08Z, target_commitish=main, prerelease=false. It contains 344 ZIP assets totaling 9,558,123,890 bytes, plus signed_files.json and SOURCES.md; GitHub reports SHA-256 digests for all assets. Its release notes explicitly state it is not an Unsloth application release or installer. It supplies signed copies of Windows libraries for Smart App Control systems.
+
+Pinned source unsloth/_windows_signed_files.py only activates when Windows Smart App Control is enabled and UNSLOTH_SIGNED_FILES is not disabled. It fetches signed_files.json over HTTPS, checks downloaded archive SHA-256 against the manifest, checks old and new library hashes, and verifies the PE replacement is the original file plus certificate data only. The manifest itself is not independently signed by this code and the auxiliary release targets mutable main. This is not a reproducible app dependency pin. No signed library assets were downloaded or locally verified.
