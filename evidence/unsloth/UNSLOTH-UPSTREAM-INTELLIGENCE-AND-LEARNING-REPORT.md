@@ -390,3 +390,12 @@ MCP is a FastMCP server and is explicitly off until the owner enables it because
 No-PyTorch packaging has a notable source-level ambiguity: README advertises a no-PyTorch profile with GGUF, images, speech, documents and MLX; no-torch-runtime.txt describes itself as GGUF-only mode and is installed with --no-deps; pyproject also has separate huggingfacenotorch, Diffusers and audio/torchcodec extras. Treat each no-torch capability as unverified until a clean installation and workload-specific smoke test establish the dependency boundary.
 
 The Studio Dockerfile describes Studio :8000, JupyterLab :8888 and optional SSH :22; it runs services as root in this image, prints generated credentials to logs unless configured, and its example port mappings are not explicitly loopback-bound. Docker deployment requires separate security approval and explicit 127.0.0.1 port mappings. See desktop-architecture.md.
+
+ 
+## 21. Current release history, Windows signed-library release and open issues
+
+GitHub releases API snapshot (2026-12-30) shows v0.1.944-beta as the newest application release, followed by v0.1.943-beta, v0.1.942-beta, v0.1.941-beta, v0.1.940-beta and v0.1.939-beta. Most carry a beta tag suffix while the GitHub prerelease flag is false; v0.1.941-beta is flagged prerelease=true. Keep these fields separate.
+
+A distinct Windows-signed-files release (2026-12-30) is not an application installer. It contains 344 signed Windows library archives totaling about 9.56 GB, plus signed_files.json and SOURCES.md. Pinned source verifies archive hash, old/new file hashes and that PE replacements add certificate data only. The manifest itself is fetched over HTTPS and is not independently signed by this code; the release targets mutable main. The mechanism only activates when Windows Smart App Control is enabled. No assets were downloaded or verified locally.
+
+Relevant open upstream issues on snapshot date: #28668 (queue slots), #28654 (embedding GGUF quant recognition), #28299 (KV cache invalidation on long chats), #28524 (SSD/offload concerns). Open PRs #28745, #28744, #28741 and #28738 address queue admission, embedding quant recognition, PyTorch update preservation and Windows pagefile-aware load planning, respectively. None was merged at snapshot. Do not assume fixes are in pinned v0.1.944-beta. See upstream-issues-and-prs.md.
