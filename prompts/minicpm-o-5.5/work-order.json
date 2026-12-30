@@ -208,7 +208,9 @@
     "hearings_security_test_run": 52704574692,
     "hearings_security_test_count": 96,
     "hearings_corpus_acquisition_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/28",
-    "hearings_corpus_acquisition_validation_run": 52705117807
+    "hearings_corpus_acquisition_validation_run": 52705117807,
+    "hearings_security_runtime_artifact_id": 18220324534,
+    "hearings_security_runtime_artifact_sha256": "096d3d519665776a80601a84221920d5d1d0764e8b97786d976528c21663778d"
   },
   "corpus": {
     "status": "TESTED — WITH RECORDED RESULTS",
@@ -253,7 +255,7 @@
     "manual_acquisition_workflow_status": "TESTED — PR validation passed in run 52705117807; acquisition job is workflow_dispatch-only and was not dispatched"
   },
   "security": {
-    "status": "WRITTEN — NOT COMPILED/RUN",
+    "status": "TESTED — WITH RECORDED RESULTS",
     "hearings_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/27",
     "branch": "5sh/minicpm-o55-security-mainline-027",
     "offline_verification": "Current-process network namespace verification replaces the weaker child-unshare capability probe",
@@ -269,6 +271,8 @@
     ],
     "actual_unshare_execution": "BLOCKED — /usr/bin/unshare exists, but `unshare --net --fork -- true` failed: Operation not permitted",
     "real_model_security_falsification": "NOT_RUN",
-    "ci_status": "TESTED — WITH RECORDED RESULTS; Python 3.11/3.12 suites passed 96 tests each in run 52704574692; dependent runtime build pending"
+    "ci_status": "PASSED — Python 3.11/3.12 suites 96 tests each and Linux runtime build in run 52704574692",
+    "runtime_artifact_id": 18220324534,
+    "runtime_artifact_sha256": "096d3d519665776a80601a84221920d5d1d0764e8b97786d976528c21663778d"
   }
 }
