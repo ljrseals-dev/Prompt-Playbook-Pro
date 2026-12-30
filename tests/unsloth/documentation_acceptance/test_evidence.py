@@ -1,0 +1,73 @@
+"""Evidence-envelope and manifest shape checks."""
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+PINNED_SOURCE = "286bf614d873407cbeff6c5cd54a4abe1c7eedd6"
+VALID_STATUSES = {
+    "VERIFIED", "SOURCE-CONFIRMED", "IMPLEMENTED",
+    "WRITTEN — NOT COMPILED/RUN", "NOT RUN", "INSUFFICIENT EVIDENCE",
+    "NOT AVAILABLE — NO LOCAL INSTANCE PROVIDED",
+    "BLOCKED — USER APPROVAL REQUIRED", "UNAVAILABLE", "DISABLED",
+    "UNSUPPORTED", "UNVERIFIED", "RUNTIME-OBSERVED", "SCHEMA-VERIFIED",
+}
+
+
+def valid_sha256(value):
+    return bool(re.fullmatch(r"[0-9a-fA-F]{64}", value)) and len(set(value.lower())) > 1
+
+
+def validate_evidence_record(record):
+    required = ("record_id", "timestamp_utc", "source_revision", "status", "evidence")
+    errors = [f"missing {key}" for key in required if not record.get(key)]
+    if record.get("status") and record["status"] not in VALID_STATUSES:
+        errors.append("invalid status")
+    if record.get("source_revision", "").lower() in {"unknown", "todo", "tbd", "latest", "main"}:
+        errors.append("source revision is not immutable")
+    digests = record.get("sha256", [])
+    for digest in digests:
+        if not valid_sha256(digest):
+            errors.append("invalid SHA-256")
+    if len(digests) != len(set(digests)):
+        errors.append("duplicate SHA-256")
+    return errors
+
+
+class EvidenceAcceptanceTests(unittest.TestCase):
+    def test_valid_fixture(self):
+        record = {"record_id": "fixture-001", "timestamp_utc": "2026-12-30T00:00:00Z",
+                  "source_revision": "a" * 40, "status": "NOT RUN",
+                  "evidence": ["fixture only"], "sha256": ["0123456789abcdef" * 4]}
+        self.assertEqual(validate_evidence_record(record), [])
+
+    def test_invalid_fixture_is_rejected(self):
+        record = {"record_id": "fixture-002", "timestamp_utc": "",
+                  "source_revision": "main", "status": "PASS",
+                  "evidence": [], "sha256": ["<hash>"]}
+        errors = validate_evidence_record(record)
+        for expected in ("missing timestamp_utc", "missing evidence", "invalid status",
+                         "source revision is not immutable", "invalid SHA-256"):
+            self.assertIn(expected, errors)
+
+    def test_qualification_record_has_required_fields(self):
+        body = (ROOT / "work-orders/unsloth/qualification-004-test-record.md").read_text(encoding="utf-8")
+        for field in ("Timestamp (UTC)", "Source revision", "Status", "Evidence", "Limitations"):
+            self.assertIn(field, body)
+        self.assertIn("NOT RUN", body)
+        self.assertIn("8e4e10f92a3f3f4a23ee316050b8bda41799986d", body)
+
+    def test_source_revision_references_are_consistent(self):
+        paths = (
+            ROOT / "evidence/unsloth/qualification/local-api-discovery.md",
+            ROOT / "evidence/unsloth/qualification/route-reconciliation.md",
+            ROOT / "evidence/unsloth/qualification/no-torch-verification.md",
+        )
+        for path in paths:
+            self.assertIn(PINNED_SOURCE, path.read_text(encoding="utf-8"))
+
+    def test_manifest_schema_has_required_identity_and_governance_fields(self):
+        body = (ROOT / "evidence/unsloth/qualification/model-manifest-record.schema.md").read_text(encoding="utf-8").lower()
+        for field in ("model_id", "repository", "revision", "sha-256", "file inventory",
+                      "license status", "runtime compatibility", "verification state"):
+            self.assertIn(field, body)

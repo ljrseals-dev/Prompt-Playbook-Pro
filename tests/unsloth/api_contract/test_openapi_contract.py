@@ -1,0 +1,113 @@
+"""Pure OpenAPI contract validation with synthetic fixtures; no network calls."""
+import unittest
+
+
+def _schema_for_media(content):
+    for media in content.values():
+        schema = media.get("schema")
+        if isinstance(schema, dict):
+            return schema
+    return {}
+
+
+def validate_openapi(document, contract):
+    errors = []
+    paths = document.get("paths")
+    if not isinstance(paths, dict):
+        return ["OpenAPI paths object missing"]
+    for item in contract.get("operations", []):
+        path, method = item["path"], item["method"].lower()
+        if method not in {"get", "post", "put", "patch", "delete", "options", "head"}:
+            errors.append(f"unsupported method {method}")
+            continue
+        operation = paths.get(path, {}).get(method)
+        if operation is None:
+            errors.append(f"missing operation {method.upper()} {path}")
+            continue
+        if item.get("request_schema"):
+            schema = _schema_for_media(operation.get("requestBody", {}).get("content", {}))
+            if not schema:
+                errors.append(f"request schema missing for {method.upper()} {path}")
+            missing = set(item.get("request_properties", ())) - set(schema.get("properties", {}))
+            if missing:
+                errors.append(f"request properties missing for {method.upper()} {path}: {sorted(missing)}")
+        responses = operation.get("responses", {})
+        for status in item.get("response_statuses", []):
+            if str(status) not in responses:
+                errors.append(f"response {status} missing for {method.upper()} {path}")
+        for status, properties in item.get("response_properties", {}).items():
+            response = responses.get(str(status), {})
+            schema = _schema_for_media(response.get("content", {}))
+            missing = set(properties) - set(schema.get("properties", {}))
+            if missing:
+                errors.append(f"response properties missing for {method.upper()} {path} {status}: {sorted(missing)}")
+        if item.get("security_required") and "security" not in operation and "security" not in document:
+            errors.append(f"security requirement unspecified for {method.upper()} {path}")
+    return errors
+
+
+class OpenApiContractTests(unittest.TestCase):
+    def test_valid_fixture(self):
+        schema = {
+            "openapi": "3.1.0",
+            "security": [{"ApiKeyAuth": []}],
+            "paths": {
+                "/jobs": {
+                    "post": {
+                        "requestBody": {
+                            "content": {
+                                "application/json": {
+                                    "schema": {
+                                        "type": "object",
+                                        "properties": {"model": {"type": "string"}},
+                                    }
+                                }
+                            }
+                        },
+                        "responses": {
+                            "202": {
+                                "description": "accepted",
+                                "content": {
+                                    "application/json": {
+                                        "schema": {
+                                            "type": "object",
+                                            "properties": {"job_id": {"type": "string"}},
+                                        }
+                                    }
+                                },
+                            },
+                            "401": {"description": "unauthorized"},
+                        },
+                    }
+                }
+            },
+        }
+        contract = {
+            "operations": [{
+                "path": "/jobs", "method": "post", "request_schema": True,
+                "request_properties": ["model"], "response_statuses": [202, 401],
+                "response_properties": {"202": ["job_id"]}, "security_required": True,
+            }]
+        }
+        self.assertEqual(validate_openapi(schema, contract), [])
+
+    def test_missing_path_schema_response_properties_and_auth_are_reported(self):
+        schema = {"openapi": "3.1.0", "paths": {"/jobs": {"post": {"responses": {"202": {}}}}}}
+        contract = {
+            "operations": [{
+                "path": "/jobs", "method": "post", "request_schema": True,
+                "response_statuses": [202, 401],
+                "response_properties": {"202": ["job_id"]}, "security_required": True,
+            }]
+        }
+        self.assertEqual(len(validate_openapi(schema, contract)), 4)
+
+    def test_create_endpoint_does_not_imply_cancellation(self):
+        schema = {"openapi": "3.1.0", "paths": {"/jobs": {"post": {"responses": {"202": {}}}}}}
+        contract = {
+            "operations": [{
+                "path": "/jobs", "method": "post", "request_schema": False,
+                "response_statuses": [202], "security_required": False,
+            }]
+        }
+        self.assertEqual(validate_openapi(schema, contract), [])
