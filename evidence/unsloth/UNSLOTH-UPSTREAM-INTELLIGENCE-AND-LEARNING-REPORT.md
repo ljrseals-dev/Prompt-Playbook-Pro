@@ -411,3 +411,21 @@ No upstream CI job was executed by this work order. No test run IDs exist for ou
 ## 23. Additional independent validation work orders
 
 Added explicit GGUF inference validation and LoRA/QLoRA training validation work orders. The GGUF test requires explicit authorization for one exact model download and verifies no-PyTorch package inventory, API, load/generate/status/unload and telemetry. The training work order is a separate full PyTorch/accelerator profile with pinned dependencies, dataset/model rights, validate-only preflight, bounded run, evaluation and export/reload. Neither work order authorizes downloads or execution.
+
+
+## 24. Continuation 002 — API, workload and integration acceptance foundation
+
+The continuation adds the following evidence and work-order documents:
+
+- [API contract inventory](api-contract-inventory.md) — source map and explicit unresolved OpenAPI capture requirements.
+- [No-PyTorch workload matrix](no-pytorch-workload-matrix.md) — separates GGUF, image, video, audio, training, desktop and API claims.
+- [Integration architecture specifications](integration-architecture-specifications.md) — Filmtool, Lux, 5-Senses Hearings, Cryptnode and StackAlign boundaries; target repositories remain untouched.
+- [Security acceptance checklist](security-acceptance-checklist.md) — source review is distinguished from executed security tests.
+- [Hardware installation readiness](hardware-install-readiness.md) — host inventory and explicit approval gates; installation remains blocked.
+- [Reproducible acceptance test plan](../../work-orders/unsloth/creative-studio-acceptance-test-plan.md) — 15 tests with preconditions, requests/commands, expected outcomes, failure conditions and evidence requirements. All are NOT RUN.
+
+The pinned source files independently fetched in this continuation include `README.md` (blob `5e7ca62f0e98eaf3357add64e3a19c18ee0cfd47`), `pyproject.toml` (blob `59647a2186d321a4b38c758cc9ef57ec9c61df9d`), `studio/backend/main.py` (blob `8632a74e2e1065dd491941feb87c68f14e64c9fc`), `studio/MCP.md` (blob `cf091ec84a8be20c182f9752b29fd98054d3f031`) and `studio/backend/assets/media-models.json` (blob `60aa6f7ae2e6fe6c0d0a1fac8d612c2f2ed3322a`). Guessed route paths `studio/backend/api/inference.py` and `studio/backend/api/video.py` returned 404 and are explicitly not used as evidence. Exact router module/route enumeration and runtime OpenAPI capture remain pending.
+
+**No-PyTorch conclusion:** upstream documents a lightweight profile, but the workload matrix does not certify the entire Studio as PyTorch-free. GGUF, image, video, audio, training, desktop startup and API behavior each require separate runtime evidence.
+
+**Continuation execution:** documentation only. No model weights, large release assets, dependencies, drivers, runtimes or system packages were downloaded or installed. No upstream runtime, Docker container, privileged script or sandbox experiment was executed. No target repository was modified.
