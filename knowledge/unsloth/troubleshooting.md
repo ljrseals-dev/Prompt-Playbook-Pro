@@ -6,7 +6,7 @@ Classify faults by installation, model discovery, backend selection, load planni
 ## Sources
 - https://github.com/unslothai/unsloth/issues
 - https://github.com/unslothai/unsloth/releases
-- https://github.com/unslothai/unsloth/blob/main/studio/MCP.md
+- https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/studio/MCP.md
 
 ## Example
 Collect pinned app version, OS/architecture, backend, model ID/revision, relevant logs, request ID and resource telemetry. Redact API keys and private prompts.
