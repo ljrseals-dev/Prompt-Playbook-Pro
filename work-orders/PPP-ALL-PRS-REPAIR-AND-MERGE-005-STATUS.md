@@ -1,0 +1,99 @@
+# PPP-ALL-PRS-REPAIR-AND-MERGE-005 — execution status
+
+**Repository:** `ljrseals-dev/Prompt-Playbook-Pro`  
+**Work order:** `PPP-ALL-PRS-REPAIR-AND-MERGE-005`  
+**Status:** IN PROGRESS — MERGES BLOCKED BY VALIDATION / REVIEW GAPS  
+**Snapshot date:** 2026-12-30
+
+## Ground truth and method
+
+The live repository default branch is `main`. The repository commit search returned `acc99ac372cc3d8c3daec0418fad2c89806c3d29` as the newest commit at the time of this execution. The repository's latest-commit search returned that SHA first; PR comparisons for #5–#8 independently identified it as their base and merge base. PR #4 has a different recorded base/merge-base relationship and is behind/diverged.
+
+The repository checkout attempt was blocked because this execution environment could not resolve `github.com`. Therefore no local checkout, local build, or local test command was run. GitHub metadata, compare, file, review, status, and Actions endpoints were used instead. No test output is inferred from source inspection.
+
+## Open PR inventory
+
+| PR | Title | Branch | Base | Head | Dependency / relationship | Current classification |
+|---|---|---|---|---|---|---|
+| #4 | docs: add StackAlign master engineering work orders | `stackalign/master-completion-work-orders` | `main` | `e500d542bdc6e451ce6e860ba32d1789b6d2d4f4` | StackAlign work-order companion; compare reports 4 ahead / 2 behind and diverged from current main | MERGE_CONFLICT / BASE_RECONCILIATION_REQUIRED |
+| #5 | docs(playbook): integrate 5-Senses Hearings and MiniCPM-o collections | `feat/5sh-mainline-playbook-003` | `main` | `f200b806816c07db67b42b1bceef7d10483bcad8` | Clean mainline continuation; PR #3 description says its useful work was carried forward | TESTS_MISSING / REVIEW_REQUIRED |
+| #6 | docs(stackalign): add specialist engineering prompt framework | `stackalign/engineering-prompt-framework-001` | `main` | `56fb36225f19250dfcca4c19cbdae56a2642dac0` | Companion to StackAlign master work orders in #4 | READY_FOR_REVIEW; broader independent acceptance remains outstanding |
+| #7 | docs(lux): add M3 final autonomous engineering work orders | `lux/m3-final-engineering-002` | `main` | `c3fd4bfc48c60a531647bab9bb000255eb63c857` | Lux M3 documentation/work-order set | CI_MISSING / REVIEW_REQUIRED |
+| #8 | docs(unsloth): add upstream intelligence and learning curriculum | `ppp/unsloth-upstream-research` | `main` | `1a5fbc8009a7d344b66e6e8f71feb68e030fc30e` | Unsloth qualification work order; target application repositories explicitly out of scope | CI_MISSING / RUNTIME_EVIDENCE_INCOMPLETE |
+
+All five PRs were reported open and draft at the initial live metadata read. Review submissions and inline review threads returned empty for all five. Exact-head Actions lookup returned no runs for #4, #5, #7, or #8. PR #6 returned one successful Actions run, detailed below.
+
+## Exact-head comparisons
+
+| PR | Compare status | Ahead | Behind | Changed files |
+|---|---:|---:|---:|---:|
+| #4 | diverged | 4 | 2 | 1 |
+| #5 | ahead | 4 | 0 | 7 |
+| #6 | ahead | 28 | 0 | 20 |
+| #7 | ahead | 11 | 0 | 7 |
+| #8 | ahead | 107 | 0 | 101 |
+
+The compare API reported current `main` and merge base `acc99ac372cc3d8c3daec0418fad2c89806c3d29` for #5–#8. For #4 it reported merge base `4fbffb5de6ffae4ec483d6fea799a535503e637d`, indicating the branch requires explicit reconciliation before merge. No force-push or history rewrite was attempted.
+
+## Validation evidence
+
+### PR #5
+
+- Both added machine-readable work-order files were retrieved from the exact PR head.
+- `prompts/5-senses-hearings/work-order.json`: JSON parse PASS (read-only parse of retrieved content).
+- `prompts/minicpm-o-5.5/work-order.json`: JSON parse PASS (read-only parse of retrieved content).
+- Python tests, Markdown lint, and CI: NOT RUN / no exact-head Actions run returned.
+- Independent review: none recorded.
+
+### PR #6
+
+- Exact-head workflow: [run 52719104985](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52719104985).
+- Workflow: StackAlign prompt QA; conclusion SUCCESS.
+- Job: `prompt-structure`; completed successfully.
+- Steps: checkout, Python setup, prompt collection validator, validator unit tests — all completed successfully.
+- This establishes the workflow's success on head `56fb36225f19250dfcca4c19cbdae56a2642dac0`; it does not establish independent review or real StackAlign host acceptance.
+- Independent review: none recorded.
+
+### PR #8
+
+- Exact-head Actions lookup for `1a5fbc8009a7d344b66e6e8f71feb68e030fc30e`: no pull_request runs returned; combined status list empty.
+- Reviewed the OpenAPI contract test, evidence-envelope test, and qualification test record from the exact PR head.
+- The test record explicitly reports runtime API capture as `NOT AVAILABLE — NO LOCAL INSTANCE PROVIDED`, hardware compatibility as `INSUFFICIENT EVIDENCE`, and CI integration as `NOT RUN`.
+- Host inventory, Studio discovery, runtime workload qualification, platform behavior, and live MCP/API authorization: NOT RUN unless separately evidenced.
+- No local Studio instance or hardware evidence was supplied.
+- No test command was run in a local checkout; source inspection is not runtime acceptance.
+- Upstream source pin recorded in the PR: `286bf614d873407cbeff6c5cd54a4abe1c7eedd6`, release `v0.1.944-beta`. A revision hash is an identifier, not proof of authenticity or correctness.
+
+### PRs #4 and #7
+
+- Exact-head Actions lookup returned no pull_request runs.
+- No independent review submissions or inline review threads were returned.
+- Local lint, tests, and documentation validation: NOT RUN.
+
+## Closed PR history and supersession
+
+- PR #1 is closed and its description identifies PR #3 as its successor.
+- PR #2 is closed as a historical MiniCPM-o collection stacked on #1.
+- PR #3 is closed; its description says its final documentation work was carried forward to clean mainline PR #5.
+- No closed PR was reopened or deleted. No branch was deleted.
+
+## Actions taken in this execution
+
+- Re-fetched repository metadata, current commit inventory, all five open PRs, exact head/base metadata, compare results, changed-file inventories, review submissions, inline review threads, combined statuses, and exact-head workflow runs.
+- Retrieved selected files from #5, #6, and #8 for structural/source inspection.
+- Parsed the two #5 work-order JSON files successfully.
+- Retrieved #6 workflow job details and verified all five substantive workflow steps completed successfully.
+- Created this status record on a new branch from `main`; no existing PR branch or `main` was modified.
+
+## Outstanding blockers and next actions
+
+1. **#4:** reconcile the four-commit branch with current `main` using a normal merge/rebase-capable checkout. The available execution environment could not resolve GitHub, so no checkout or reconciliation commit was possible. Do not merge until the exact updated head is tested.
+2. **#5:** run repository-defined documentation/JSON validation and obtain review. Two JSON documents passed parse-only validation; that is not full schema acceptance.
+3. **#6:** obtain independent review. Existing exact-head prompt QA run passed; no local host acceptance is implied.
+4. **#7:** run documentation validation/CI and obtain review.
+5. **#8:** add/enable exact-head CI for the existing Python test suite if absent; run unit and security-contract tests; resolve any failures; retain explicit NOT RUN / INSUFFICIENT EVIDENCE states for Studio, hardware, runtime, and live integration until actual evidence is supplied.
+6. Refresh all PR heads, main, reviews, and required checks immediately before any merge. Merge one PR at a time only after all repository-required gates are satisfied, then verify main and dependent PRs again.
+
+## Merge record
+
+No PR was merged by this execution. No merge commit SHA exists. No required review or CI gate was bypassed. No force-push was used.
