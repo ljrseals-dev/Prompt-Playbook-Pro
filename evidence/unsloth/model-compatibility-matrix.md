@@ -37,3 +37,17 @@ Release notes name Kokoro and Qwen TTS / Qwen3-TTS. README says setup can instal
 Pin official repository and immutable revision; full license; artifact names/sizes and recomputed SHA-256; quantization and companion files; runtime and driver dependencies; supported OS/device; measured RAM/VRAM; input/output schema; safety/consent conditions; real load/generate/unload evidence and telemetry.
 
 Acceptance: catalog inventory SOURCE-VERIFIED; model licenses, revisions, hardware minimums, performance, quality and execution NOT RUN / NOT VERIFIED.
+
+ 
+## Official model-card cross-check (mutable model-card refs; revisions not yet pinned)
+
+- FLUX 3 Image Klein official card identifies the FLUX Kommunity License v1.0: non-commercial use plus a commercial-output exception for Qualifying Users under US$5M gross annualized revenue including affiliates. The license says commercial fine-tuning/distribution are not automatically permitted.
+- Qwen-Image-2.1 official card points to the Qwen Research License Agreement, which defines non-commercial as research/evaluation and requires a separate commercial license.
+- MiniMax-H3-Image official license excludes the US, EU, UK and Republic of Korea from the applicable territory and describes a separate-license path for those territories.
+- LTX-2.5 official card describes video/audio generation from text, image and video inputs and commercial/production use at no cost under US$10M annual revenue; fine-tune transfer may require a paid license.
+- Wan2.2-TI2V-5B-Diffusers official card identifies Apache-2.0.
+- NVIDIA Cosmos3-Edge and Cosmos3-Nano cards identify OpenMDW1.1 and state commercial and non-commercial use, global deployment geography.
+- Kokoro-82M official card identifies Apache-2.0 weights; its documented inference stack may include separately licensed code/dependencies.
+- Qwen3-TTS-12Hz-1.7B-VoiceDesign official card identifies Apache-2.0. Exact Unsloth Studio audio catalog variant remains to be verified.
+
+These model-card pages are currently read at their public main URLs. Before any download/use, pin immutable model revisions and retrieve license files at those revisions. Sources: https://huggingface.co/black-forest-labs/flux-3-image-klein ; https://huggingface.co/unsloth/Qwen-Image-2.1 ; https://huggingface.co/MiniMaxAI/MiniMax-H3-Image ; https://huggingface.co/Lightricks/LTX-2.5 ; https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B-Diffusers ; https://huggingface.co/nvidia/Cosmos3-Edge ; https://huggingface.co/nvidia/Cosmos3-Nano ; https://huggingface.co/hexgrad/Kokoro-82M ; https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign
