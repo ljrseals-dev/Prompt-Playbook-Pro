@@ -11,7 +11,7 @@ SCOPES = (
     ROOT / "evidence/unsloth/qualification",
     ROOT / "work-orders/unsloth",
 )
-LINK_RE = re.compile(r"(?<!)\[[^\]]*\]\(([^)]+)\)")
+LINK_RE = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
 HEADING_RE = re.compile(r"^#{1,6}\s+(.+?)\s*#*\s*$", re.M)
 
 

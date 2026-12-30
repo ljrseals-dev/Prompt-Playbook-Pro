@@ -15,10 +15,14 @@ class HostQualificationSafetyTests(unittest.TestCase):
         self.assertNotIn("pip install", source.lower())
 
     def test_capture_restricts_loopback_and_disables_redirect_and_proxy(self):
-        source = (HOST / "capture_openapi.py").read_text(encoding="utf-8")
-        for marker in ("is_loopback", "NoRedirect", "ProxyHandler({})", 'method="GET"'):
-            self.assertIn(marker, source)
-        self.assertNotIn("shell=True", source)
+        for name in ("capture_openapi.py", "probe_liveness.py"):
+            source = (HOST / name).read_text(encoding="utf-8")
+            with self.subTest(tool=name):
+                self.assertIn("is_loopback_url", source)
+                self.assertIn("NoRedirect", source)
+                self.assertIn("ProxyHandler({})", source)
+                self.assertIn('method="GET"', source)
+                self.assertNotIn("shell=True", source)
 
     def test_platform_collectors_do_not_capture_command_line_arguments(self):
         for name in ("linux.py", "windows.py", "macos.py"):

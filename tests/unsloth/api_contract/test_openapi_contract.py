@@ -10,6 +10,22 @@ def _schema_for_media(content):
     return {}
 
 
+def _resolve_local_ref(document, schema):
+    if not isinstance(schema, dict):
+        return {}
+    reference = schema.get("$ref")
+    if not isinstance(reference, str) or not reference.startswith("#/"):
+        return schema
+    current = document
+    try:
+        for segment in reference[2:].split("/"):
+            segment = segment.replace("~1", "/").replace("~0", "~")
+            current = current[segment]
+    except (KeyError, TypeError):
+        return {}
+    return current if isinstance(current, dict) else {}
+
+
 def validate_openapi(document, contract):
     errors = []
     paths = document.get("paths")
@@ -25,22 +41,31 @@ def validate_openapi(document, contract):
             errors.append(f"missing operation {method.upper()} {path}")
             continue
         if item.get("request_schema"):
-            schema = _schema_for_media(operation.get("requestBody", {}).get("content", {}))
+            schema = _resolve_local_ref(document, _schema_for_media(
+                operation.get("requestBody", {}).get("content", {})
+            ))
             if not schema:
                 errors.append(f"request schema missing for {method.upper()} {path}")
             missing = set(item.get("request_properties", ())) - set(schema.get("properties", {}))
             if missing:
                 errors.append(f"request properties missing for {method.upper()} {path}: {sorted(missing)}")
+            missing_required = set(item.get("request_required", ())) - set(schema.get("required", ()))
+            if missing_required:
+                errors.append(f"request required fields missing for {method.upper()} {path}: {sorted(missing_required)}")
         responses = operation.get("responses", {})
         for status in item.get("response_statuses", []):
             if str(status) not in responses:
                 errors.append(f"response {status} missing for {method.upper()} {path}")
         for status, properties in item.get("response_properties", {}).items():
             response = responses.get(str(status), {})
-            schema = _schema_for_media(response.get("content", {}))
+            schema = _resolve_local_ref(document, _schema_for_media(response.get("content", {})))
             missing = set(properties) - set(schema.get("properties", {}))
             if missing:
                 errors.append(f"response properties missing for {method.upper()} {path} {status}: {sorted(missing)}")
+            required = item.get("response_required", {}).get(str(status), ())
+            missing_required = set(required) - set(schema.get("required", ()))
+            if missing_required:
+                errors.append(f"response required fields missing for {method.upper()} {path} {status}: {sorted(missing_required)}")
         if item.get("security_required") and "security" not in operation and "security" not in document:
             errors.append(f"security requirement unspecified for {method.upper()} {path}")
     return errors
@@ -60,6 +85,7 @@ class OpenApiContractTests(unittest.TestCase):
                                     "schema": {
                                         "type": "object",
                                         "properties": {"model": {"type": "string"}},
+                                        "required": ["model"],
                                     }
                                 }
                             }
@@ -72,6 +98,7 @@ class OpenApiContractTests(unittest.TestCase):
                                         "schema": {
                                             "type": "object",
                                             "properties": {"job_id": {"type": "string"}},
+                                            "required": ["job_id"],
                                         }
                                     }
                                 },
@@ -85,10 +112,38 @@ class OpenApiContractTests(unittest.TestCase):
         contract = {
             "operations": [{
                 "path": "/jobs", "method": "post", "request_schema": True,
-                "request_properties": ["model"], "response_statuses": [202, 401],
-                "response_properties": {"202": ["job_id"]}, "security_required": True,
+                "request_properties": ["model"], "request_required": ["model"],
+                "response_statuses": [202, 401],
+                "response_properties": {"202": ["job_id"]},
+                "response_required": {"202": ["job_id"]},
+                "security_required": True,
             }]
         }
+        self.assertEqual(validate_openapi(schema, contract), [])
+
+    def test_local_component_references_are_resolved(self):
+        schema = {
+            "openapi": "3.1.0",
+            "components": {"schemas": {
+                "CreateJob": {"type": "object", "properties": {"model": {"type": "string"}},
+                              "required": ["model"]},
+                "Job": {"type": "object", "properties": {"job_id": {"type": "string"}},
+                        "required": ["job_id"]},
+            }},
+            "paths": {"/jobs": {"post": {
+                "requestBody": {"content": {"application/json": {
+                    "schema": {"$ref": "#/components/schemas/CreateJob"}}}},
+                "responses": {"202": {"content": {"application/json": {
+                    "schema": {"$ref": "#/components/schemas/Job"}}}},
+                },
+            }}},
+        }
+        contract = {"operations": [{
+            "path": "/jobs", "method": "post", "request_schema": True,
+            "request_properties": ["model"], "request_required": ["model"],
+            "response_statuses": [202], "response_properties": {"202": ["job_id"]},
+            "response_required": {"202": ["job_id"]},
+        }]}
         self.assertEqual(validate_openapi(schema, contract), [])
 
     def test_missing_path_schema_response_properties_and_auth_are_reported(self):

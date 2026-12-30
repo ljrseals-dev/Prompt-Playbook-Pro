@@ -12,6 +12,7 @@ VALID_STATUSES = {
     "BLOCKED — USER APPROVAL REQUIRED", "UNAVAILABLE", "DISABLED",
     "UNSUPPORTED", "UNVERIFIED", "RUNTIME-OBSERVED", "SCHEMA-VERIFIED",
 }
+UTC_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z$")
 
 
 def valid_sha256(value):
@@ -21,10 +22,15 @@ def valid_sha256(value):
 def validate_evidence_record(record):
     required = ("record_id", "timestamp_utc", "source_revision", "status", "evidence")
     errors = [f"missing {key}" for key in required if not record.get(key)]
+    timestamp = record.get("timestamp_utc", "")
+    if timestamp and not UTC_RE.fullmatch(timestamp):
+        errors.append("invalid UTC timestamp")
     if record.get("status") and record["status"] not in VALID_STATUSES:
         errors.append("invalid status")
     if record.get("source_revision", "").lower() in {"unknown", "todo", "tbd", "latest", "main"}:
         errors.append("source revision is not immutable")
+    if record.get("status") == "VERIFIED" and not record.get("runtime_observed"):
+        errors.append("unsupported verification claim")
     digests = record.get("sha256", [])
     for digest in digests:
         if not valid_sha256(digest):
@@ -50,6 +56,18 @@ class EvidenceAcceptanceTests(unittest.TestCase):
                          "source revision is not immutable", "invalid SHA-256"):
             self.assertIn(expected, errors)
 
+    def test_unsupported_verified_claim_is_rejected(self):
+        record = {"record_id": "fixture-003", "timestamp_utc": "2026-12-30T00:00:00Z",
+                  "source_revision": "a" * 40, "status": "VERIFIED",
+                  "evidence": ["source inspection only"]}
+        self.assertIn("unsupported verification claim", validate_evidence_record(record))
+
+    def test_placeholder_or_repeated_hash_is_rejected(self):
+        record = {"record_id": "fixture-004", "timestamp_utc": "2026-12-30T00:00:00Z",
+                  "source_revision": "a" * 40, "status": "NOT RUN",
+                  "evidence": ["fixture"], "sha256": ["0" * 64]}
+        self.assertIn("invalid SHA-256", validate_evidence_record(record))
+
     def test_qualification_record_has_required_fields(self):
         body = (ROOT / "work-orders/unsloth/qualification-004-test-record.md").read_text(encoding="utf-8")
         for field in ("Timestamp (UTC)", "Source revision", "Status", "Evidence", "Limitations"):
@@ -63,8 +81,11 @@ class EvidenceAcceptanceTests(unittest.TestCase):
             ROOT / "evidence/unsloth/qualification/route-reconciliation.md",
             ROOT / "evidence/unsloth/qualification/no-torch-verification.md",
         )
+        revisions = set()
         for path in paths:
-            self.assertIn(PINNED_SOURCE, path.read_text(encoding="utf-8"))
+            body = path.read_text(encoding="utf-8")
+            revisions.update(re.findall(r"unslothai/unsloth@([0-9a-f]{40})", body))
+        self.assertEqual(revisions, {PINNED_SOURCE})
 
     def test_manifest_schema_has_required_identity_and_governance_fields(self):
         body = (ROOT / "evidence/unsloth/qualification/model-manifest-record.schema.md").read_text(encoding="utf-8").lower()

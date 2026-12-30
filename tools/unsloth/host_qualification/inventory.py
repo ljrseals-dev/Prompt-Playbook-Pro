@@ -7,6 +7,7 @@ import json
 import platform
 import shutil
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 
 try:
@@ -37,7 +38,8 @@ def installed_runtimes():
 def disk_inventory():
     try:
         usage = shutil.disk_usage(Path.home())
-        return {"capacity_bytes": usage.total, "available_bytes": usage.free}
+        return {"capacity_bytes": usage.total, "available_bytes": usage.free,
+                "scope": "filesystem containing the current user's home directory"}
     except Exception as exc:
         return {"status": f"unavailable: {type(exc).__name__}"}
 
@@ -45,11 +47,12 @@ def disk_inventory():
 def build_report():
     report = {
         "schema_version": "1.0",
+        "collector_version": "1.0",
+        "collection_timestamp_utc": datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z"),
         "collection_mode": "read-only; non-privileged; no network; no writes",
         "os": {
             "system": platform.system() or None,
             "release": platform.release() or None,
-            "version": platform.version() or None,
             "machine": platform.machine() or None,
             "architecture": platform.architecture()[0] or None,
         },
@@ -59,7 +62,12 @@ def build_report():
         "disk": disk_inventory(),
     }
     try:
-        report["platform_measurements"] = collect_platform()
+        measurements = collect_platform()
+        report["platform_measurements"] = measurements
+        if measurements.get("os_name"):
+            report["os"]["distribution_name"] = measurements["os_name"]
+        if measurements.get("os_version"):
+            report["os"]["distribution_version"] = measurements["os_version"]
     except Exception as exc:
         report["platform_measurements"] = {"status": f"unavailable: {type(exc).__name__}"}
     return report
@@ -67,4 +75,4 @@ def build_report():
 
 if __name__ == "__main__":
     json.dump(build_report(), sys.stdout, indent=2, sort_keys=True)
-    sys.stdout.write("\\n")
+    sys.stdout.write(chr(10))

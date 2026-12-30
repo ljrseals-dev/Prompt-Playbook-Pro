@@ -10,12 +10,18 @@ The report is emitted to stdout. Redirecting it to a file is an explicit operato
 
 Unknown measurements are null or explicitly unavailable. Missing data is not a compatibility failure or a compatibility pass.
 
-## OpenAPI capture
+## Local API discovery
 
-Only when the operator has an existing local Studio instance and explicitly supplies its loopback URL:
+Only when the operator has an existing local Studio instance and explicitly supplies its loopback URL, the pinned source confirms a cheap liveness route and an OpenAPI route. Use the liveness utility:
+
+    python tools/unsloth/host_qualification/probe_liveness.py --url http://127.0.0.1:8000/api/liveness
+
+Use the schema capture utility:
 
     python tools/unsloth/host_qualification/capture_openapi.py --url http://127.0.0.1:8000/openapi.json
 
-The capture utility permits only localhost or loopback IP addresses, rejects redirects, makes one GET request, sends no credentials, and prints status, content type, SHA-256 and the schema. It does not scan ports, retry alternate addresses, call MCP, or invoke application operations. If the server requires authentication, do not put API keys on the command line.
+Both tools make one GET to an exact allowlisted path, permit only localhost or loopback IP literals, disable proxy use, reject redirects, send no credentials, and write nothing. Liveness responses are capped at 64 KiB; OpenAPI responses are capped at 8 MiB and hashed with SHA-256. They do not scan ports, retry alternate addresses, call MCP, or invoke application operations.
+
+The /api/health endpoint exists in pinned source, but its default path may initiate background hardware detection; it is not called by these read-only probes. Do not place API keys on command lines.
 
 No local Studio URL has been provided. No request has been made.

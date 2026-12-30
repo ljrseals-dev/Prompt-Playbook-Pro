@@ -34,6 +34,15 @@ def _relevant_processes(raw):
     return result[:100]
 
 
+def _os_release():
+    data = {}
+    for line in _read_text("/etc/os-release").splitlines():
+        if "=" in line:
+            key, value = line.split("=", 1)
+            data[key] = value.strip().strip('"')
+    return data.get("PRETTY_NAME") or data.get("NAME"), data.get("VERSION_ID")
+
+
 def collect():
     cpuinfo = _read_text("/proc/cpuinfo")
     model = next((line.split(":", 1)[1].strip() for line in cpuinfo.splitlines()
@@ -61,7 +70,9 @@ def collect():
     if nvidia:
         gpus.append({"nvidia_smi": nvidia.splitlines()[:8]})
     processes = _relevant_processes(_query(["ps", "-eo", "pid=,comm="]))
-    return {"cpu": {"model": model, "instruction_flags": flags},
+    os_name, os_version = _os_release()
+    return {"os_name": os_name, "os_version": os_version,
+            "cpu": {"model": model, "instruction_flags": flags},
             "ram_total_bytes": ram, "gpu": gpus or None,
             "processes": processes or None,
             "measurement_notes": "GPU model/VRAM/driver data depends on available read-only system tools."}

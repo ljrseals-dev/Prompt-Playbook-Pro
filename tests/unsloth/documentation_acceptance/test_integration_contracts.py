@@ -17,7 +17,9 @@ class IntegrationContractTests(unittest.TestCase):
             with self.subTest(target=name):
                 self.assertTrue(path.exists())
                 body = path.read_text(encoding="utf-8").lower()
-                self.assertTrue(any(x in body for x in ("not integrated", "read-only", "not modified")))
+                self.assertTrue(any(x in body for x in (
+                    "not integrated", "read-only", "not modified", "target repository untouched"
+                )))
 
     def test_no_implicit_auth_or_privilege_inheritance(self):
         body = (ROOT / "evidence/unsloth/qualification/integration-contract.md").read_text(encoding="utf-8").lower()
