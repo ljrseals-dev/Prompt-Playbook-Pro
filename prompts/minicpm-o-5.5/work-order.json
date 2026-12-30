@@ -201,7 +201,6 @@
   },
   "corpus": {
     "status": "WRITTEN — NOT COMPILED/RUN",
-    "hearigs_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/26",
     "branch": "5sh/minicpm-o55-corpus-mainline-026",
     "dataset_repo": "podscripter-project/test-fixtures",
     "dataset_revision": "6e1c1eced6e68bb35b1f1d89c56478229201a2f7",
@@ -235,6 +234,7 @@
       "No natural environmental recordings acquired",
       "No corpus audio acquired in this execution environment",
       "No real MiniCPM inference or WER/CER results"
-    ]
+    ],
+    "hearings_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/26"
   }
 }
