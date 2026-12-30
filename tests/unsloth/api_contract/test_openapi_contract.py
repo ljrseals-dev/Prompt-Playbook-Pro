@@ -26,6 +26,20 @@ def _resolve_local_ref(document, schema):
     return current if isinstance(current, dict) else {}
 
 
+def _effective_security(document, operation):
+    requirements = operation["security"] if "security" in operation else document.get("security")
+    if not isinstance(requirements, list) or not requirements:
+        return False, "security requirement is absent or explicitly empty"
+    schemes = document.get("components", {}).get("securitySchemes", {})
+    for requirement in requirements:
+        if not isinstance(requirement, dict) or not requirement:
+            return False, "security requirement contains no schemes"
+        unknown = set(requirement) - set(schemes)
+        if unknown:
+            return False, f"security schemes are undefined: {sorted(unknown)}"
+    return True, ""
+
+
 def validate_openapi(document, contract):
     errors = []
     paths = document.get("paths")
@@ -36,7 +50,8 @@ def validate_openapi(document, contract):
         if method not in {"get", "post", "put", "patch", "delete", "options", "head"}:
             errors.append(f"unsupported method {method}")
             continue
-        operation = paths.get(path, {}).get(method)
+        path_item = paths.get(path, {})
+        operation = path_item.get(method) if isinstance(path_item, dict) else None
         if operation is None:
             errors.append(f"missing operation {method.upper()} {path}")
             continue
@@ -66,8 +81,10 @@ def validate_openapi(document, contract):
             missing_required = set(required) - set(schema.get("required", ()))
             if missing_required:
                 errors.append(f"response required fields missing for {method.upper()} {path} {status}: {sorted(missing_required)}")
-        if item.get("security_required") and "security" not in operation and "security" not in document:
-            errors.append(f"security requirement unspecified for {method.upper()} {path}")
+        if item.get("security_required"):
+            secure, reason = _effective_security(document, operation)
+            if not secure:
+                errors.append(f"authentication not established for {method.upper()} {path}: {reason}")
     return errors
 
 
@@ -75,6 +92,7 @@ class OpenApiContractTests(unittest.TestCase):
     def test_valid_fixture(self):
         schema = {
             "openapi": "3.1.0",
+            "components": {"securitySchemes": {"ApiKeyAuth": {"type": "apiKey", "in": "header", "name": "X-API-Key"}}},
             "security": [{"ApiKeyAuth": []}],
             "paths": {
                 "/jobs": {
@@ -156,6 +174,27 @@ class OpenApiContractTests(unittest.TestCase):
             }]
         }
         self.assertEqual(len(validate_openapi(schema, contract)), 4)
+
+    def test_operation_empty_security_overrides_global_security(self):
+        schema = {
+            "openapi": "3.1.0",
+            "components": {"securitySchemes": {"ApiKeyAuth": {"type": "apiKey", "in": "header", "name": "X-API-Key"}}},
+            "security": [{"ApiKeyAuth": []}],
+            "paths": {"/jobs": {"post": {"security": [], "responses": {"202": {}}}}},
+        }
+        contract = {"operations": [{"path": "/jobs", "method": "post",
+                                    "request_schema": False, "security_required": True}]}
+        errors = validate_openapi(schema, contract)
+        self.assertEqual(len(errors), 1)
+        self.assertIn("explicitly empty", errors[0])
+
+    def test_unknown_security_scheme_is_rejected(self):
+        schema = {"openapi": "3.1.0", "security": [{"MissingScheme": []}],
+                  "components": {"securitySchemes": {}},
+                  "paths": {"/jobs": {"post": {"responses": {"202": {}}}}}}
+        contract = {"operations": [{"path": "/jobs", "method": "post",
+                                    "request_schema": False, "security_required": True}]}
+        self.assertIn("undefined", validate_openapi(schema, contract)[0])
 
     def test_create_endpoint_does_not_imply_cancellation(self):
         schema = {"openapi": "3.1.0", "paths": {"/jobs": {"post": {"responses": {"202": {}}}}}}
