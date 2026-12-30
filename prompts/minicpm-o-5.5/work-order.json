@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "work_order_id": "5SH-MINICPM-O55-INTEGRATION-001",
-  "playbook_version": "1.0.0",
+  "playbook_version": "1.1.0",
   "collection": "minicpm-o-5.5",
   "target_repository": "ljrseals-dev/5-Senses-hearings",
   "companion_repository": "ljrseals-dev/Prompt-Playbook-Pro",
@@ -74,5 +74,59 @@
     "mock_claimed_as_real_inference",
     "unsupported_hardware"
   ],
-  "release_rule": "Only capabilities demonstrated by real local inference with reproducible evidence may be accepted. Hash integrity is not a trust assertion."
+  "release_rule": "Only capabilities demonstrated by real local inference with reproducible evidence may be accepted. Hash integrity is not a trust assertion.",
+  "implementation_findings": {
+    "work_order": "5SH-MINICPM-O55-EXECUTION-003",
+    "model_revision": "409762fc4236f3ed9b1e32bbcd68522a6ca4817f",
+    "runtime_revision": "151327f1755f0f63c5dd5e3b7ad1245d160ae09f",
+    "declared_artifact_count": 10,
+    "declared_artifact_bytes": 24663487616,
+    "declared_artifact_size_gib": 22.97,
+    "upstream_license": "Apache-2.0",
+    "downstream_license_review_status": "REVIEW_REQUIRED",
+    "local_artifacts_present": false,
+    "local_artifact_hashes_verified": false,
+    "runtime_source_contains_o5_pipeline": true,
+    "pinned_runtime_readme_describes_older_model": true,
+    "pinned_runtime_has_omni_server_target": false,
+    "hearing_integration": "separate C++ wrapper around pinned omni O5 API; audio-only; TTS and vision disabled",
+    "runtime_build_status": "WRITTEN — NOT COMPILED/RUN",
+    "real_inference_status": "NOT_RUN",
+    "streaming_status": "NOT_IMPLEMENTED",
+    "offline_gate": "Linux unshare -n with loopback-only interfaces and no default IPv4/IPv6 route"
+  },
+  "implementation_status": {
+    "one_shot_audio_understanding": "WRITTEN — NOT COMPILED/RUN",
+    "real_model_acceptance": "BLOCKED — EVIDENCE PROVIDED",
+    "streaming_audio": "NOT_IMPLEMENTED",
+    "full_duplex": "NOT_IMPLEMENTED",
+    "speaker_aware_audio": "NOT_IMPLEMENTED",
+    "optional_noise_reduction": "NOT_IMPLEMENTED",
+    "sqlite_memory_provenance": "NOT_IMPLEMENTED_FOR_MINICPM_O",
+    "application_backend_ui": "NOT_IMPLEMENTED"
+  },
+  "acceptance_rules": {
+    "real_inference_required": true,
+    "mocked_inference_can_pass": false,
+    "all_ten_artifacts_must_be_hash_verified": true,
+    "license_must_be_explicitly_approved": true,
+    "strict_offline_requires_os_level_network_denial": true,
+    "no_remote_fallback": true,
+    "generated_descriptions_are_not_verified_transcripts": true,
+    "streaming_requires_separate_live_api_evidence": true
+  },
+  "execution_snapshot": {
+    "hearings_main_at_reconciliation": "5797a0262f8e41dbb6ce27572a9f5b2d0469c2da",
+    "hearings_consolidation_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/12",
+    "current_evidence_classification": "WRITTEN — NOT COMPILED/RUN",
+    "environment": {
+      "os": "Debian 13 Linux",
+      "cpu": "AMD EPYC 9V74",
+      "available_cpus": 3,
+      "ram_gib": 5.8,
+      "swap_gib": 0,
+      "free_disk_gib": 30,
+      "gpu": "not detected"
+    }
+  }
 }
