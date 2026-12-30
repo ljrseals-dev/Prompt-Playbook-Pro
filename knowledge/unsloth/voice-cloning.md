@@ -5,7 +5,7 @@ Release notes advertise voice cloning/Qwen TTS, but exact model revision, refere
 
 ## Sources
 - https://github.com/unslothai/unsloth/releases
-- https://github.com/unslothai/unsloth/blob/main/studio/MCP.md
+- https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/studio/MCP.md
 
 ## Example
 No cloning test until source-voice ownership/authorization is documented and the model/task is pinned.
