@@ -58,3 +58,8 @@ Re-fetch all PRs, refs, and CI before relying on these anchors. The current obse
 ## Companion repository reconciliation
 
 Prompt-Playbook-Pro main includes PR #5 (merge commit `e0388e76d33d42bb840e16c0422292766800d3f1`). This is a documentation-only companion-repository update; no StackAlign application repository was modified. Re-run the prompt QA workflow on the current PR merge ref before integration.
+
+
+## Companion repository integration refresh
+
+Prompt-Playbook-Pro main now includes PR #5, PR #10 and PR #7; latest main SHA at this note is `06cb46441a9d0c0afab36e606d3fd021c48dced4`. No StackAlign application repository was modified. Re-run StackAlign prompt QA against the current PR merge ref before integration.
