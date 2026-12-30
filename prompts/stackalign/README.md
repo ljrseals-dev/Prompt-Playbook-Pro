@@ -55,3 +55,6 @@ These are separate states and must not be collapsed.
 - Prompt-Playbook-Pro PR #5: separate Hearings/MiniCPM-o collection; draft and not merged at the observed reconciliation.
 
 Re-fetch all PRs, refs, and CI before relying on these anchors. The current observed StackAlign main SHA is `721d86936278b92eac9c34aee3ef26982f1a48c1`; treat it as a timestamped observation, not a permanent pin.
+## Companion repository reconciliation
+
+Prompt-Playbook-Pro main includes PR #5 (merge commit `e0388e76d33d42bb840e16c0422292766800d3f1`). This is a documentation-only companion-repository update; no StackAlign application repository was modified. Re-run the prompt QA workflow on the current PR merge ref before integration.
