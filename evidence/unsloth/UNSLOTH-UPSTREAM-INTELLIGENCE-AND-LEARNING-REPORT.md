@@ -265,3 +265,60 @@ Research citations:
 - MCP lifecycle and file transfer constraints: upstream `studio/MCP.md`
 
 **Final status:** MILESTONE 1 IN PROGRESS. This report is a source-grounded initial audit, not proof of installation, inference, media generation, security, or performance.
+
+ 
+## 10. Pinned-source deepening — release and artifact evidence
+
+GitHub release API confirms tag v0.1.944-beta, publication 2026-12-30T13:15:14Z, release name “Meet Unsloth Creative Studio”, prerelease=false, draft=false and immutable=false. The tag target and commit API both identify 286bf614d873407cbeff6c5cd54a4abe1c7eedd6. GitHub reports the commit signature verified=true, reason=valid. The release API exposes SHA-256 digests and byte sizes for nine assets (latest.json plus eight platform installers); see release-verification.md for the complete table.
+
+GitHub-provided asset digests have not been recomputed from downloaded bytes, and desktop binary signatures have not been checked. No release asset was downloaded. Do not call the installer signed or locally verified based on commit-signature verification.
+
+The release API reports prerelease=false despite the beta suffix in the tag. It also reports immutable=false. Record the raw metadata rather than collapsing these fields into a single release-channel claim.
+
+## 11. Pinned media catalog findings
+
+The pinned studio/backend/assets/media-models.json is schemaVersion 1, updated 2026-12-26. It identifies distinct image and video workflows and includes repository IDs, estimated download bytes, companion quantizations, default generation settings and some use restrictions. See model-compatibility-matrix.md.
+
+This source corrects an important ambiguity in the initial model list: MiniMax-H3-Image is an image editing model in the pinned catalog, not a video generator. Video examples include Wan 2.2 TI2V 5B, NVIDIA Cosmos3 Edge/Nano and LTX-2.5. The LTX-2.5 catalog entry is explicitly labelled “Video with sound”. FLUX 3 Image Klein, Qwen-Image-2.1 and MiniMax-H3-Image have materially different catalog size and license notes.
+
+Audio is handled through a dynamic audio.cpp catalog. The pinned source classifies task types as tts, music, asr and sep, and model status as supported, community, experimental, testing or wip. Kokoro and Qwen TTS are named in release notes. PocketTTS was not confirmed in the inspected pinned static catalog/release excerpt and remains UNVERIFIED.
+
+## 12. API route correction and exact route registration
+
+Pinned studio/backend/main.py lines 2414–2425 register:
+- inference_router at /api/inference and /v1
+- inference_studio_router at /api/inference
+- video_router, video_openai_router and video_restyle_router at /api/inference
+- media_catalog_updates_router and audio_tools_router at /api/inference
+- video_openai_router also at /v1
+- openai_fine_tuning_router and systemone_router at /v1
+
+The backend source comment says Unsloth-only video endpoints are not exposed on the OpenAI-compatible prefix. The correct interpretation is that some video routes are Unsloth-specific while an OpenAI-compatible video router is also registered at /v1. Do not claim all video is outside /v1 or that all /api/inference routes are OpenAI-compatible.
+
+The backend sets the OpenAPI path to /openapi.json. A runtime client must capture this schema from the exact pinned server, hash it, and derive request/response contracts. The exact audio operation paths and payloads remain to be read from pinned route source/OpenAPI; do not guess.
+
+## 13. Project assessment summary
+
+The four target repositories were read-only inspected at these main SHAs:
+- Lux: f106aa4f564d843c91e5f28b442f45e6d5e0f554
+- Filmtool: 7b12948d597bf1a62d76464a1c9e082026b5fe14
+- 5-Senses Hearings: 2cd41bab38191a05e628c25520372898aec1cdb2
+- Cryptnode: c9945a243278fb9e988d9e3cdf7932c68d195db5
+
+Filmtool is the strongest media-job candidate because it already has an OTIO canonical timeline, pluggable renderer, FFmpeg media pipeline, structured StageResult, local ASR and explicit overwrite protection. Lux can accept AI reference assets only; its scientific measurements remain authoritative. 5-Senses Hearings is a candidate for optional task-specific speech/audio providers while preserving consent, local model registry and existing recognition. Cryptnode can evaluate Unsloth behind its existing restricted OpenAI-compatible inference gateway; model output remains untrusted and high-risk operations stay disabled.
+
+No target project repository was modified. These are README-level initial assessments, not full source audits or implementation approvals. Details and boundaries are in project-integration-assessments.md.
+
+## 14. New evidence and work-order artifacts
+
+Added:
+- release-verification.md
+- model-compatibility-matrix.md
+- hardware-compatibility-matrix.md
+- licensing-matrix.md
+- project-integration-assessments.md
+- installation-validation.md
+- security-validation.md
+- media-adapter-contract.md
+
+Installation, model downloads, runtime tests, API requests, generation tests, performance measurements and security tests remain NOT RUN. No install or model download was performed.
