@@ -25,6 +25,10 @@ This is a documentation and prompt-quality collection. It does not itself implem
 | STACKALIGN-PR-ACCEPTANCE | 11-pr-acceptance.md | Exact-head PR gate |
 | STACKALIGN-RELEASE-ACCEPTANCE | 12-release-acceptance.md | Release-readiness gate |
 
+## Program work order
+
+See [PPP-STACKALIGN-AUTONOMOUS-ENGINEERING-001](../../work-orders/PPP-STACKALIGN-AUTONOMOUS-ENGINEERING-001.md) for reconciliation, validation, safety and completion gates.
+
 ## Use
 
 1. Run reconnaissance against the latest GitHub `main`.
