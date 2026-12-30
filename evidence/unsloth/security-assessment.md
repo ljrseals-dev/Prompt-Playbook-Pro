@@ -45,3 +45,10 @@ The installer health check queries 127.0.0.1:<port>/api/health and verifies an i
 ## Acceptance
 
 All findings above are SOURCE-VERIFIED from pinned source. Installer execution, OS sandbox operation, auth tests, CORS tests, adversarial tests and runtime exposure checks remain NOT RUN.
+
+
+## Docker deployment source observations
+
+Pinned docker/Dockerfile.studio describes Studio on port 8000, JupyterLab on 8888 and optional SSH on 22. It documents generated Studio/Jupyter passwords printed to logs unless supplied by environment. SSHD is disabled by default unless an SSH public key is provided. The Dockerfile comments state services run as root in this image (non-root parity is a follow-up). The sample docker run uses host port mappings without explicit 127.0.0.1 binding; such mappings can expose services on all host interfaces. For local-only use, bind each published port explicitly to 127.0.0.1 and do not publish SSH unless separately approved.
+
+This container profile is not automatically equivalent to the desktop local-only defaults. Container build/run, auth and network exposure were NOT RUN.
