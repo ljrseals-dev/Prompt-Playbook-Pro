@@ -1,0 +1,78 @@
+{
+  "schema_version": "1.0",
+  "work_order_id": "5SH-MINICPM-O55-INTEGRATION-001",
+  "playbook_version": "1.0.0",
+  "collection": "minicpm-o-5.5",
+  "target_repository": "ljrseals-dev/5-Senses-hearings",
+  "companion_repository": "ljrseals-dev/Prompt-Playbook-Pro",
+  "upstream": {
+    "model_repository": "https://huggingface.co/openbmb/MiniCPM-o-5_5",
+    "source_repository": "https://github.com/OpenBMB/MiniCPM-o",
+    "desktop_harness": "https://github.com/OpenBMB/CPM-o-Desktop"
+  },
+  "execution": {
+    "ground_truth": "current GitHub default-branch SHA resolved at execution time",
+    "mode": [
+      "offline-first",
+      "privacy-preserving",
+      "reproducible",
+      "evidence-driven"
+    ],
+    "orchestrator": "Apple Cider only if independently confirmed available; otherwise report unavailable",
+    "branch_policy": "new branch from reconciled stacked dependency head; no force-push; no direct main writes",
+    "runtime_dependency_on_companion": false,
+    "real_model_acceptance_required": true,
+    "platform_strategy": {
+      "reference_platform": "Linux",
+      "architecture": "OS-agnostic",
+      "platform_specific_claims": "must be verified independently",
+      "compatibility_targets": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "hardware_profile": "not yet specified; do not infer"
+    }
+  },
+  "capabilities": [
+    "audio_understanding",
+    "speech_generation",
+    "streaming_audio",
+    "full_duplex",
+    "speaker_aware_audio",
+    "optional_noise_reduction"
+  ],
+  "evidence_required": [
+    "repository_pr_reconciliation",
+    "immutable_model_revision",
+    "license_and_artifact_provenance",
+    "sha256_per_file",
+    "pinned_runtime_and_sbom",
+    "offline_network_denial",
+    "raw_audio_inference",
+    "hardware_and_resource_measurements",
+    "privacy_consent_falsification",
+    "current_ci_run_ids"
+  ],
+  "statuses": [
+    "NOT_RUN",
+    "BLOCKED",
+    "FAILED",
+    "PASSED",
+    "PASSED_WITH_LIMITATIONS",
+    "REVIEW_REQUIRED"
+  ],
+  "stop_conditions": [
+    "unclear_license",
+    "missing_immutable_revision",
+    "missing_file_hash",
+    "unsafe_pickle_or_unreviewed_remote_code",
+    "unexpected_network_egress",
+    "consent_failure",
+    "path_or_symlink_escape",
+    "failed_or_missing_required_ci",
+    "mock_claimed_as_real_inference",
+    "unsupported_hardware"
+  ],
+  "release_rule": "Only capabilities demonstrated by real local inference with reproducible evidence may be accepted. Hash integrity is not a trust assertion."
+}
