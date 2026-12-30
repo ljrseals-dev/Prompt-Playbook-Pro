@@ -136,3 +136,8 @@ Lux PR #4 has now been merged as `6f604b3a0b08bff8602279cd6904e733f716e49d`. Its
 The next work must start from the live current `main`, not the already-merged continuation branch. Remaining acceptance gates are authoritative CIE reference comparison, independent scientific falsification, reproducible performance/memory benchmarks and broader measured-data validation. See `LUX-M3-POSTMERGE-STATUS-003.md`.
 
 Apple Cider remains the designated orchestrator, but no Apple Cider execution is claimed for the direct GitHub work recorded here.
+
+
+## Prompt-Playbook-Pro companion update
+
+Prompt-Playbook-Pro main now includes PR #5 at `e0388e76d33d42bb840e16c0422292766800d3f1`. This work-order PR remains documentation-only; it does not modify the Lux application repository. Re-run documentation QA on the current PR merge ref before integration.
