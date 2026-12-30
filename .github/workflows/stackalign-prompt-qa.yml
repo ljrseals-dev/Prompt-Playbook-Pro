@@ -9,11 +9,12 @@ on:
       - "tests/adversarial_stackalign_prompt_cases.json"
       - ".github/workflows/stackalign-prompt-qa.yml"
   push:
-    branches: [main]
+    branches: [main, "stackalign/**"]
     paths:
       - "prompts/stackalign/**"
       - "scripts/validate_stackalign_prompts.py"
       - "tests/test_stackalign_prompt_validator.py"
+      - "tests/adversarial_stackalign_prompt_cases.json"
       - ".github/workflows/stackalign-prompt-qa.yml"
 
 permissions:
