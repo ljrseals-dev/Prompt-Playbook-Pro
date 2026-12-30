@@ -260,3 +260,18 @@ single upstream translation unit for GNU C++ only; it does not change upstream
 source and does not relax diagnostics for other files. The corrected build
 has not yet been run successfully. Preserve WRITTEN — NOT COMPILED/RUN until
 a new CI run proves both runtime targets compile and execute their help paths.
+
+
+## Execution 003 — current CI and CMake findings
+
+- Hearings current main: `46e2812450e48573e3ac6270189b694cc0c72a40`. Its Git tree matches `806618ef8b51da8adacbc2f418c182af9aa6a389`; the later revert commits restored the prior mainline tree after two accidental direct-to-main updates. No intended MiniCPM runtime or app changes remain on main.
+- PR #23 is the current runtime/adapter PR; PR #24 is the stacked SQLite/privacy/application PR. Both remain draft.
+- Full Python 3.11 and 3.12 suites passed in PR #21 run `52700027761`. The earlier runtime preflight failed because the source compile option was not applied to the upstream source directory.
+- The current CMake fix uses `set_source_files_properties(... DIRECTORY "${LLAMA_OMNI_SOURCE_DIR}/src" ...)`, because that is the directory that adds `llama-model-loader.cpp` to the upstream `llama` target. The build script identifies GNU C++ from `CMakeCXXCompiler.cmake` and requires the exact compile command in `compile_commands.json` to contain `-fpermissive`; otherwise it fails before compilation.
+- Current PR #23 run `52700233239`: full Python 3.11 and 3.12 suites passed; the pinned runtime build job is still in progress. This is not yet a runtime build success.
+- PR #24 run `52700298175`: Python 3.11 full suite passed; Python 3.12 and runtime build were still running at the latest check.
+- The manifest remains `REVIEW_REQUIRED`, local model artifacts are absent, and no genuine inference, WER/CER, hardware benchmark or OS network-denial result exists.
+- The Linux reference host has 5.8 GiB RAM and 30 GiB free disk, insufficient to establish compatibility with the 22.97 GiB artifact set.
+- Apple Cider was not available in the execution surface. GitHub repository/CI operations were used directly; no autonomous agents are claimed.
+
+Keep runtime status `WRITTEN — NOT COMPILED/RUN` until the new source-directory compile-flag preflight passes, both runtime targets build, both CLI help commands execute, and required CI is green. No PR may be merged while the mandatory runtime build is failed, missing or pending.
