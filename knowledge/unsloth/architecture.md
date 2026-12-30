@@ -5,8 +5,8 @@ Unsloth is documented as Desktop, Studio and Core. Treat these as separate produ
 
 ## Sources
 - Pinned release: https://github.com/unslothai/unsloth/releases/tag/v0.1.944-beta
-- Backend (mutable main reference): https://github.com/unslothai/unsloth/blob/main/studio/backend/main.py
-- Package metadata: https://github.com/unslothai/unsloth/blob/main/pyproject.toml
+- Backend (mutable main reference): https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/studio/backend/main.py
+- Package metadata: https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/pyproject.toml
 
 ## Example
 Record the product surface, server version, source revision, backend type and model task before integrating. Do not use mutable `main` as a substitute for pinned release source.
