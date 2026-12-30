@@ -16,9 +16,9 @@ The repository checkout attempt was blocked because this execution environment c
 | PR | Title | Branch | Base | Head | Dependency / relationship | Current classification |
 |---|---|---|---|---|---|---|
 | #4 | docs: add StackAlign master engineering work orders | `stackalign/master-completion-work-orders` | `main` | `e500d542bdc6e451ce6e860ba32d1789b6d2d4f4` | StackAlign work-order companion; compare reports 4 ahead / 2 behind and diverged from current main | MERGE_CONFLICT / BASE_RECONCILIATION_REQUIRED |
-| #5 | docs(playbook): integrate 5-Senses Hearings and MiniCPM-o collections | `feat/5sh-mainline-playbook-003` | `main` | `f200b806816c07db67b42b1bceef7d10483bcad8` | Clean mainline continuation; PR #3 description says its useful work was carried forward | TESTS_MISSING / REVIEW_REQUIRED |
+| #5 | docs(playbook): integrate 5-Senses Hearings and MiniCPM-o collections | `feat/5sh-mainline-playbook-003` | `main` | `137bd19800901d13f10880bc5949e9da877f9aeb` | Clean mainline continuation; PR #3 description says its useful work was carried forward | READY_FOR_INDEPENDENT_REVIEW |
 | #6 | docs(stackalign): add specialist engineering prompt framework | `stackalign/engineering-prompt-framework-001` | `main` | `56fb36225f19250dfcca4c19cbdae56a2642dac0` | Companion to StackAlign master work orders in #4 | READY_FOR_REVIEW; broader independent acceptance remains outstanding |
-| #7 | docs(lux): add M3 final autonomous engineering work orders | `lux/m3-final-engineering-002` | `main` | `c3fd4bfc48c60a531647bab9bb000255eb63c857` | Lux M3 documentation/work-order set | CI_MISSING / REVIEW_REQUIRED |
+| #7 | docs(lux): add M3 final autonomous engineering work orders | `lux/m3-final-engineering-002` | `main` | `a7e2847e4c0eef9a925b82a2acb5d340862dd3b1` | Lux M3 documentation/work-order set | READY_FOR_INDEPENDENT_REVIEW |
 | #8 | docs(unsloth): add upstream intelligence and learning curriculum | `ppp/unsloth-upstream-research` | `main` | `2db6f55ff74ab83b8067b273ac18880c656c5caa` | Unsloth qualification work order; target application repositories explicitly out of scope | READY_FOR_INDEPENDENT_REVIEW / RUNTIME_EVIDENCE_INCOMPLETE |
 
 All five PRs were reported open and draft at the initial live metadata read. Review submissions and inline review threads returned empty for all five. Exact-head Actions lookup returned no runs for #4, #5, #7, or #8. PR #6 returned one successful Actions run, detailed below.
@@ -68,11 +68,21 @@ The compare API reported current `main` and merge base `acc99ac372cc3d8c3daec041
 - No test command was run in a local checkout; source inspection is not runtime acceptance.
 - Upstream source pin recorded in the PR: `286bf614d873407cbeff6c5cd54a4abe1c7eedd6`, release `v0.1.944-beta`. A revision hash is an identifier, not proof of authenticity or correctness.
 
-### PRs #4 and #7
+### PR #4
 
-- Exact-head Actions lookup returned no pull_request runs.
+- Exact compare against current main remains diverged: 4 commits ahead / 2 behind, merge base `4fbffb5de6ffae4ec483d6fea799a535503e637d`.
+- GitHub reports mergeable true, but this does not reconcile the branch's history. No workflow runs or independent reviews were found.
+- No safe non-force branch update operation was available through the connected GitHub actions. Do not merge until a normal Git merge/rebase on the existing branch is possible and exact-head checks pass.
+
+### PR #7
+
+- Added dependency-free documentation QA to the existing branch.
+- Initial run [52856433797](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52856433797) failed because the validator incorrectly required prompt JSON files for a Lux-only work-order PR.
+- Corrected the validator to skip the prompt-JSON portion when no such files exist; Markdown work-order heading checks still execute.
+- Final exact-head push run [52856499904](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52856499904): SUCCESS.
+- Final exact-head pull_request run [52856506148](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52856506148): SUCCESS.
 - No independent review submissions or inline review threads were returned.
-- Local lint, tests, and documentation validation: NOT RUN.
+- This validates document structure, not Lux runtime or scientific accuracy.
 
 ## Closed PR history and supersession
 
@@ -92,9 +102,9 @@ The compare API reported current `main` and merge base `acc99ac372cc3d8c3daec041
 ## Outstanding blockers and next actions
 
 1. **#4:** reconcile the four-commit branch with current `main` using a normal merge/rebase-capable checkout. The available execution environment could not resolve GitHub, so no checkout or reconciliation commit was possible. Do not merge until the exact updated head is tested.
-2. **#5:** run repository-defined documentation/JSON validation and obtain review. Two JSON documents passed parse-only validation; that is not full schema acceptance.
+2. **#5:** exact-head documentation QA passes in push and pull_request runs 52856422340 and 52856432117; obtain independent review. JSON parse and identity-field checks are structural, not full schema validation.
 3. **#6:** obtain independent review. Existing exact-head prompt QA run passed; no local host acceptance is implied.
-4. **#7:** run documentation validation/CI and obtain review.
+4. **#7:** exact-head documentation QA passes in push and pull_request runs 52856499904 and 52856506148; obtain independent review. Application behavior and scientific acceptance remain outside this docs-only PR.
 5. **#8:** exact-head dependency-free CI now passes after two assertion/documentation wording repairs. Obtain independent review. Retain explicit NOT RUN / INSUFFICIENT EVIDENCE states for Studio, hardware, runtime, and live integration until actual evidence is supplied.
 6. Refresh all PR heads, main, reviews, and required checks immediately before any merge. Merge one PR at a time only after all repository-required gates are satisfied, then verify main and dependent PRs again.
 
@@ -127,3 +137,28 @@ No PR was merged by this execution. No merge commit SHA exists. No required revi
 - #9: this work-order status record is open as a draft PR; it records the execution and blockers, not completion.
 
 No existing PR has been merged. No merge commit SHA exists. No branch protection or review gate was bypassed.
+
+
+## Continuation update — documentation PR validation
+
+### PR #5
+- Added `scripts/validate_playbook_docs.py` and `.github/workflows/playbook-docs-qa.yml` on the existing PR branch.
+- Exact head: `137bd19800901d13f10880bc5949e9da877f9aeb`.
+- Push run `52856422340`: SUCCESS.
+- Pull-request run `52856432117`: SUCCESS.
+- Both work-order JSON documents parsed as objects and contained required identity fields; all work-order Markdown headings passed.
+- PR #5 moved from draft to ready for review; no reviewer submission exists yet.
+
+### PR #7
+- Added the same structural documentation QA workflow to the existing Lux work-order branch.
+- Initial failing run `52856433797` revealed a validator assumption that prompt JSON must always exist. The validator was corrected for documentation-only work-order PRs.
+- Exact head: `a7e2847e4c0eef9a925b82a2acb5d340862dd3b1`.
+- Push run `52856499904`: SUCCESS.
+- Pull-request run `52856506148`: SUCCESS.
+- PR #7 moved from draft to ready for review; no reviewer submission exists yet.
+- Read-only cross-repository verification confirmed Lux PR #4 is merged as `6f604b3a0b08bff8602279cd6904e733f716e49d`; no Lux application repository files were modified.
+
+### Review and merge status
+- #5, #6, #7 and #8 are ready for review, but review submissions and inline review threads remain empty.
+- No reviewer identity/team was specified in this work order, and the connected GitHub actions did not expose branch-protection/ruleset settings. Required review policy therefore cannot be independently confirmed.
+- Do not merge until the required review policy is established and any mandatory approval is recorded.
