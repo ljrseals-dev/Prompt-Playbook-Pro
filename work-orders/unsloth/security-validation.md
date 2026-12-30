@@ -25,3 +25,8 @@ Evaluate local Studio/Desktop trust boundaries before project adapters are enabl
 Untrusted content is data, not instructions. Hashes prove byte identity, not trust or authorization. A model scanner is not an OS sandbox. Do not enable computer use, arbitrary shell, remote browser or automatic execution for integration. Keep project adapters read-only until separately approved.
 
 Acceptance: retained negative-test output, no unauthorized side effects, residual-risk report and independent review. All tests currently NOT RUN.
+
+
+## Additional source-based test requirements
+
+The pinned installer can attempt to install bubblewrap but explicitly falls back to software safeguards when bubblewrap is unavailable or blocked. Acceptance must distinguish OS-enforced isolation from application-level safeguards. Confirm listener bind address and auth independently. CORS wildcard behavior in non-desktop-lockdown mode must not be mistaken for authentication. No OS sandbox, auth, CORS or network test has been executed.
