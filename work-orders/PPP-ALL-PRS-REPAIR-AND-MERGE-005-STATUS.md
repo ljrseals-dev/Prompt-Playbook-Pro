@@ -109,8 +109,8 @@ No PR was merged by this execution. No merge commit SHA exists. No required revi
 - Added the Unsloth qualification GitHub Actions workflow to the existing PR branch (no replacement PR).
 - First workflow run failed with two reproducible assertion failures; both were traced to mismatched schema/test wording.
 - Updated the manifest schema heading and corrected the offline-contract assertion.
-- Final head: `566a2c8f890e29065e549e8eecfcacd57b4a857d`.
-- Exact-head Actions run `52855567408`: SUCCESS. Python compile step and all 33 unit tests passed.
+- Final head: `2db6f55ff74ab83b8067b273ac18880c656c5caa`.
+- Exact-head Actions run `52855939369`: SUCCESS. Python compile step and all 33 unit tests passed. Earlier successful run `52855567408` remains preserved for the previous tested head.
 - PR #8 is no longer draft and is ready for independent review. It is not merged.
 - Runtime Studio, hardware, live API, MCP, model workload, and cross-platform runtime acceptance remain NOT RUN / NOT AVAILABLE / INSUFFICIENT EVIDENCE.
 
