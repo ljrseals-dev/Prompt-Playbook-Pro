@@ -14,6 +14,6 @@ Create isolated, disposable fixtures and inject:
 - TLS challenge/DNS failure, invalid chain, failed reload and renewal interruption;
 - Nginx/Apache invalid config, activation race and rollback failure.
 
-Each test states preconditions, exact command, fixture isolation, expected safe behavior, observed behavior, exit code, cleanup and commit SHA. Include negative controls and prove the injection actually occurred. A test that only exercises a happy path is not adversarial evidence.
+Required evidence: each test states preconditions, exact command, fixture isolation, expected safe behavior, observed behavior, exit code, cleanup and commit SHA. Include negative controls and prove the injection actually occurred. A test that only exercises a happy path is not adversarial evidence.
 
 Never run destructive tests on production, operator data or an unapproved host. Do not use real credentials; use disposable secrets. Tests must fail if unsafe side effects occur. Record skipped/unavailable tests as NOT RUN with a specific reason.
