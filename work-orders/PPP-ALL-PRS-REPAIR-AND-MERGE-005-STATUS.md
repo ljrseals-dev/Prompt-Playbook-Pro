@@ -87,7 +87,7 @@ The compare API reported current `main` and merge base `acc99ac372cc3d8c3daec041
 - Retrieved selected files from #5, #6, and #8 for structural/source inspection.
 - Parsed the two #5 work-order JSON files successfully.
 - Retrieved #6 workflow job details and verified all five substantive workflow steps completed successfully.
-- Created this status record on a new branch from `main`; no existing PR branch or `main` was modified.
+- Created this status record on a new branch from `main`. Subsequent authorized changes updated the existing #6 PR metadata/body and the existing #8 branch (CI workflow, two documentation/test repairs, and qualification evidence record). `main` and all target application repositories remained unchanged.
 
 ## Outstanding blockers and next actions
 
