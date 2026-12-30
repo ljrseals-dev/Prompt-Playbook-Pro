@@ -19,7 +19,7 @@ The repository checkout attempt was blocked because this execution environment c
 | #5 | docs(playbook): integrate 5-Senses Hearings and MiniCPM-o collections | `feat/5sh-mainline-playbook-003` | `main` | `f200b806816c07db67b42b1bceef7d10483bcad8` | Clean mainline continuation; PR #3 description says its useful work was carried forward | TESTS_MISSING / REVIEW_REQUIRED |
 | #6 | docs(stackalign): add specialist engineering prompt framework | `stackalign/engineering-prompt-framework-001` | `main` | `56fb36225f19250dfcca4c19cbdae56a2642dac0` | Companion to StackAlign master work orders in #4 | READY_FOR_REVIEW; broader independent acceptance remains outstanding |
 | #7 | docs(lux): add M3 final autonomous engineering work orders | `lux/m3-final-engineering-002` | `main` | `c3fd4bfc48c60a531647bab9bb000255eb63c857` | Lux M3 documentation/work-order set | CI_MISSING / REVIEW_REQUIRED |
-| #8 | docs(unsloth): add upstream intelligence and learning curriculum | `ppp/unsloth-upstream-research` | `main` | `1a5fbc8009a7d344b66e6e8f71feb68e030fc30e` | Unsloth qualification work order; target application repositories explicitly out of scope | CI_MISSING / RUNTIME_EVIDENCE_INCOMPLETE |
+| #8 | docs(unsloth): add upstream intelligence and learning curriculum | `ppp/unsloth-upstream-research` | `main` | `566a2c8f890e29065e549e8eecfcacd57b4a857d` | Unsloth qualification work order; target application repositories explicitly out of scope | READY_FOR_INDEPENDENT_REVIEW / RUNTIME_EVIDENCE_INCOMPLETE |
 
 All five PRs were reported open and draft at the initial live metadata read. Review submissions and inline review threads returned empty for all five. Exact-head Actions lookup returned no runs for #4, #5, #7, or #8. PR #6 returned one successful Actions run, detailed below.
 
@@ -56,8 +56,12 @@ The compare API reported current `main` and merge base `acc99ac372cc3d8c3daec041
 
 ### PR #8
 
-- Exact-head Actions lookup for `1a5fbc8009a7d344b66e6e8f71feb68e030fc30e`: no pull_request runs returned; combined status list empty.
-- Reviewed the OpenAPI contract test, evidence-envelope test, and qualification test record from the exact PR head.
+- Added `.github/workflows/unsloth-qualification.yml` on the existing PR branch; it compiles qualification utilities/tests and runs the dependency-free unittest suite on Python 3.12.
+- First run [52855462883](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52855462883) failed on the first test head: 33 tests ran, two assertions failed because the test/schema wording was inconsistent.
+- Repaired the schema heading to explicitly say `runtime compatibility fields` and corrected the integration-contract test to assert the existing phrase `offline behavior must be explicit`.
+- Final exact-head run [52855567408](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52855567408) on `566a2c8f890e29065e549e8eecfcacd57b4a857d`: SUCCESS; compile and unittest steps passed.
+- PR #8 was moved from draft to ready for independent review. No review is recorded yet.
+- Reviewed the OpenAPI contract test, evidence-envelope test, and qualification test record from the PR branch.
 - The test record explicitly reports runtime API capture as `NOT AVAILABLE — NO LOCAL INSTANCE PROVIDED`, hardware compatibility as `INSUFFICIENT EVIDENCE`, and CI integration as `NOT RUN`.
 - Host inventory, Studio discovery, runtime workload qualification, platform behavior, and live MCP/API authorization: NOT RUN unless separately evidenced.
 - No local Studio instance or hardware evidence was supplied.
@@ -91,9 +95,35 @@ The compare API reported current `main` and merge base `acc99ac372cc3d8c3daec041
 2. **#5:** run repository-defined documentation/JSON validation and obtain review. Two JSON documents passed parse-only validation; that is not full schema acceptance.
 3. **#6:** obtain independent review. Existing exact-head prompt QA run passed; no local host acceptance is implied.
 4. **#7:** run documentation validation/CI and obtain review.
-5. **#8:** add/enable exact-head CI for the existing Python test suite if absent; run unit and security-contract tests; resolve any failures; retain explicit NOT RUN / INSUFFICIENT EVIDENCE states for Studio, hardware, runtime, and live integration until actual evidence is supplied.
+5. **#8:** exact-head dependency-free CI now passes after two assertion/documentation wording repairs. Obtain independent review. Retain explicit NOT RUN / INSUFFICIENT EVIDENCE states for Studio, hardware, runtime, and live integration until actual evidence is supplied.
 6. Refresh all PR heads, main, reviews, and required checks immediately before any merge. Merge one PR at a time only after all repository-required gates are satisfied, then verify main and dependent PRs again.
 
 ## Merge record
 
 No PR was merged by this execution. No merge commit SHA exists. No required review or CI gate was bypassed. No force-push was used.
+
+
+## Continuation update — 2026-12-30
+
+### Verified repair on PR #8
+- Added the Unsloth qualification GitHub Actions workflow to the existing PR branch (no replacement PR).
+- First workflow run failed with two reproducible assertion failures; both were traced to mismatched schema/test wording.
+- Updated the manifest schema heading and corrected the offline-contract assertion.
+- Final head: `566a2c8f890e29065e549e8eecfcacd57b4a857d`.
+- Exact-head Actions run `52855567408`: SUCCESS. Python compile step and all 33 unit tests passed.
+- PR #8 is no longer draft and is ready for independent review. It is not merged.
+- Runtime Studio, hardware, live API, MCP, model workload, and cross-platform runtime acceptance remain NOT RUN / NOT AVAILABLE / INSUFFICIENT EVIDENCE.
+
+### Updated PR #6 state
+- Exact-head workflow run `52719104985` passed on `56fb36225f19250dfcca4c19cbdae56a2642dac0`.
+- PR #6 was moved to ready for independent review; it is not merged.
+
+### Current disposition
+- #4: base reconciliation still blocked by unavailable local Git checkout; compare showed 4 ahead / 2 behind and diverged.
+- #5: two JSON work-order files passed parse-only validation; full docs validation and review remain outstanding.
+- #6: exact-head prompt QA passed; independent review outstanding.
+- #7: CI/docs validation and review outstanding.
+- #8: exact-head CI passed after repairs; independent review and all live runtime/hardware evidence outstanding.
+- #9: this work-order status record is open as a draft PR; it records the execution and blockers, not completion.
+
+No existing PR has been merged. No merge commit SHA exists. No branch protection or review gate was bypassed.
