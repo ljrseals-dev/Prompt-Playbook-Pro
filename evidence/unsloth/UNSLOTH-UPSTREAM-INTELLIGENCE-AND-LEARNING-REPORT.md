@@ -406,3 +406,8 @@ Relevant open upstream issues on snapshot date: #28668 (queue slots), #28654 (em
 The pinned repository includes dedicated CI for clean-machine install, no-PyTorch GGUF/API smoke, backend tests, frontend CI, native Tauri tests, live OS sandbox tests, Windows inference/installer smoke, Docker, CodeQL and dependency/security audits. The no-torch smoke explicitly uses install.sh --local --no-torch and downloads a public GGUF model; the Studio contract suite separately installs CPU PyTorch. This distinction must be preserved when evaluating the lightweight installer. Test path inventory includes GGUF cache/load, image, video job lifecycle, audio.cpp workflows/separation, MCP permissions, model lifecycle and account isolation. See test-suite-map.md.
 
 No upstream CI job was executed by this work order. No test run IDs exist for our work. The test suite map is source inventory, not pass evidence.
+
+ 
+## 23. Additional independent validation work orders
+
+Added explicit GGUF inference validation and LoRA/QLoRA training validation work orders. The GGUF test requires explicit authorization for one exact model download and verifies no-PyTorch package inventory, API, load/generate/status/unload and telemetry. The training work order is a separate full PyTorch/accelerator profile with pinned dependencies, dataset/model rights, validate-only preflight, bounded run, evaluation and export/reload. Neither work order authorizes downloads or execution.
