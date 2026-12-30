@@ -184,11 +184,11 @@
     ],
     "pr23_runtime_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/23",
     "pr24_memory_app_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/24",
-    "latest_full_test_run": 52700981117,
-    "latest_runtime_build_run": 52700981117,
+    "latest_full_test_run": 52703554241,
+    "latest_runtime_build_run": 52703554241,
     "pr23_runtime_build_status": "IN_PROGRESS",
     "pr24_runtime_build_status": "IN_PROGRESS",
-    "runtime_build_artifact_id": 18221060150,
+    "runtime_build_artifact_id": 18221471189,
     "pr25_speaker_acoustic_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/25",
     "pr25_runtime_build_status": "PASSED",
     "prompt_playbook_main_revert_notes": [
@@ -199,10 +199,12 @@
     "corpus_dataset_revision": "6e1c1eced6e68bb35b1f1d89c56478229201a2f7",
     "corpus_metadata_commit": "45036fcc6ee2b31e8240b712be92c987b781db0a",
     "security_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/27",
-    "security_branch": "5sh/minicpm-o55-security-mainline-027"
+    "security_branch": "5sh/minicpm-o55-security-mainline-027",
+    "runtime_build_artifact_sha256": "4863a57e1f84f2eea171283613d25f665acbbf8c58e734ce08dbb19f18361bc1",
+    "container_unshare_result": "BLOCKED — Operation not permitted"
   },
   "corpus": {
-    "status": "WRITTEN — NOT COMPILED/RUN",
+    "status": "TESTED — WITH RECORDED RESULTS",
     "branch": "5sh/minicpm-o55-corpus-mainline-026",
     "dataset_repo": "podscripter-project/test-fixtures",
     "dataset_revision": "6e1c1eced6e68bb35b1f1d89c56478229201a2f7",
@@ -230,14 +232,16 @@
     "audio_acquisition_status": "BLOCKED — DNS resolution for huggingface.co failed in execution container; no audio SHA-256 acquisition records",
     "real_model_inference": "NOT_RUN",
     "wer_cer": "not run; runner computes only for Whisper transcript output with a valid reference; MiniCPM descriptions never receive WER/CER",
-    "latest_ci_run_id": 52703144767,
-    "latest_ci_status": "IN_PROGRESS at last check; full Python 3.11/3.12 suites had passed on earlier pre-hardening commit 52702527721",
+    "latest_ci_run_id": 52703554241,
+    "latest_ci_status": "PASSED — Python 3.11/3.12 suites and Linux runtime build",
     "limitations": [
       "No natural environmental recordings acquired",
       "No corpus audio acquired in this execution environment",
       "No real MiniCPM inference or WER/CER results"
     ],
-    "hearings_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/26"
+    "hearings_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/26",
+    "runtime_artifact_id": 18221471189,
+    "runtime_artifact_sha256": "4863a57e1f84f2eea171283613d25f665acbbf8c58e734ce08dbb19f18361bc1"
   },
   "security": {
     "status": "WRITTEN — NOT COMPILED/RUN",
@@ -254,8 +258,8 @@
       "corrupt SQLite database fails closed",
       "failed cascade deletion rolls back all provenance"
     ],
-    "actual_unshare_execution": "NOT_RUN",
+    "actual_unshare_execution": "BLOCKED — /usr/bin/unshare exists, but `unshare --net --fork -- true` failed: Operation not permitted",
     "real_model_security_falsification": "NOT_RUN",
-    "ci_status": "PENDING at last check"
+    "ci_status": "IN_PROGRESS — latest security branch tests had failures; fixes committed and rerun queued"
   }
 }
