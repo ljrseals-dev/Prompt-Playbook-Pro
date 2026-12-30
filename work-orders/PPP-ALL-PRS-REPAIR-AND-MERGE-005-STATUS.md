@@ -7,7 +7,7 @@
 
 ## Ground truth and method
 
-The live repository default branch is `main`. The repository commit search returned `acc99ac372cc3d8c3daec0418fad2c89806c3d29` as the newest commit at the time of this execution. The repository's latest-commit search returned that SHA first; PR comparisons for #5–#8 independently identified it as their base and merge base. PR #4 has a different recorded base/merge-base relationship and is behind/diverged.
+The live repository default branch is `main`. The repository commit search returned `acc99ac372cc3d8c3daec0418fad2c89806c3d29` as the newest commit at the time of this execution. The repository's latest-commit search returned that SHA first; PR comparisons for #5–#8 independently identified it as their base and merge base at initial inventory. PR #4 has a different recorded base/merge-base relationship and is behind/diverged. PR #5 was subsequently merged, advancing main to `e0388e76d33d42bb840e16c0422292766800d3f1`.
 
 The repository checkout attempt was blocked because this execution environment could not resolve `github.com`. Therefore no local checkout, local build, or local test command was run. GitHub metadata, compare, file, review, status, and Actions endpoints were used instead. No test output is inferred from source inspection.
 
@@ -16,7 +16,7 @@ The repository checkout attempt was blocked because this execution environment c
 | PR | Title | Branch | Base | Head | Dependency / relationship | Current classification |
 |---|---|---|---|---|---|---|
 | #4 | docs: add StackAlign master engineering work orders | `stackalign/master-completion-work-orders` | `main` | `e500d542bdc6e451ce6e860ba32d1789b6d2d4f4` | StackAlign work-order companion; compare reports 4 ahead / 2 behind and diverged from current main | MERGE_CONFLICT / BASE_RECONCILIATION_REQUIRED |
-| #5 | docs(playbook): integrate 5-Senses Hearings and MiniCPM-o collections | `feat/5sh-mainline-playbook-003` | `main` | `137bd19800901d13f10880bc5949e9da877f9aeb` | Clean mainline continuation; PR #3 description says its useful work was carried forward | READY_FOR_INDEPENDENT_REVIEW |
+| #5 | docs(playbook): integrate 5-Senses Hearings and MiniCPM-o collections | `feat/5sh-mainline-playbook-003` | `main` | `137bd19800901d13f10880bc5949e9da877f9aeb` | Clean mainline continuation; PR #3 description says its useful work was carried forward | MERGED — `e0388e76d33d42bb840e16c0422292766800d3f1` |
 | #6 | docs(stackalign): add specialist engineering prompt framework | `stackalign/engineering-prompt-framework-001` | `main` | `56fb36225f19250dfcca4c19cbdae56a2642dac0` | Companion to StackAlign master work orders in #4 | READY_FOR_REVIEW; broader independent acceptance remains outstanding |
 | #7 | docs(lux): add M3 final autonomous engineering work orders | `lux/m3-final-engineering-002` | `main` | `a7e2847e4c0eef9a925b82a2acb5d340862dd3b1` | Lux M3 documentation/work-order set | READY_FOR_INDEPENDENT_REVIEW |
 | #8 | docs(unsloth): add upstream intelligence and learning curriculum | `ppp/unsloth-upstream-research` | `main` | `2db6f55ff74ab83b8067b273ac18880c656c5caa` | Unsloth qualification work order; target application repositories explicitly out of scope | READY_FOR_INDEPENDENT_REVIEW / RUNTIME_EVIDENCE_INCOMPLETE |
@@ -136,7 +136,7 @@ No PR was merged by this execution. No merge commit SHA exists. No required revi
 - #8: exact-head CI passed after repairs; independent review and all live runtime/hardware evidence outstanding.
 - #9: this work-order status record is open as a draft PR; it records the execution and blockers, not completion.
 
-No existing PR has been merged. No merge commit SHA exists. No branch protection or review gate was bypassed.
+PR #5 was merged as `e0388e76d33d42bb840e16c0422292766800d3f1`. No branch protection or review gate was bypassed.
 
 
 ## Continuation update — documentation PR validation
@@ -147,7 +147,7 @@ No existing PR has been merged. No merge commit SHA exists. No branch protection
 - Push run `52856422340`: SUCCESS.
 - Pull-request run `52856432117`: SUCCESS.
 - Both work-order JSON documents parsed as objects and contained required identity fields; all work-order Markdown headings passed.
-- PR #5 moved from draft to ready for review; no reviewer submission exists yet.
+- PR #5 moved from draft to ready for review and was merged normally after exact-head push and PR QA passed. Merge commit: `e0388e76d33d42bb840e16c0422292766800d3f1`.
 
 ### PR #7
 - Added the same structural documentation QA workflow to the existing Lux work-order branch.
@@ -162,3 +162,17 @@ No existing PR has been merged. No merge commit SHA exists. No branch protection
 - #5, #6, #7 and #8 are ready for review, but review submissions and inline review threads remain empty.
 - No reviewer identity/team was specified in this work order, and the connected GitHub actions did not expose branch-protection/ruleset settings. Required review policy therefore cannot be independently confirmed.
 - Do not merge until the required review policy is established and any mandatory approval is recorded.
+
+
+## Post-merge verification — PR #5
+
+- New `main` SHA: `e0388e76d33d42bb840e16c0422292766800d3f1`.
+- Main push QA run [52856777876](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52856777876): SUCCESS. Validator compile and documentation structure validation passed on the merged main commit.
+- PR #5 merge commit: `e0388e76d33d42bb840e16c0422292766800d3f1`.
+- After this merge, current compare against main shows:
+  - #4: 4 ahead / 9 behind; diverged.
+  - #6: 28 ahead / 7 behind; diverged.
+  - #7: 14 ahead / 7 behind; diverged.
+  - #8: 113 ahead / 7 behind; diverged.
+  - #9: 6 ahead / 7 behind; diverged.
+- No safe normal branch-update/rebase action or local Git checkout is available in this execution environment. Do not merge these stale branches until they are reconciled with the new main and exact-head checks are rerun.
