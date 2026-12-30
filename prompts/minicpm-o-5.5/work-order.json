@@ -21,7 +21,18 @@
     "orchestrator": "Apple Cider only if independently confirmed available; otherwise report unavailable",
     "branch_policy": "new branch from reconciled stacked dependency head; no force-push; no direct main writes",
     "runtime_dependency_on_companion": false,
-    "real_model_acceptance_required": true
+    "real_model_acceptance_required": true,
+    "platform_strategy": {
+      "reference_platform": "Linux",
+      "architecture": "OS-agnostic",
+      "platform_specific_claims": "must be verified independently",
+      "compatibility_targets": [
+        "Linux",
+        "macOS",
+        "Windows"
+      ],
+      "hardware_profile": "not yet specified; do not infer"
+    }
   },
   "capabilities": [
     "audio_understanding",
