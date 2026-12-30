@@ -452,3 +452,36 @@ New/updated documents:
 Important pinned source blobs: `studio/backend/requirements/no-torch-runtime.txt` = `8d55c5d3234142341674cc525f088dc52b9775db`; `studio/backend/routes/inference.py` = `dbb3af51a65873502a918d8e3ef3019590a11db1`; `studio/backend/routes/video.py` = `42b777177f19759735c539f67698ca2d46c9e723`; `studio/backend/routes/audio_tools.py` = `c7a3fd88ea813d9cf1f4092baad5fe57cf3b186d`; `studio/backend/mcp_server.py` = `b16e042c6913820c1766b8a9669756da66276f1b`; `studio/backend/studio_mcp/gate.py` = `448e9c57b2b1730bdb76c4018802f306dae07b8d`; `studio/backend/studio_mcp/tool_access.py` = `b92221a128300cc9da4302127cb55eed9ec89b95`; `studio/src-tauri/src/desktop_updater.rs` = `be49c96c9f47dfdfb8cf882b3fe6d6920db5b394`.
 
 No runtime API, MCP, update, workload, benchmark or security test was executed. All test outcomes remain NOT RUN. No downloads or installations were performed.
+
+
+## 26. Continuation 003 — acceptance harness and integration readiness
+
+The existing PR head was reconciled against the documented baseline `f40908ba3088eb00c34322875d2cb3b2d5623043`; the branch matched exactly before this continuation. PR #8 remained open and draft. The PR base `main` remained at `acc99ac372cc3d8c3daec0418fad2c89806c3d29` at reconciliation. No branch history was rewritten.
+
+### Pinned source re-check
+
+The following upstream files were fetched from the exact pinned commit during this continuation:
+
+- `README.md` (blob `5e7ca62f0e98eaf3357add64e3a19c18ee0cfd47`)
+- `pyproject.toml` (blob `59647a2186d321a4b38c758cc9ef57ec9c61df9d`)
+- `studio/backend/main.py` (blob `8632a74e2e1065dd491941feb87c68f14e64c9fc`)
+- `studio/backend/requirements/no-torch-runtime.txt` (blob `8d55c5d3234142341674cc525f088dc52b9775db`)
+- `studio/backend/assets/media-models.json` (blob `60aa6f7ae2e6fe6c0d0a1fac8d612c2f2ed3322a`)
+- `studio/MCP.md` (blob `cf091ec84a8be20c182f9752b29fd98054d3f031`)
+
+The no-PyTorch interpretation remains intentionally qualified: the README advertises a broad light profile; the dedicated dependency file says GGUF-only; MLX has a separate installer path; and the media catalog's GGUF companion sizes do not establish the dependency graph of a full image/video/audio pipeline. `pyproject.toml` has core and optional dependency declarations, including torch-related and Diffusers entries. No workload execution was performed.
+
+### New continuation deliverables
+
+- Acceptance harness specification with the required evidence envelope and verdict/failure taxonomy.
+- Versioned provider adapter contract, OpenAPI/MCP schema capture procedure and capability negotiation matrix.
+- Workload runtime/dependency matrix and no-PyTorch claim reconciliation.
+- Security threat model, 22-case negative-test matrix and model supply-chain policy.
+- Hardware qualification procedure and model qualification manifest specification.
+- Shared adapter architecture and separate readiness specifications for Filmtool, Lux, 5-Senses Hearings and defensive-only Cryptnode.
+
+### Validation and limitations
+
+All additions are documentation. No runtime implementation, dependency installation, model download, PyTorch/CUDA/ROCm installation, driver/system change, privileged script, Docker, sandbox experiment or target-repository modification occurred. No OpenAPI capture, model inference/generation, hardware benchmark, security negative test, cancellation test or integration test ran. All such results remain NOT RUN. Hardware readiness is INSUFFICIENT EVIDENCE because no host profile was supplied. Runtime installation and model downloads remain BLOCKED — USER APPROVAL REQUIRED.
+
+A directory fetch attempt for `.github/workflows` did not establish workflow absence (GitHub Contents API returned 404 for a directory request); therefore no claim is made that the repository has no workflows. Exact-head workflow-run and status queries are required after the final push. No local repository checkout/command runner is available in this execution, so Markdown lint, link checker, compilation and test commands were NOT RUN.
