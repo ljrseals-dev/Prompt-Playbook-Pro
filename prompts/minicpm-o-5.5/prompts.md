@@ -295,6 +295,6 @@ The current Hearings runtime PR #23 compiled successfully in Linux CI:
 - No model weights downloaded.
 - Artifact ID `18220675766`, 6,776,917 bytes, SHA-256 `e0a0d7e0189fed621ae27073443177d05b6e9933b9de6dff24ee12b969ce1b52`.
 
-The runtime is now `COMPILED — NOT FUNCTIONALLY VERIFIED`. PR #24's full Python 3.11/3.12 suites and runtime build passed in run `52700298175`. PR #25 adds optional anonymous speaker clustering and acoustic classification; its full Python 3.11/3.12 suites passed in run `52700981117`, while its dependent runtime build remained in progress at the last check.
+The runtime is now `COMPILED — NOT FUNCTIONALLY VERIFIED`. PR #24's full Python 3.11/3.12 suites and runtime build passed in run `52700298175`. PR #25 adds optional anonymous speaker clustering and acoustic classification; its full Python 3.11/3.12 suites and dependent runtime build passed in run `52700981117`. Its runtime artifact is ID `18221060150`, SHA-256 `f887669cfa0626a9aaae806d1de64f1a710ac519f060468ce0e24286457f25ac`.
 
 No model artifacts are present, license review remains `REVIEW_REQUIRED`, and no real MiniCPM-o inference, WER/CER, model memory/latency benchmark or OS network-denial result exists. The build emitted an upstream infinite-recursion warning in the unused TTS `token2wav-impl.cpp` path; TTS is disabled in the Hearings wrapper and was not exercised. The pinned README/help examples still contain 4.5 filenames despite the O5 mode in the source; review remains required.
