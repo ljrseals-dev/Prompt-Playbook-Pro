@@ -1,32 +1,57 @@
 # No-PyTorch Workload Matrix
 
 **Pinned source:** `unslothai/unsloth@286bf614d873407cbeff6c5cd54a4abe1c7eedd6`  
-**State:** documentation/source analysis only. No installation or workload execution performed.
+**Inspection:** source and test inventory only; no installation, model download or workload execution.
 
-## Evidence interpretation
+## Important source discrepancy
 
-The upstream README describes `UNSLOTH_NO_TORCH=1` as a lightweight installation path and names GGUF, images, speech/documents and Apple Silicon MLX among supported areas. The package metadata declares Studio dependencies and separate optional extras; the model catalog also contains torch-free companions for selected video models. These are separate claims and must not be collapsed into “the whole Studio is PyTorch-free.”
+Two pinned upstream files use different scopes:
 
-The source tree includes a no-torch GGUF smoke path which downloads a public GGUF, while the Studio contract suite has a separate CPU-PyTorch setup. Those test profiles are not evidence that every Studio subsystem works without PyTorch.
+- `README.md` describes `UNSLOTH_NO_TORCH=1` as a light install and advertises GGUF, images, speech and documents, plus MLX models on Apple Silicon; training requires the full install.
+- `studio/backend/requirements/no-torch-runtime.txt` begins: “Runtime dependencies for no-torch (GGUF-only) mode.” It is installed with `--no-deps` to avoid pulling torch through packages such as accelerate, peft, trl and sentence-transformers.
 
-## Workload disposition
+The installer also contains an Apple Silicon MLX stack step, with source tests asserting that this step runs for no-torch installs. The no-torch requirements file comments on MLX-only dependencies and a separate Diffusers pin. This means the runtime is more nuanced than a single universal GGUF-only label, but it does not prove every README-listed media operation works without PyTorch.
 
-| Workload | Source-level evidence | PyTorch-free conclusion |
+**Resolution:** preserve both source statements and require per-platform/per-workload execution. Do not advertise all Creative Studio functions as PyTorch-free.
+
+## Workload matrix
+
+| Workload | Pinned source evidence | Current conclusion |
 |---|---|---|
-| GGUF chat | README describes no-torch profile; llama.cpp backend selection is documented; GGUF optional dependency exists | Intended lightweight path; exact runtime and model compatibility NOT RUN |
-| Image generation/editing | README makes a broad image claim; image catalog lists Diffusers and GGUF companion assets for some models | Per-model and per-pipeline dependency graph unresolved; NOT VERIFIED |
-| Video | Catalog lists torch-free companion byte estimates for selected Wan/LTX variants | Does not prove complete pipeline, codecs, scheduler or postprocessing are torch-free; NOT VERIFIED |
-| Audio generation/TTS | README describes speech/audio support and optional audio.cpp setup | audio.cpp path may be separate from Python/PyTorch; exact Studio integration NOT RUN |
-| ASR/transcription | Product docs identify speech-to-text and audio runtime options | Per-model engine and dependency closure NOT RUN |
-| Music/stem separation | Audio catalog supports task classes including music/separation | Engine/model-specific; NOT VERIFIED |
-| Training/fine-tuning | README and package extras describe training stack | Full training requires PyTorch; do not classify as torch-free |
-| Desktop startup | Desktop bundles/launches backend; package profile may install optional components | Startup with no torch installed NOT RUN |
-| API functionality | FastAPI/Studio API has dependencies beyond torch; individual routes may import workload modules lazily | Route-by-route startup and invocation NOT RUN |
+| GGUF chat | README no-torch profile; dedicated no-torch requirements; llama.cpp backend selector | Intended supported path; no inference run by this audit |
+| Apple Silicon MLX chat | README names MLX; installer MLX step and `test_no_torch_installs_mlx_stack.py`; MLX dependencies in no-torch requirements | Installer/source support confirmed; actual model load/generation NOT RUN |
+| Image generation/editing | README advertises images; Diffusers/MLX-related install logic and Pillow-cap test exist; image catalog includes GGUF companions | Candidate paths differ by model/platform; no image generation proof under no-torch |
+| Video | Catalog lists torch-free companion byte estimates for selected models; separate video route and worker stack | Companion artifact size does not prove the complete video pipeline is torch-free; NOT VERIFIED |
+| Audio/TTS | README advertises speech; audio.cpp is a separate optional runtime and audio API routes exist | audio.cpp may avoid Python torch, but no no-torch Studio TTS run or complete dependency trace exists |
+| ASR/transcription | Audio.cpp and Whisper-related paths exist; no-torch profile includes HF dependencies | Engine/model-specific; no no-torch transcription run |
+| Music/stem separation | audio.cpp tool/workflow surface includes music and separation task types | Engine-specific; no no-torch separation run |
+| Documents/RAG | No-torch requirements include document parsing and RAG-related dependencies | Python package availability is source-confirmed; complete document/RAG feature execution NOT RUN |
+| Training/fine-tuning | README states training needs full install; pyproject has training extras | Full training requires PyTorch; excluded from no-torch profile |
+| Desktop/backend startup | `tests/python/test_studio_import_no_torch.py`, Windows no-torch setup tests, and installer paths exist | Source test coverage exists; these tests were not executed here |
+| API | FastAPI route registration and no-torch import tests exist | Route-specific import/invocation compatibility NOT RUN |
 
-## Acceptance method
+## Relevant pinned test inventory (source exists; not executed here)
 
-For each workload, use a clean disposable environment with network access disabled after approved artifact staging. Capture installed distributions, import graph, child processes, loaded shared libraries, model/runtime files and API trace. Assert that no torch package, libtorch shared object or hidden torch subprocess is loaded. Run the operation and inspect failures, not only startup.
+- `tests/python/test_studio_import_no_torch.py`
+- `tests/python/test_windows_no_torch_setup.py`
+- `tests/python/test_e2e_no_torch_sandbox.py`
+- `tests/studio/install/test_no_torch_installs_mlx_stack.py`
+- `tests/studio/install/test_no_torch_pillow_mlx_cap.py`
+- `tests/studio/install/test_no_torch_cuda_runtime_wheels.py`
+- `tests/studio/install/test_no_torch_runtime_hf_xet.py`
+- `studio/backend/tests/test_mlx_autorepair_no_torch_optout.py`
 
-A package list alone is insufficient: lazy imports and subprocess workers must be observed. A GGUF success cannot certify image, audio, video, training, desktop or API parity.
+A source test's existence is not a passing test result. This audit did not run any of them.
 
-**Current result:** SOURCE-CONFIRMED that the project documents a no-PyTorch profile; actual per-workload results are NOT RUN.
+## Required proof protocol
+
+For every OS/architecture and workload:
+
+1. Use a clean, disposable environment built only from an approved, pinned installer profile.
+2. Capture installed distributions and lock/requirements inputs; assert no torch, torchvision, torchaudio or libtorch artifacts are installed or loaded.
+3. Capture import traces, child processes, loaded shared libraries and network requests during startup and operation.
+4. Load one approved, immutable model revision; run a bounded synthetic task; capture memory and output provenance.
+5. Repeat after network isolation to prove offline behavior.
+6. Record a separate result for GGUF, MLX, image, video, audio/TTS, ASR, music/separation, documents, desktop startup and API operations.
+
+**Current verdict:** SOURCE-CONFIRMED that upstream provides a no-PyTorch install path and dedicated source tests. No per-workload runtime results are VERIFIED by this work order.

@@ -48,12 +48,13 @@ Status: SOURCE-VERIFIED architecture inventory; no build or runtime execution.
 
 ## Installation profile distinctions
 
-- README documents a no-PyTorch path with GGUF, image, speech, document and Apple Silicon MLX claims.
-- The pinned studio/backend/requirements/no-torch-runtime.txt header describes the file as “no-torch (GGUF-only) mode”; it is installed with --no-deps to avoid pulling torch transitively.
-- pyproject has a huggingfacenotorch extra which includes Hugging Face ecosystem packages and Diffusers. The installer uses curated requirements/--no-deps paths; package extras alone do not prove PyTorch is absent.
-- Studio base requirements include GGUF and PyAV; separate audio/torchcodec extras exist for PyTorch audio variants.
-- Training profile is distinct and requires full PyTorch/training dependencies.
-- Therefore, no-PyTorch installation must be tested per task. Do not claim all image/video/audio workflows run without PyTorch.
+- README documents a no-PyTorch light profile and advertises GGUF, images, speech/documents and Apple Silicon MLX; training needs the full install.
+- The pinned studio/backend/requirements/no-torch-runtime.txt header explicitly calls its runtime “GGUF-only” and says it is installed with --no-deps to prevent transitive torch resolution.
+- The installer contains a separate Apple Silicon MLX stack step; a pinned source test asserts that this step runs for no-torch installs. This is source/test inventory, not evidence that an MLX model was generated successfully.
+- The no-torch requirements contain MLX-related dependencies and refer to a separately pinned Diffusers dependency; Studio requirements distinguish GGUF from torch-bound Diffusers. Do not flatten this into one universal runtime profile.
+- Audio.cpp is an optional native runtime. Its presence does not prove the complete Studio audio workflow works in a no-torch install.
+- Training is a distinct full PyTorch profile.
+- Preserve the README/dependency-file scope discrepancy and require per-OS/per-workload runtime evidence before claiming image, video, audio or documents are torch-free.
 
 ## Docker
 

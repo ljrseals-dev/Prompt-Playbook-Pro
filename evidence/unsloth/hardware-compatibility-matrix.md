@@ -28,3 +28,10 @@ Baseline: v0.1.944-beta, source commit 286bf614d873407cbeff6c5cd54a4abe1c7eedd6.
 Capture OS/kernel, architecture, CPU, RAM, GPU/VRAM, driver, CUDA/ROCm/Vulkan/Metal, Python, storage, filesystem, container/WSL and thermal/power constraints.
 
 CPU support means a CPU backend exists for a named workload; it does not imply practical image/video throughput. Model weight size is not peak VRAM. No minimum hardware claim without host-specific test and telemetry.
+
+
+## Runtime selector clarification
+
+Pinned README documents llama.cpp backends `cpu`, `cuda`, `rocm`, `vulkan` and `auto`. These are GGUF/llama.cpp selectors, not universal media backends. It separately documents an RDNA4 Vulkan override for selected AMD GPUs. Apple Silicon MLX is a separate runtime path. Audio.cpp is a separate optional audio runtime. The full training and selected diffusion paths use PyTorch dependencies. None of these selector claims is a hardware benchmark or proof of per-model support.
+
+See [runtime compatibility report](runtime-compatibility-report.md) and [no-PyTorch workload matrix](no-pytorch-workload-matrix.md). The host-specific matrix remains BLOCKED until the target machine profile is supplied; all runtime execution is NOT RUN.

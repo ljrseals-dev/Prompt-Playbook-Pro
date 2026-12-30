@@ -31,3 +31,8 @@
 ## Acceptance
 
 The listed observed revisions are candidate pins only. Missing revisions must be resolved before model download. No model artifact hashes, downloads or inference results exist yet.
+
+
+## Provenance gate clarification
+
+The media catalog's `downloadBytes`, quantized companion sizes and workflow identifiers are discovery metadata, not immutable model pins. For each selected artifact, record the model repository commit SHA, per-file SHA-256, license text at the same revision, companion repository/revision, and runtime compatibility evidence. No model weights were downloaded in this audit. Missing revisions remain blockers, not permission to use a floating branch.

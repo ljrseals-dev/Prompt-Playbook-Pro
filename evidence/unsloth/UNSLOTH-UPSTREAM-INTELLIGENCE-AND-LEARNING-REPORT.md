@@ -429,3 +429,26 @@ The pinned source files independently fetched in this continuation include `READ
 **No-PyTorch conclusion:** upstream documents a lightweight profile, but the workload matrix does not certify the entire Studio as PyTorch-free. GGUF, image, video, audio, training, desktop startup and API behavior each require separate runtime evidence.
 
 **Continuation execution:** documentation only. No model weights, large release assets, dependencies, drivers, runtimes or system packages were downloaded or installed. No upstream runtime, Docker container, privileged script or sandbox experiment was executed. No target repository was modified.
+
+
+## 25. Continuation 002 — route-level API, no-PyTorch discrepancy and runtime matrix
+
+The deeper pinned-source pass resolved several previously open source-inventory items:
+
+- The FastAPI app is assembled in `studio/backend/main.py`; the health path is `/api/health`, OpenAPI is `/openapi.json`, the inference router is mounted under both `/api/inference` and `/v1`, the Studio video router is under `/api/inference`, and the separate OpenAI video router is mounted under both prefixes. Audio gallery tooling is registered under `/api/inference`. The route inventory records source-confirmed examples and explicitly defers request/response schemas to a runtime OpenAPI capture.
+- Relevant router modules are `studio/backend/routes/inference.py`, `video.py`, `audio_tools.py`, `models.py`, `mcp_servers.py` and `whisper.py`. The source tree contains `studio/backend/studio_mcp/tools/` modules for status, models, text, images, audio, video, jobs, data, training, export, library, apps and cancel.
+- MCP source is more restrictive than an unqualified tool listing suggests: `studio/backend/studio_mcp/gate.py` requires a valid full-access API key and rejects workflow/inference-only keys; `tool_access.py` filters and refuses owner-disabled tools; `profile.py` limits tools by caller facts. The server remains off until owner enablement. These controls are source-confirmed, not runtime security-tested.
+- The no-PyTorch story has a specific source discrepancy. The pinned README advertises GGUF, images, speech/documents and Apple Silicon MLX under the light profile, while `studio/backend/requirements/no-torch-runtime.txt` labels itself “GGUF-only”. The installer has an MLX stack step and pinned tests assert that the step runs in no-torch installs. This supports a platform/workload-specific investigation, not a blanket claim. The no-torch test files exist in source but were not executed by this audit.
+- Desktop updater review now includes `studio/src-tauri/src/desktop_updater.rs`: source implements minisign verification of downloaded update bundles and SHA-256 comparison against the release record. No bundle was downloaded or locally verified.
+
+New/updated documents:
+
+- [API contract inventory](api-contract-inventory.md) — route prefixes, source module paths, OpenAI-compatible examples and MCP gate behavior.
+- [No-PyTorch workload matrix](no-pytorch-workload-matrix.md) — reconciles README claims, GGUF-only dependency-file label, MLX installer step and test inventory.
+- [Runtime compatibility report](runtime-compatibility-report.md) — CPU/CUDA/ROCm/Vulkan/MLX/audio.cpp and OS/architecture boundaries.
+- [Security acceptance checklist](security-acceptance-checklist.md) — MCP key/permission controls and updater signature source evidence.
+- [Reproducible acceptance test plan](../../work-orders/unsloth/creative-studio-acceptance-test-plan.md) — exact source-confirmed health/model/chat/video/audio paths where available; schema-derived payloads remain a precondition.
+
+Important pinned source blobs: `studio/backend/requirements/no-torch-runtime.txt` = `8d55c5d3234142341674cc525f088dc52b9775db`; `studio/backend/routes/inference.py` = `dbb3af51a65873502a918d8e3ef3019590a11db1`; `studio/backend/routes/video.py` = `42b777177f19759735c539f67698ca2d46c9e723`; `studio/backend/routes/audio_tools.py` = `c7a3fd88ea813d9cf1f4092baad5fe57cf3b186d`; `studio/backend/mcp_server.py` = `b16e042c6913820c1766b8a9669756da66276f1b`; `studio/backend/studio_mcp/gate.py` = `448e9c57b2b1730bdb76c4018802f306dae07b8d`; `studio/backend/studio_mcp/tool_access.py` = `b92221a128300cc9da4302127cb55eed9ec89b95`; `studio/src-tauri/src/desktop_updater.rs` = `be49c96c9f47dfdfb8cf882b3fe6d6920db5b394`.
+
+No runtime API, MCP, update, workload, benchmark or security test was executed. All test outcomes remain NOT RUN. No downloads or installations were performed.
