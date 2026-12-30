@@ -71,3 +71,8 @@ Docker is not the recommended first validation path unless a container environme
 ## Acceptance
 
 Architecture and source configuration are SOURCE-VERIFIED. Desktop build, frontend tests, Docker build, container runtime, updater signature verification, and per-profile PyTorch absence are NOT RUN.
+
+
+## Windows signed-library support
+
+Pinned core includes unsloth/_windows_signed_files.py. On Windows with Smart App Control enabled, it can fetch signed replacement libraries. It verifies archive SHA-256 against a manifest, old/new file SHA-256, and that PE changes are limited to certificate-table/checksum plus appended certificate bytes. The auxiliary Windows-signed-files release is not an application installer; it is a mutable-main-targeted set of signed library archives. The manifest is HTTPS-delivered but not independently signed by this code. See upstream-issues-and-prs.md.
