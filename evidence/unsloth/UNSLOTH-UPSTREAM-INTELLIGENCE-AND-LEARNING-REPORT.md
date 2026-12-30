@@ -379,3 +379,14 @@ The initial project assessments were expanded beyond README inspection:
 - Cryptnode source confirms a dependency-free gateway limited to /v1/models and non-streaming /v1/chat/completions; default loopback gateway/upstream, request/response limits, optional auth, explicit HTTPS remote opt-in, no tool execution, and model output untrusted. Authorization engine is fail-closed and explicitly not an OS sandbox.
 
 This source review strengthens the project boundaries and integration recommendations in project-integration-assessments.md. No target repository code was changed and no target tests were executed.
+
+ 
+## 20. Desktop, frontend, core and Docker architecture
+
+Pinned source confirms the Desktop shell is a Tauri 2 / Rust app (studio/src-tauri), with React/Vite frontend (studio/frontend) and Python FastAPI backend (studio/backend). The native shell manages backend ownership, ports, loopback HTTP, auth, process lifecycle, diagnostics and updates. Core is a separate Python package/CLI; pyproject declares Apache-2.0 for the Python package, while Tauri bundle and backend source declare AGPL-3.0-only.
+
+MCP is a FastMCP server and is explicitly off until the owner enables it because tools may use GPU or write files. Its modules cover models, text, images, audio, video, jobs, data, training, export, library, apps and cancellation. This is optional and should not be a required dependency for HTTP adapters.
+
+No-PyTorch packaging has a notable source-level ambiguity: README advertises a no-PyTorch profile with GGUF, images, speech, documents and MLX; no-torch-runtime.txt describes itself as GGUF-only mode and is installed with --no-deps; pyproject also has separate huggingfacenotorch, Diffusers and audio/torchcodec extras. Treat each no-torch capability as unverified until a clean installation and workload-specific smoke test establish the dependency boundary.
+
+The Studio Dockerfile describes Studio :8000, JupyterLab :8888 and optional SSH :22; it runs services as root in this image, prints generated credentials to logs unless configured, and its example port mappings are not explicitly loopback-bound. Docker deployment requires separate security approval and explicit 127.0.0.1 port mappings. See desktop-architecture.md.
