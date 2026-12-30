@@ -246,3 +246,17 @@ acceptance without a real report.
   insufficient for real-model acceptance.
 
 These are implementation findings and blockers, not a successful model run.
+
+
+## Additional runtime build finding — 2026-12-30
+
+The first Linux build exposed a second upstream integration issue after the
+CMake target gating was corrected. GCC failed at
+OpenBMB/llama.cpp-omni revision 151327f1755f0f63c5dd5e3b7ad1245d160ae09f,
+src/llama-model-loader.cpp:517, with a duplicate explicit instantiation of
+get_key_or_arr for std::array<unsigned int, 512>. The compiler suggested
+-fpermissive. The Hearings integration scopes that compatibility flag to this
+single upstream translation unit for GNU C++ only; it does not change upstream
+source and does not relax diagnostics for other files. The corrected build
+has not yet been run successfully. Preserve WRITTEN — NOT COMPILED/RUN until
+a new CI run proves both runtime targets compile and execute their help paths.
