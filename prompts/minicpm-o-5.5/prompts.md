@@ -314,3 +314,15 @@ Use the Hearings corpus work package as the acceptance authority:
 - Speaker DER is approximate unless a standards-compliant overlap-aware scorer and collar policy are used.
 - Missing corpus/model artifacts or blocked network acquisition must produce BLOCKED, never a passing acceptance result.
 - Natural environmental/music/noise samples require per-file license and attribution review; do not treat synthetic rain/noise/music as real-world recordings.
+
+
+### 22. Strict offline execution and security falsification
+
+Do not treat an offline environment variable or a successful child namespace probe as proof that inference itself was isolated. Require the actual acceptance/app process to run inside a network-denied namespace:
+- Linux reference: `scripts/run_network_denied.sh -- <command>`.
+- Verify the current process has loopback-only interfaces, no default IPv4/IPv6 routes, and failed external TCP/DNS probes.
+- Fail closed when `unshare` is unavailable or namespace creation is denied. Do not label another OS offline-verified until its provider is implemented and independently tested.
+- Require `acceptance.py --offline` to verify the current process; a missing proof is BLOCKED, not PASSED.
+- Serialize MiniCPM inference when the runtime is not proven safe for concurrent execution.
+- Test transactional deletion rollback, corrupted database handling, cancellation, consent withdrawal, malformed inputs, unsafe artifacts, resource limits and no-side-effect denials.
+- Keep real-model security falsification separate from unit-level tests. No passing release status without a model-loaded test run and preserved evidence.
