@@ -2,35 +2,33 @@
 
 ## Technical explanation
 
-Pinned source: upstream commit 286bf614d873407cbeff6c5cd54a4abe1c7eedd6, studio/backend/main.py.
+Pinned source baseline: commit 286bf614d873407cbeff6c5cd54a4abe1c7eedd6.
 
-At source lines 2414–2425, Studio registers:
-- inference_router at /api/inference and again at /v1
-- inference_studio_router at /api/inference
-- video_router, video_openai_router and video_restyle_router at /api/inference
-- media_catalog_updates_router and audio_tools_router at /api/inference
-- video_openai_router also at /v1
-- openai_fine_tuning_router and systemone_router at /v1
+In studio/backend/main.py, inference_router is mounted under both /api/inference and /v1. inference_studio_router, video_router, video_openai_router, video_restyle_router, media_catalog_updates_router and audio_tools_router are mounted under /api/inference. video_openai_router is also mounted under /v1. Thus some video operations are OpenAI-compatible, while other Studio media endpoints are Unsloth-specific. Do not infer compatibility for the entire /api/inference surface.
 
-The source comment states Unsloth-only video endpoints are not exposed on the OpenAI-compatible prefix. This does not mean all video is proprietary: an OpenAI-compatible video router is explicitly mounted at /v1 as well. Do not infer that the entire /api/inference surface is OpenAI-compatible.
+### Source-observed route families
 
-Studio sets the OpenAPI path to /openapi.json (source around lines 1401–1406 and 1732). Obtain the schema from the exact pinned runtime and save its digest/version before generating a client.
+- OpenAI-compatible chat and inference: inference.py defines /chat/completions, /completions, /embeddings, /responses, /models, /load, /unload and /status; the router is mounted under /v1 and /api/inference.
+- OpenAI-compatible video: video.py defines POST /videos, GET /videos, GET /videos/{video_id}, GET /videos/{video_id}/content and DELETE /videos/{video_id}; its openai_router is mounted under /v1 and /api/inference.
+- Studio video: /video/download-plan, /video/load, /video/generate, /video/generate-progress, /video/queue, /video/generate/cancel, /video/status, /video/unload and gallery/export routes; mounted under /api/inference.
+- Studio image: /images/download-plan, /images/load, /images/generate, /images/status, /images/load-progress, /images/generate-progress, /images/generate/cancel, /images/queue and gallery routes; mounted under /api/inference.
+- Audio: inference.py defines /audio/generate, /audio/run, /audio/speech, /audio/transcriptions, /audio/translations, /audio/cancel, /audio/analyze, /audio/inputs, /audio/catalog, /audio/search and /audio/voices. The inference router is mounted under /v1 and /api/inference. audio_tools.py adds Studio audio format/options/gallery operations under /api/inference.
+- Audio workflow identifiers in audio_workflows.py: speak, clone, edit, convert, music, separate and transcribe.
+
+These are source-level route registrations and route decorators, not proof of successful runtime calls. The OpenAPI schema at /openapi.json must be retrieved from the exact pinned server before client generation.
 
 ## Sources
 
 - https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/studio/backend/main.py
+- https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/studio/backend/routes/inference.py
+- https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/studio/backend/routes/video.py
+- https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/studio/backend/routes/audio_tools.py
+- https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/studio/backend/core/inference/audio_workflows.py
 - https://github.com/unslothai/unsloth/blob/286bf614d873407cbeff6c5cd54a4abe1c7eedd6/studio/MCP.md
-- https://unsloth.ai/docs/basics/api
-
-## Example
-
-The official MCP guide describes status, model list/load/unload, plan_load, download_model, get_job, list_media, voices, training, export and cancel. MCP is a separate interface, not proof of HTTP route parity.
-
-The pinned backend mounts audio_tools_router at /api/inference. The OpenAI-compatible inference router is mounted at /v1. Exact audio operation paths and payloads must be taken from route source/OpenAPI, not guessed from the README's general audio API claim.
 
 ## Failure conditions
 
-Version/schema drift, 401/403, 404, timeout, job state unknown, malformed response, missing route or unsupported task/model pairing.
+Version/schema drift, auth failure, 404, timeout, unknown job state, malformed response, missing route, unsupported task/model pairing or runtime-specific validation error.
 
 ## Security
 
