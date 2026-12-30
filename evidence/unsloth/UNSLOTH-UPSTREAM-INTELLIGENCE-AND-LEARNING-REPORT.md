@@ -322,3 +322,16 @@ Added:
 - media-adapter-contract.md
 
 Installation, model downloads, runtime tests, API requests, generation tests, performance measurements and security tests remain NOT RUN. No install or model download was performed.
+
+ 
+## 15. Capability route source audit
+
+The pinned route modules were inspected, beyond router registration:
+- inference.py defines chat/completions, completions, embeddings, responses, model/load/unload/status, audio generation/run/speech/transcription/translation/cancel/analyze, audio input/catalog/search/voice routes, and Studio image load/generate/queue/cancel/gallery routes.
+- video.py defines Studio download-plan/load/generate/progress/queue/cancel/status/unload/gallery routes and a separate OpenAI-compatible video router for create/list/retrieve/content/delete.
+- audio_tools.py defines additional audio format/options/gallery processing operations.
+- audio_workflows.py identifies speak, clone, edit, convert, music, separate and transcribe.
+
+This refines the earlier route table: image generation is in the Studio-specific router; video has both Studio-specific and OpenAI-compatible router families; audio operations exist in the inference router and additional Studio audio tools. Route decorators establish source presence, not runtime success. Every adapter operation still requires pinned OpenAPI schemas and contract tests.
+
+Capability-specific work orders were added for image, video and audio/voice studies. These are source-audit/design tasks only and do not authorize installation or model downloads.
