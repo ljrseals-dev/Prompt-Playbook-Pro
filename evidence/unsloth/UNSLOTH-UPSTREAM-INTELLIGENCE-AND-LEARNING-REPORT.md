@@ -357,3 +357,25 @@ Official model cards were read at mutable public main URLs; immutable model revi
 Pinned install.sh and install.ps1 were inspected without execution. The Linux/macOS service setup defaults to 127.0.0.1:8888, with explicit environment overrides for LAN binding. The installer can attempt to install bubblewrap and tests namespace sandbox availability; when bwrap is absent or blocked, it reports that tool calls use software safeguards rather than an OS sandbox. Backend secure mode is enabled only by UNSLOTH_SECURE=1, and CORS behavior is mode-dependent; CORS is not authentication. These findings require separate runtime auth, bind-address and sandbox tests. See security-assessment.md.
 
 No install, package installation, model download, driver change or host modification occurred.
+
+ 
+## 18. Candidate model revision inventory
+
+The following Hugging Face API revision SHAs were observed for some official model repositories:
+- FLUX 3 Image Klein: 3b767ff9b5261d71645e2ec49d87d298d955238d
+- LTX-2.5 family card: 69ecadd4932572caf956135d41cbcdbd697aa442 (not a substitute for LTX-2.5-Diffusers or Unsloth GGUF repo revisions)
+- Cosmos3-Nano: 2cb71cf6eccc2a8146b1fe1de958835cdb6266d1
+- Qwen3-TTS 1.7B VoiceDesign: 5ecdb67327fd37bb2e042aab12ff7391903235d3
+- Kokoro README revision candidate: f17a83dcda694446c7ffa769019f23da0bf1288b
+
+Qwen Image 2.1, MiniMax-H3-Image, LTX-2.5-Diffusers, LTX-2.5-GGUF, Wan 2.2 and Cosmos3-Edge exact repo revisions were not retrieved in this pass. These missing revision pins are blockers before model download. Even observed HF commit SHAs are not file SHA-256 hashes. See model-revision-inventory.md.
+
+## 19. Deeper target source audit
+
+The initial project assessments were expanded beyond README inspection:
+- Lux contracts and source confirm explicit measured/calculated/heuristic/unknown provenance and disclose that its CMF is an analytic approximation, not official CIE tabulated data; CRI/TLCI/TM-30 are not implemented.
+- Filmtool source confirms OTIO timeline, StageResult honesty states, pluggable FFmpeg renderer with tested GPU capabilities, resumable content-addressed render manager, explicit overwrite protection, ffprobe media ingestion and SHA-256 provenance. Existing optional LLM client is disabled by default, loopback-only by default, sends no media, does not expose tools, and treats output as advisory.
+- 5-Senses Hearings source confirms explicit local-only model registration with pinned revisions, per-file SHA-256, quotas, symlink and pickle/PyTorch checkpoint rejection; faster-whisper requires a local model directory and refuses implicit downloads. The microphone bridge is loopback-only with bounded WAV inputs and explicit consent header/withdrawal behavior.
+- Cryptnode source confirms a dependency-free gateway limited to /v1/models and non-streaming /v1/chat/completions; default loopback gateway/upstream, request/response limits, optional auth, explicit HTTPS remote opt-in, no tool execution, and model output untrusted. Authorization engine is fail-closed and explicitly not an OS sandbox.
+
+This source review strengthens the project boundaries and integration recommendations in project-integration-assessments.md. No target repository code was changed and no target tests were executed.
