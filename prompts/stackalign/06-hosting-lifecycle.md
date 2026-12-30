@@ -1,6 +1,7 @@
 # STACKALIGN-HOSTING-LIFECYCLE
 
 **Work order:** `STACKALIGN-P1-HOSTING-001`  
+**Objective:** define a safe, reversible hosting lifecycle for supported server modes.  
 **Dependency:** accepted P0 configuration and security gates.
 
 Build separate, reviewable Nginx, Apache and hybrid lifecycle slices. For each: inspect, plan, render, validate, stage, activate, disable, remove, preserve operator-owned configuration and rollback. Define administrator-managed versus independent-user modes explicitly.
