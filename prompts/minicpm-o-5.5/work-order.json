@@ -194,6 +194,47 @@
     "prompt_playbook_main_revert_notes": [
       "Commit 2c5dcd33123df6c7a15863052b0a118e05d12573 briefly updated prompts/minicpm-o-5.5/prompts.md on main after a missing branch argument; revert acc99ac372cc3d8c3daec0418fad2c89806c3d29 restored the prior file content. The intended update is on feat/5sh-mainline-playbook-002."
     ],
-    "prompt_playbook_main_current_sha": "acc99ac372cc3d8c3daec0418fad2c89806c3d29"
+    "prompt_playbook_main_current_sha": "acc99ac372cc3d8c3daec0418fad2c89806c3d29",
+    "corpus_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/26",
+    "corpus_dataset_revision": "6e1c1eced6e68bb35b1f1d89c56478229201a2f7",
+    "corpus_metadata_commit": "45036fcc6ee2b31e8240b712be92c987b781db0a"
+  },
+  "corpus": {
+    "status": "WRITTEN — NOT COMPILED/RUN",
+    "hearigs_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/26",
+    "branch": "5sh/minicpm-o55-corpus-mainline-026",
+    "dataset_repo": "podscripter-project/test-fixtures",
+    "dataset_revision": "6e1c1eced6e68bb35b1f1d89c56478229201a2f7",
+    "dataset_license": "CC-BY-4.0",
+    "metadata_repo": "algernon725/podscripter",
+    "metadata_commit": "45036fcc6ee2b31e8240b712be92c987b781db0a",
+    "fixture_count": 26,
+    "languages": [
+      "en",
+      "es",
+      "fr"
+    ],
+    "synthetic_augmentations": [
+      "digital silence",
+      "white noise",
+      "original synthetic music",
+      "synthetic rain-like environmental noise",
+      "speech/noise SNR 10dB and 0dB",
+      "speech/music mix",
+      "overlapping speech mix"
+    ],
+    "natural_environmental_audio": "NOT_ACQUIRED; MUSAN CC-BY-4.0 archive approx 10.3 GiB listed as supplemental source",
+    "downloader": "scripts/prepare_minicpm_o_corpus.py",
+    "runner": "scripts/run_minicpm_o_corpus.py",
+    "audio_acquisition_status": "BLOCKED — DNS resolution for huggingface.co failed in execution container; no audio SHA-256 acquisition records",
+    "real_model_inference": "NOT_RUN",
+    "wer_cer": "not run; runner computes only for Whisper transcript output with a valid reference; MiniCPM descriptions never receive WER/CER",
+    "latest_ci_run_id": 52703144767,
+    "latest_ci_status": "IN_PROGRESS at last check; full Python 3.11/3.12 suites had passed on earlier pre-hardening commit 52702527721",
+    "limitations": [
+      "No natural environmental recordings acquired",
+      "No corpus audio acquired in this execution environment",
+      "No real MiniCPM inference or WER/CER results"
+    ]
   }
 }
