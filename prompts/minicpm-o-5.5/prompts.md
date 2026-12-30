@@ -275,3 +275,11 @@ a new CI run proves both runtime targets compile and execute their help paths.
 - Apple Cider was not available in the execution surface. GitHub repository/CI operations were used directly; no autonomous agents are claimed.
 
 Keep runtime status `WRITTEN — NOT COMPILED/RUN` until the new source-directory compile-flag preflight passes, both runtime targets build, both CLI help commands execute, and required CI is green. No PR may be merged while the mandatory runtime build is failed, missing or pending.
+
+### Latest verification update
+
+Both current Hearings PRs now have successful full Python 3.11/3.12 test matrices:
+- Runtime PR #23: run `52700233239` — Python 3.11 and 3.12 passed; Linux runtime build still running.
+- Memory/application PR #24: run `52700298175` — Python 3.11 and 3.12 passed; dependent Linux runtime build still running.
+
+This does not satisfy runtime acceptance. The current GCC workaround uses the explicit upstream `src` CMake directory scope and must still pass the compile-command preflight, compile both binaries, and execute both CLI help checks.
