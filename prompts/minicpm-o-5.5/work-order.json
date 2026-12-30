@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "work_order_id": "5SH-MINICPM-O55-INTEGRATION-001",
+  "work_order_id": "5SH-MINICPM-O55-EXECUTION-003",
   "playbook_version": "1.1.0",
   "collection": "minicpm-o-5.5",
   "target_repository": "ljrseals-dev/5-Senses-hearings",
@@ -98,7 +98,19 @@
     "first_runtime_build_result": "FAILED",
     "first_runtime_build_issue": "With LLAMA_BUILD_COMMON and LLAMA_BUILD_TOOLS enabled, GCC failed at src/llama-model-loader.cpp:517 due to duplicate explicit instantiation of get_key_or_arr<std::array<unsigned int, 512>>.",
     "compiler_workaround": "GNU C++ only: -fpermissive scoped to the pinned upstream src/llama-model-loader.cpp translation unit; upstream source is unchanged.",
-    "corrected_runtime_build_status": "NOT_RUN"
+    "corrected_runtime_build_status": "NOT_RUN",
+    "current_hearings_main": "46e2812450e48573e3ac6270189b694cc0c72a40",
+    "current_runtime_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/23",
+    "current_memory_app_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/24",
+    "full_python_suite_status": "PASSED — Python 3.11 and 3.12 in PR #23 run 52700233239",
+    "latest_runtime_build_run_id": 52700233239,
+    "latest_runtime_build_status": "IN_PROGRESS",
+    "latest_cmake_workaround": "CMake DIRECTORY scope set explicitly to ${LLAMA_OMNI_SOURCE_DIR}/src; build script verifies -fpermissive in the exact llama-model-loader.cpp compile command",
+    "pr21_runtime_preflight_failure_run_id": 52700027761,
+    "pr21_runtime_preflight_failure": "The root-directory source property did not apply to the upstream src directory; preflight correctly stopped before compilation.",
+    "pr22_memory_app_ci_run_id": 52700298175,
+    "pr22_memory_app_ci_status": "Python 3.11 passed; Python 3.12 and runtime build in progress at last check",
+    "apple_cider_status": "NOT_AVAILABLE_IN_EXECUTION_SURFACE; direct GitHub/CI workflow used; no agents claimed"
   },
   "implementation_status": {
     "one_shot_audio_understanding": "WRITTEN — NOT COMPILED/RUN",
@@ -107,8 +119,8 @@
     "full_duplex": "NOT_IMPLEMENTED",
     "speaker_aware_audio": "NOT_IMPLEMENTED",
     "optional_noise_reduction": "NOT_IMPLEMENTED",
-    "sqlite_memory_provenance": "NOT_IMPLEMENTED_FOR_MINICPM_O",
-    "application_backend_ui": "NOT_IMPLEMENTED"
+    "sqlite_memory_provenance": "WRITTEN — NOT COMPILED/RUN",
+    "application_backend_ui": "WRITTEN — NOT COMPILED/RUN"
   },
   "acceptance_rules": {
     "real_inference_required": true,
@@ -135,6 +147,16 @@
     },
     "hearings_main_after_pr12_merge": "5c3d2af92e42717945a7c5895ea63e48bb9ce987",
     "pr12_status": "MERGED_TO_MAIN_AFTER_CI_RUN_52695883386",
-    "pr13_status": "MERGED_TO_STACKED_BRANCH_ONLY; NOT_IN_MAIN"
+    "pr13_status": "MERGED_TO_STACKED_BRANCH_ONLY; NOT_IN_MAIN",
+    "current_hearings_main": "46e2812450e48573e3ac6270189b694cc0c72a40",
+    "main_tree_matches": "806618ef8b51da8adacbc2f418c182af9aa6a389",
+    "main_revert_notes": [
+      "0ca0d5604490171dce31973f6754da5814448c6d was reverted by 806618ef8b51da8adacbc2f418c182af9aa6a389.",
+      "6327c15772fe6376ac43da55d0edc020da68b4fa, 31c53ee50ce48deaba5804c52d60039798ed22f1 and 88869014a036bca1314b6587824b49a02d2e2a75 were reverted by 46e2812450e48573e3ac6270189b694cc0c72a40."
+    ],
+    "pr23_runtime_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/23",
+    "pr24_memory_app_pr": "https://github.com/ljrseals-dev/5-Senses-hearings/pull/24",
+    "latest_full_test_run": 52700233239,
+    "latest_runtime_build_run": 52700233239
   }
 }
