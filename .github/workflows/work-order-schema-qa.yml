@@ -1,0 +1,42 @@
+name: Work-order schema and security QA
+
+on:
+  pull_request:
+    paths:
+      - "schemas/**"
+      - "scripts/validate_work_orders.py"
+      - "tests/test_work_order_validator.py"
+      - "work-orders/**/*.work-order.json"
+      - ".github/workflows/work-order-schema-qa.yml"
+  push:
+    branches: ["main", "ppp/master-repository-completion-006"]
+    paths:
+      - "schemas/**"
+      - "scripts/validate_work_orders.py"
+      - "tests/test_work_order_validator.py"
+      - "work-orders/**/*.work-order.json"
+      - ".github/workflows/work-order-schema-qa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validator:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Compile validator and tests
+        run: python -m py_compile scripts/validate_work_orders.py tests/test_work_order_validator.py
+      - name: Run deterministic adversarial tests
+        run: python -m unittest tests.test_work_order_validator -v
+      - name: Validate versioned work orders
+        run: python scripts/validate_work_orders.py --root . --json
