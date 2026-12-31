@@ -72,6 +72,26 @@ class WorkOrderValidatorTests(unittest.TestCase):
         d = valid(); d["dependencies"] = [d["work_order_id"]]
         self.assertTrue(any("depend on itself" in e for e in validate_document(d)))
 
+    def test_missing_target_branch(self):
+        d = valid(); del d["target_branch"]
+        self.assertTrue(any("target_branch" in e for e in validate_document(d)))
+
+    def test_missing_evidence_requirements(self):
+        d = valid(); d["evidence_requirements"] = []
+        self.assertTrue(any("evidence_requirements" in e for e in validate_document(d)))
+
+    def test_recursive_delete_is_unbounded(self):
+        d = valid(); d["allowed_operations"] = ["rm -rf /tmp/target"]
+        self.assertTrue(any("destructive" in e or "unbounded" in e for e in validate_document(d)))
+
+    def test_malformed_dependencies_fail_without_crashing(self):
+        d = valid(); d["dependencies"] = None
+        self.assertTrue(any("dependencies" in e for e in validate_document(d)))
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "malformed.work-order.json"
+            p.write_text(json.dumps(d), encoding="utf-8")
+            self.assertTrue(any("dependencies" in e for e in validate_paths([p])))
+
     def test_invalid_json_and_dependency_cycle(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
