@@ -2,8 +2,8 @@ import unittest
 from scripts.validate_stackalign_master_workorder import validate_text
 
 VALID = """# StackAlign — Master Autonomous Engineering Work Orders
-**Primary repository:** \`ljrseals-dev/StackAlign\`
-**Baseline:** \`main\` at \`721d86936278b92eac9c34aee3ef26982f1a48c1\`
+**Primary repository:** `ljrseals-dev/StackAlign`
+**Baseline:** `main` at `721d86936278b92eac9c34aee3ef26982f1a48c1`
 ## 1. Authority and trust
 explicit operator authorization
 read-only inspection is the default
@@ -17,7 +17,7 @@ llm-models
 ## 3. Required agent work-order envelope
 8. Rollback/recovery procedure for any permitted mutation.
 ## 4. Master work streams and dependency order
-**Branch convention:** \`stackalign/p0-config-<scope>\`
+**Branch convention:** `stackalign/p0-config-<scope>`
 ## 5. CI and test contract
 make security
 make lint
@@ -43,7 +43,7 @@ class StackAlignMasterWorkOrderTests(unittest.TestCase):
         self.assertTrue(any("ljrseals-dev/StackAlign" in e for e in validate_text(VALID.replace("ljrseals-dev/StackAlign", "unknown/repo"))))
 
     def test_missing_branch_policy_fails(self):
-        self.assertTrue(any("branch convention" in e for e in validate_text(VALID.replace("**Branch convention:** \`stackalign/p0-config-<scope>\`\n", ""))))
+        self.assertTrue(any("branch convention" in e for e in validate_text(VALID.replace("**Branch convention:** `stackalign/p0-config-<scope>`\n", ""))))
 
     def test_missing_approval_boundary_fails(self):
         self.assertTrue(any("explicit operator authorization" in e for e in validate_text(VALID.replace("explicit operator authorization", "authorization"))))
