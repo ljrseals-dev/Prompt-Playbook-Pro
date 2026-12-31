@@ -18,7 +18,7 @@ BRANCH_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._/-]{0,239}$")
 ID_RE = re.compile(r"^[A-Z0-9][A-Z0-9-]{2,127}$")
 STATUSES = {"PLANNED", "IMPLEMENTED", "WRITTEN — NOT COMPILED/RUN", "NOT RUN", "BLOCKED", "FAILED", "PASSED", "PASSED_WITH_LIMITATIONS", "INSUFFICIENT_EVIDENCE", "REVIEW_REQUIRED"}
 PLACEHOLDERS = re.compile(r"(?:TODO|TBD|CHANGEME|INSERT[_ -]|YOUR[_ -]|<[^>]+>|\[fill in\])", re.I)
-DANGEROUS = re.compile(r"(?:rm\\s+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*\\s+\\S+|git\\s+push\\b[^\\n]*--force(?:-with-lease)?|force[- ]push|drop\\s+(?:database|schema|table)\\b|wipe\\s+(?:all|the)\\s+(?:data|disk)|mkfs(?:\\.[a-z0-9]+)?|dd\\s+if=|format\\s+(?:the\\s+)?disk|delete\\s+all\\s+(?:files|data))", re.I)
+DANGEROUS = re.compile(r"(?:rm\s+-[a-zA-Z]*r[a-zA-Z]*f[a-zA-Z]*\s+\S+|git\s+push\b[^\n]*--force(?:-with-lease)?|force[- ]push|drop\s+(?:database|schema|table)\b|wipe\s+(?:all|the)\s+(?:data|disk)|mkfs(?:\.[a-z0-9]+)?|dd\s+if=|format\s+(?:the\s+)?disk|delete\s+all\s+(?:files|data))", re.I)
 APPROVAL = re.compile(r"(?:explicit\s+(?:operator|human)\s+approval|separate\s+operator\s+authorization|approved\s+change\s+request)", re.I)
 REQUIRED = ("schema_version", "work_order_id", "objective", "target_repository", "baseline_sha", "target_branch", "parent_pr", "dependencies", "allowed_files", "allowed_operations", "explicit_exclusions", "security_boundaries", "implementation", "tests", "acceptance_criteria", "evidence_requirements", "rollback_recovery", "completion_report")
 
