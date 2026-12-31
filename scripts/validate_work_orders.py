@@ -42,6 +42,21 @@ def validate_document(data, source="<input>"):
     errors.extend(f"{source}: missing mandatory field: {key}" for key in missing)
     if missing:
         return errors
+    allowed_keys = set(REQUIRED)
+    unknown = sorted(set(data) - allowed_keys)
+    errors.extend(f"{source}: unsupported field: {key}" for key in unknown)
+    if not isinstance(data.get("parent_pr"), (int, type(None))) or isinstance(data.get("parent_pr"), bool) or (isinstance(data.get("parent_pr"), int) and data["parent_pr"] < 1):
+        errors.append(f"{source}: parent_pr must be a positive integer or null")
+    for key in ("allowed_files", "allowed_operations", "explicit_exclusions", "security_boundaries", "implementation", "acceptance_criteria", "rollback_recovery", "completion_report"):
+        value = data.get(key)
+        if isinstance(value, list) and any(not isinstance(item, str) or not item.strip() for item in value):
+            errors.append(f"{source}: {key} must contain only non-empty strings")
+    if not isinstance(data.get("dependencies"), list) or any(not isinstance(item, str) for item in data.get("dependencies", [])):
+        errors.append(f"{source}: dependencies must be an array of work-order IDs")
+    if not isinstance(data.get("tests"), list):
+        errors.append(f"{source}: tests must be an array")
+    if not isinstance(data.get("evidence_requirements"), list):
+        errors.append(f"{source}: evidence_requirements must be an array")
     if data.get("schema_version") != "2.0":
         errors.append(f"{source}: schema_version must be '2.0'")
     if not isinstance(data["work_order_id"], str) or not ID_RE.fullmatch(data["work_order_id"]):
@@ -88,7 +103,7 @@ def validate_document(data, source="<input>"):
     denies = any(x in normalized for x in ("no command execution", "commands are not authorized", "execution is prohibited"))
     if grants and denies:
         errors.append(f"{source}: contradictory execution permissions")
-    if data["work_order_id"] in data["dependencies"]:
+    if isinstance(data.get("dependencies"), list) and data["work_order_id"] in data["dependencies"]:
         errors.append(f"{source}: work order cannot depend on itself")
     return sorted(set(errors))
 
