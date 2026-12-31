@@ -84,6 +84,25 @@ def validate_document(data, source="<input>"):
             if item["status"] == "PASSED":
                 if not SHA_RE.fullmatch(str(item.get("commit_sha", ""))) or not item.get("command") or not item.get("result"):
                     errors.append(f"{source}: PASSED evidence_requirements[{index}] requires commit_sha, command, and result")
+    # Strong acceptance language must be backed by matching PASSED evidence.
+    evidence = data["evidence_requirements"] if isinstance(data["evidence_requirements"], list) else []
+    valid_evidence = [item for item in evidence if isinstance(item, dict) and item.get("status") in {"PASSED", "PASSED_WITH_LIMITATIONS"} and SHA_RE.fullmatch(str(item.get("commit_sha", ""))) and item.get("command") and item.get("result")]
+    claim_rules = (
+        (re.compile(r"\bproduction[- ]ready\b", re.I), ("release", "security", "runtime", "host")),
+        (re.compile(r"\bhost[- ]verified\b|\bhost verified\b", re.I), ("host",)),
+        (re.compile(r"\bruntime[- ]verified\b|\bruntime verified\b", re.I), ("runtime",)),
+        (re.compile(r"\bsecurity[- ]verified\b|\bsecurity verified\b", re.I), ("security",)),
+        (re.compile(r"\bcertified\b", re.I), ("certification",)),
+    )
+    for criterion in data["acceptance_criteria"] if isinstance(data["acceptance_criteria"], list) else []:
+        if not isinstance(criterion, str):
+            continue
+        for pattern, required_kinds in claim_rules:
+            if pattern.search(criterion):
+                kinds = {str(item.get("kind", "")).lower() for item in valid_evidence}
+                if not all(any(required in kind for kind in kinds) for required in required_kinds):
+                    errors.append(f"{source}: unsupported acceptance claim lacks matching PASSED evidence: {criterion}")
+                break
     all_text = list(_strings(data))
     for text in all_text:
         if PLACEHOLDERS.search(text):
