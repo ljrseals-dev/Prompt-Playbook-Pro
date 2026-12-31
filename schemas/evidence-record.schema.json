@@ -41,12 +41,12 @@
     "limitations": {"type": "array", "items": {"type": "string", "minLength": 1}}
   },
   "allOf": [
-    {"if": {"properties": {"status": {"const": "PASSED"}}}, "then": {"required": ["commit_sha", "command", "exit_code", "result", "environment"]}},
-    {"if": {"properties": {"status": {"const": "PASSED_WITH_LIMITATIONS"}}}, "then": {"required": ["commit_sha", "command", "exit_code", "result", "environment", "limitations"]}},
-    {"if": {"properties": {"kind": {"const": "model_provenance"}}}, "then": {"required": ["source_uri", "upstream_revision", "artifact_sha256", "license_status"]}},
-    {"if": {"properties": {"kind": {"const": "licensing"}}}, "then": {"required": ["source_uri", "license_identifier", "decision"]}},
-    {"if": {"properties": {"kind": {"const": "performance_benchmark"}}}, "then": {"required": ["environment", "workload", "repetitions", "median", "raw_result_uri"]}},
-    {"if": {"properties": {"kind": {"const": "privacy_consent"}}}, "then": {"required": ["consent_basis", "retention_policy", "deletion_procedure"]}},
-    {"if": {"properties": {"kind": {"enum": ["failure_injection", "rollback_verification"]}}}, "then": {"required": ["test_case", "expected", "observed", "outcome"]}}
+    {"if": {"required": ["status"], "properties": {"status": {"const": "PASSED"}}}, "then": {"required": ["commit_sha", "command", "exit_code", "result", "environment"]}},
+    {"if": {"required": ["status"], "properties": {"status": {"const": "PASSED_WITH_LIMITATIONS"}}}, "then": {"required": ["commit_sha", "command", "exit_code", "result", "environment", "limitations"]}},
+    {"if": {"required": ["kind"], "properties": {"kind": {"const": "model_provenance"}}}, "then": {"required": ["source_uri", "upstream_revision", "artifact_sha256", "license_status"]}},
+    {"if": {"required": ["kind"], "properties": {"kind": {"const": "licensing"}}}, "then": {"required": ["source_uri", "license_identifier", "decision"]}},
+    {"if": {"required": ["kind"], "properties": {"kind": {"const": "performance_benchmark"}}}, "then": {"required": ["environment", "workload", "repetitions", "median", "raw_result_uri"]}},
+    {"if": {"required": ["kind"], "properties": {"kind": {"const": "privacy_consent"}}}, "then": {"required": ["consent_basis", "retention_policy", "deletion_procedure"]}},
+    {"if": {"required": ["kind"], "properties": {"kind": {"enum": ["failure_injection", "rollback_verification"]}}}, "then": {"required": ["test_case", "expected", "observed", "outcome"]}}
   ]
 }
