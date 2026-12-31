@@ -142,3 +142,12 @@ The new reusable validator slice is implemented and exact-head CI-verified, but 
 - Exact-head shared documentation QA [52885692764](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52885692764) — SUCCESS.
 - Exact-head push workflow [52885690492](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52885690492) had Python 3.13 SUCCESS; Python 3.12 remained queued at the time of this record. PR-triggered matrix is complete and green.
 - PR #11 remains draft/unmerged pending independent review. Local execution remains NOT RUN.
+
+
+### PR #4 StackAlign master work-order validator follow-up
+- Current PR #4 head: `b0432e1809c657d5ec78119cdf50bc73bcd7795b`; compare to main: 9 ahead / 28 behind.
+- Added a dependency-free document validator and 8 regression tests covering missing immutable baseline, target repository, branch convention, approval boundary, rollback, test commands and evidence requirements.
+- Initial run [52885873247](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52885873247) failed because the test fixture contained escaped Markdown delimiters. The fixture was corrected; the failure remains visible.
+- Final exact-head push QA [52885902837](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52885902837): SUCCESS, 8 tests.
+- Final exact-head PR QA [52885908772](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52885908772): SUCCESS; shared docs QA [52885908686](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52885908686): SUCCESS.
+- Independent review remains missing; PR #4 stays draft and unmerged.
