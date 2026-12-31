@@ -151,3 +151,13 @@ The new reusable validator slice is implemented and exact-head CI-verified, but 
 - Final exact-head push QA [52885902837](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52885902837): SUCCESS, 8 tests.
 - Final exact-head PR QA [52885908772](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52885908772): SUCCESS; shared docs QA [52885908686](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52885908686): SUCCESS.
 - Independent review remains missing; PR #4 stays draft and unmerged.
+
+
+### PR #11 typed evidence framework — final exact-head record
+- Final PR #11 head: `eed84b6c403ff7ce088c42c7d2c4156c1539da60`.
+- Added `schemas/evidence-record.schema.json`, `scripts/validate_evidence.py`, 16 evidence-validator tests, `docs/evidence-authoring.md`, and a deliberately `NOT RUN` example record.
+- Evidence types cover repository state, commit identity, CI execution, test/build results, runtime acceptance, security review, model provenance, licensing, performance, privacy/consent, failure injection and rollback verification.
+- Evidence validation enforces timezone-aware timestamps; immutable commit identity, exact command, zero exit and environment for passed records; CI workflow/run ID; model revision/artifact hash/license state; licensing source/decision; benchmark metric/unit/workload/repetitions/raw results; privacy consent/retention/deletion; and expected/observed failure and rollback outcomes.
+- Exact-head PR QA [52886212915](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52886212915): SUCCESS on Python 3.12 and 3.13. Each ran 36 tests; parsed both JSON schemas; work-order validator reported `PASSED`; evidence validator reported `PASSED`.
+- Exact-head shared documentation QA [52886212888](https://github.com/ljrseals-dev/Prompt-Playbook-Pro/actions/runs/52886212888): SUCCESS.
+- PR #11 remains draft/unmerged pending independent review. Local execution is NOT RUN. No model/hardware/runtime acceptance is claimed.
