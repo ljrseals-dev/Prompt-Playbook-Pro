@@ -5,6 +5,7 @@ on:
     paths:
       - "schemas/**"
       - "docs/work-order-schema-and-validator.md"
+      - "README.md"
       - "scripts/validate_work_orders.py"
       - "tests/test_work_order_validator.py"
       - "work-orders/**/*.work-order.json"
