@@ -35,6 +35,6 @@ A `PASSED` evidence item must include a full immutable commit SHA, exact command
 
 ## Security limits
 
-The validator rejects placeholders, malformed repository/branch/revision identifiers, missing rollback/test/evidence fields, unresolved dependencies, dependency cycles, contradictory execution permissions and unbounded destructive operations. Destructive permissions require an explicit operator-approval boundary.
+The validator rejects placeholders, malformed repository/branch/revision identifiers, missing rollback/test/evidence fields, unresolved dependencies, dependency cycles, contradictory execution permissions, unsupported high-confidence acceptance claims, and unbounded destructive operations. Destructive permissions require an explicit operator-approval boundary. High-confidence claims such as production readiness, host verification, runtime verification, security verification or certification require matching PASSED evidence records with a commit SHA, command and result.
 
 This is deterministic prompt/work-order QA, not a sandbox, authorization engine, source-code security scanner, or proof of runtime acceptance. Do not treat a passing document as permission to perform an operation.
