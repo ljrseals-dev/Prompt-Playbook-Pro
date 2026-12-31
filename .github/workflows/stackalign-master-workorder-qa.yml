@@ -4,11 +4,15 @@ on:
   pull_request:
     paths:
       - "work-orders/STACKALIGN-MASTER-COMPLETION-001.md"
+      - "scripts/validate_stackalign_master_workorder.py"
+      - "tests/test_stackalign_master_workorder.py"
       - ".github/workflows/stackalign-master-workorder-qa.yml"
   push:
     branches: ["stackalign/master-completion-work-orders"]
     paths:
       - "work-orders/STACKALIGN-MASTER-COMPLETION-001.md"
+      - "scripts/validate_stackalign_master_workorder.py"
+      - "tests/test_stackalign_master_workorder.py"
       - ".github/workflows/stackalign-master-workorder-qa.yml"
 
 permissions:
@@ -19,29 +23,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Validate StackAlign master work-order contract
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          p = Path("work-orders/STACKALIGN-MASTER-COMPLETION-001.md")
-          text = p.read_text(encoding="utf-8")
-          required = [
-              "# StackAlign — Master Autonomous Engineering Work Orders",
-              "## 1. Authority and trust",
-              "## 2. Platform contract",
-              "## 5. CI and test contract",
-              "## 6. PR and branch contract",
-              "## 7. Release gate",
-              "INSUFFICIENT_EVIDENCE",
-              "NOT RUN",
-          ]
-          missing = [item for item in required if item not in text]
-          if missing:
-              raise SystemExit("Missing required work-order contract text: " + ", ".join(missing))
-          if not text.endswith("\n"):
-              raise SystemExit("Work-order file must end with a newline")
-          print(f"Validated {p}: {len(text.splitlines())} lines; required sections and fail-closed statuses present")
-          PY
+      - name: Compile validator and tests
+        run: python -m py_compile scripts/validate_stackalign_master_workorder.py tests/test_stackalign_master_workorder.py
+      - name: Validate master work-order contract
+        run: python scripts/validate_stackalign_master_workorder.py
+      - name: Run work-order regression tests
+        run: python -m unittest discover -s tests -p "test_stackalign_master_workorder.py" -v
