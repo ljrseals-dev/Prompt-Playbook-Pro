@@ -11,11 +11,12 @@ SHA256 = re.compile(r"^[0-9a-fA-F]{64}$")
 REPO = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 STATUSES = {"PLANNED", "IMPLEMENTED", "WRITTEN — NOT COMPILED/RUN", "NOT RUN", "BLOCKED", "FAILED", "PASSED", "PASSED_WITH_LIMITATIONS", "INSUFFICIENT_EVIDENCE", "REVIEW_REQUIRED"}
 KINDS = {"repository_state", "commit_identity", "ci_execution", "test_result", "build_result", "runtime_acceptance", "security_review", "model_provenance", "licensing", "performance_benchmark", "privacy_consent", "failure_injection", "rollback_verification"}
-BASE = {"schema_version", "evidence_id", "kind", "status", "repository", "branch", "commit_sha", "timestamp", "command", "exit_code", "result", "environment", "artifact_sha256", "artifact_uri", "source_uri", "upstream_revision", "license_status", "license_identifier", "decision", "workload", "repetitions", "median", "raw_result_uri", "consent_basis", "retention_policy", "deletion_procedure", "test_case", "expected", "observed", "outcome", "reviewer", "reviewer_independent", "limitations"}
+BASE = {"schema_version", "evidence_id", "kind", "status", "repository", "branch", "commit_sha", "timestamp", "command", "exit_code", "result", "environment", "artifact_sha256", "artifact_uri", "source_uri", "upstream_revision", "license_status", "license_identifier", "decision", "workload", "repetitions", "median", "raw_result_uri", "metric", "unit", "workflow", "run_id", "consent_basis", "retention_policy", "deletion_procedure", "test_case", "expected", "observed", "outcome", "reviewer", "reviewer_independent", "limitations"}
 CONDITIONAL = {
     "model_provenance": ("source_uri", "upstream_revision", "artifact_sha256", "license_status"),
     "licensing": ("source_uri", "license_identifier", "decision"),
-    "performance_benchmark": ("environment", "workload", "repetitions", "median", "raw_result_uri"),
+    "performance_benchmark": ("environment", "workload", "metric", "unit", "repetitions", "median", "raw_result_uri"),
+    "ci_execution": ("workflow", "run_id"),
     "privacy_consent": ("consent_basis", "retention_policy", "deletion_procedure"),
     "failure_injection": ("test_case", "expected", "observed", "outcome"),
     "rollback_verification": ("test_case", "expected", "observed", "outcome"),
@@ -87,6 +88,10 @@ def validate_record(record, source="<record>"):
                 errors.append(f"{source}: model_provenance requires {key}")
         if record.get("artifact_sha256") and not SHA256.fullmatch(str(record["artifact_sha256"])):
             errors.append(f"{source}: artifact_sha256 must be 64 hexadecimal characters")
+    if record["kind"] == "ci_execution":
+        for key in CONDITIONAL["ci_execution"]:
+            if not isinstance(record.get(key), str) or not record[key].strip():
+                errors.append(f"{source}: ci_execution requires {key}")
     if record["kind"] == "licensing":
         for key in CONDITIONAL["licensing"]:
             if not record.get(key):
