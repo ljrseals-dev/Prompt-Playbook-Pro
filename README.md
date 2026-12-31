@@ -27,6 +27,9 @@ A browser-based tool that puts the book's ten disciplines into practice.
 
 The hearing playbook extends the Eval Suite, Changelog, Hygiene Checklist, Diagnostic and Patch Audit practices with model provenance, real inference, offline verification, privacy falsification and release evidence. It is a copy/adapt documentation resource; downstream projects do not acquire a runtime dependency on Prompt-Playbook-Pro.
 
+- [Versioned master work-order schema and validator](docs/work-order-schema-and-validator.md)
+- [Typed evidence record schema and authoring guide](docs/evidence-authoring.md)
+
 ## Usage
 
 Open `index.html` in any modern browser. No build step. No dependencies.

@@ -1,0 +1,52 @@
+name: Work-order schema and security QA
+
+on:
+  pull_request:
+    paths:
+      - "schemas/**"
+      - "docs/work-order-schema-and-validator.md"
+      - "docs/evidence-authoring.md"
+      - "evidence/records/**"
+      - "README.md"
+      - "scripts/validate_work_orders.py"
+      - "scripts/validate_evidence.py"
+      - "tests/test_work_order_validator.py"
+      - "tests/test_evidence_validator.py"
+      - "work-orders/**/*.work-order.json"
+      - ".github/workflows/work-order-schema-qa.yml"
+  push:
+    branches: ["main", "ppp/master-repository-completion-006"]
+    paths:
+      - "schemas/**"
+      - "scripts/validate_work_orders.py"
+      - "tests/test_work_order_validator.py"
+      - "work-orders/**/*.work-order.json"
+      - ".github/workflows/work-order-schema-qa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validator:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Parse versioned JSON schemas
+        run: python -m json.tool schemas/work-order.schema.json > /dev/null && python -m json.tool schemas/evidence-record.schema.json > /dev/null
+      - name: Compile validator and tests
+        run: python -m py_compile scripts/validate_work_orders.py scripts/validate_evidence.py tests/test_work_order_validator.py tests/test_evidence_validator.py
+      - name: Run deterministic adversarial tests
+        run: python -m unittest discover -s tests -p 'test_*validator.py' -v
+      - name: Validate versioned work orders
+        run: python scripts/validate_work_orders.py --root . --json
+      - name: Validate typed evidence records
+        run: python scripts/validate_evidence.py --root . --json
