@@ -53,6 +53,12 @@ class EvidenceValidatorTests(unittest.TestCase):
         d.update(source_uri="https://example.invalid/model", upstream_revision="a" * 40, artifact_sha256="b" * 64, license_status="REVIEW_REQUIRED")
         self.assertEqual(validate_record(d), [])
 
+    def test_ci_execution_requires_workflow_and_run_id(self):
+        d = record(); d["kind"] = "ci_execution"
+        self.assertTrue(any("workflow" in e for e in validate_record(d)))
+        d.update(workflow="unit-tests.yml", run_id="123456789")
+        self.assertEqual(validate_record(d), [])
+
     def test_licensing_requires_source_and_decision(self):
         d = record(); d["kind"] = "licensing"
         self.assertTrue(any("license_identifier" in e for e in validate_record(d)))
@@ -62,7 +68,7 @@ class EvidenceValidatorTests(unittest.TestCase):
     def test_performance_requires_reproducible_context(self):
         d = record(); d["kind"] = "performance_benchmark"
         self.assertTrue(any("raw_result_uri" in e for e in validate_record(d)))
-        d.update(environment="Ubuntu 24.04 Python 3.12", workload="fixture suite", repetitions=5, median=0.25, raw_result_uri="artifact://benchmark.json")
+        d.update(environment="Ubuntu 24.04 Python 3.12", workload="fixture suite", metric="wall-clock duration", unit="seconds", repetitions=5, median=0.25, raw_result_uri="artifact://benchmark.json")
         self.assertEqual(validate_record(d), [])
 
     def test_privacy_requires_consent_retention_and_deletion(self):
