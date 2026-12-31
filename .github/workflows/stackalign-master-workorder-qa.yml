@@ -1,0 +1,36 @@
+name: StackAlign master work-order QA
+
+on:
+  pull_request:
+    paths:
+      - "work-orders/STACKALIGN-MASTER-COMPLETION-001.md"
+      - "scripts/validate_stackalign_master_workorder.py"
+      - "tests/test_stackalign_master_workorder.py"
+      - ".github/workflows/stackalign-master-workorder-qa.yml"
+  push:
+    branches: ["stackalign/master-completion-work-orders"]
+    paths:
+      - "work-orders/STACKALIGN-MASTER-COMPLETION-001.md"
+      - "scripts/validate_stackalign_master_workorder.py"
+      - "tests/test_stackalign_master_workorder.py"
+      - ".github/workflows/stackalign-master-workorder-qa.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  work-order-structure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile validator and tests
+        run: python -m py_compile scripts/validate_stackalign_master_workorder.py tests/test_stackalign_master_workorder.py
+      - name: Validate master work-order contract
+        run: python scripts/validate_stackalign_master_workorder.py
+      - name: Run work-order regression tests
+        run: python -m unittest discover -s tests -p "test_stackalign_master_workorder.py" -v
