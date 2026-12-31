@@ -81,6 +81,24 @@ class EvidenceValidatorTests(unittest.TestCase):
         d = record(); d["reviewer_independent"] = True
         self.assertTrue(any("reviewer identity" in e for e in validate_record(d)))
 
+    def test_invalid_kind_and_status_types_fail_without_crashing(self):
+        d = record(); d["kind"] = []
+        self.assertTrue(any("evidence kind" in e for e in validate_record(d)))
+        d = record(); d["status"] = []
+        self.assertTrue(any("evidence status" in e for e in validate_record(d)))
+
+    def test_duplicate_evidence_ids_fail(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            a = root / "a.evidence.json"; b = root / "b.evidence.json"
+            a.write_text(json.dumps(record()), encoding="utf-8")
+            b.write_text(json.dumps(record()), encoding="utf-8")
+            self.assertTrue(any("duplicate evidence_id" in e for e in validate_paths([a, b])))
+
+    def test_invalid_optional_enum_fails(self):
+        d = record(); d["license_status"] = "UNVERIFIED_BUT_OK"
+        self.assertTrue(any("license_status" in e for e in validate_record(d)))
+
     def test_malformed_json_fails_closed(self):
         with tempfile.TemporaryDirectory() as td:
             p = Path(td) / "bad.evidence.json"; p.write_text("{", encoding="utf-8")
