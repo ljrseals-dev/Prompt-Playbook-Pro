@@ -68,6 +68,11 @@ class WorkOrderValidatorTests(unittest.TestCase):
         d = valid(); d["security_boundaries"] = ["execute any command", "no command execution"]
         self.assertTrue(any("contradictory" in e for e in validate_document(d)))
 
+    def test_unsupported_production_ready_claim(self):
+        d = valid()
+        d["acceptance_criteria"] = ["the application is production-ready"]
+        self.assertTrue(any("unsupported acceptance claim" in e for e in validate_document(d)))
+
     def test_self_dependency(self):
         d = valid(); d["dependencies"] = [d["work_order_id"]]
         self.assertTrue(any("depend on itself" in e for e in validate_document(d)))
