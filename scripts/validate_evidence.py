@@ -52,7 +52,7 @@ def validate_record(record, source="<record>"):
             errors.append(f"{source}: timestamp must include a timezone")
     except ValueError:
         errors.append(f"{source}: timestamp must be valid ISO-8601 date-time")
-    if record["status"] in {"PASSED", "PASSED_WITH_LIMITATIONS"}:
+    if isinstance(record["status"], str) and record["status"] in {"PASSED", "PASSED_WITH_LIMITATIONS"}:
         if not SHA.fullmatch(str(record.get("commit_sha", ""))):
             errors.append(f"{source}: passed evidence requires full immutable commit_sha")
         for key in ("command", "result", "environment"):
@@ -62,11 +62,11 @@ def validate_record(record, source="<record>"):
             errors.append(f"{source}: passed evidence requires exit_code 0")
     if "artifact_sha256" in record and not SHA256.fullmatch(str(record["artifact_sha256"])):
         errors.append(f"{source}: artifact_sha256 must be 64 hexadecimal characters")
-    if "license_status" in record and record["license_status"] not in {"VERIFIED", "REVIEW_REQUIRED", "REJECTED", "UNKNOWN"}:
+    if "license_status" in record and (not isinstance(record["license_status"], str) or record["license_status"] not in {"VERIFIED", "REVIEW_REQUIRED", "REJECTED", "UNKNOWN"}):
         errors.append(f"{source}: invalid license_status")
-    if "decision" in record and record["decision"] not in {"APPROVED", "REVIEW_REQUIRED", "REJECTED", "UNKNOWN"}:
+    if "decision" in record and (not isinstance(record["decision"], str) or record["decision"] not in {"APPROVED", "REVIEW_REQUIRED", "REJECTED", "UNKNOWN"}):
         errors.append(f"{source}: invalid licensing decision")
-    if "outcome" in record and record["outcome"] not in {"PASS", "FAIL", "INCONCLUSIVE"}:
+    if "outcome" in record and (not isinstance(record["outcome"], str) or record["outcome"] not in {"PASS", "FAIL", "INCONCLUSIVE"}):
         errors.append(f"{source}: invalid failure/rollback outcome")
     if "reviewer_independent" in record and not isinstance(record["reviewer_independent"], bool):
         errors.append(f"{source}: reviewer_independent must be boolean")
@@ -103,7 +103,7 @@ def validate_record(record, source="<record>"):
         for key in CONDITIONAL["privacy_consent"]:
             if not isinstance(record.get(key), str) or not record[key].strip():
                 errors.append(f"{source}: privacy_consent requires {key}")
-    if record["kind"] in {"failure_injection", "rollback_verification"}:
+    if isinstance(record["kind"], str) and record["kind"] in {"failure_injection", "rollback_verification"}:
         for key in CONDITIONAL[record["kind"]]:
             if not isinstance(record.get(key), str) or not record[key].strip():
                 errors.append(f"{source}: {record['kind']} requires {key}")
