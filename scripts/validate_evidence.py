@@ -38,9 +38,9 @@ def validate_record(record, source="<record>"):
         errors.append(f"{source}: schema_version must be '1.0'")
     if not isinstance(record["evidence_id"], str) or not re.fullmatch(r"EVD-[A-Z0-9-]{3,120}", record["evidence_id"]):
         errors.append(f"{source}: invalid evidence_id")
-    if record["kind"] not in KINDS:
+    if not isinstance(record["kind"], str) or record["kind"] not in KINDS:
         errors.append(f"{source}: invalid evidence kind")
-    if record["status"] not in STATUSES:
+    if not isinstance(record["status"], str) or record["status"] not in STATUSES:
         errors.append(f"{source}: invalid evidence status")
     if not isinstance(record["repository"], str) or not REPO.fullmatch(record["repository"]):
         errors.append(f"{source}: repository must use owner/name form")
@@ -60,6 +60,18 @@ def validate_record(record, source="<record>"):
                 errors.append(f"{source}: passed evidence requires non-empty {key}")
         if not isinstance(record.get("exit_code"), int) or isinstance(record.get("exit_code"), bool) or record["exit_code"] != 0:
             errors.append(f"{source}: passed evidence requires exit_code 0")
+    if "artifact_sha256" in record and not SHA256.fullmatch(str(record["artifact_sha256"])):
+        errors.append(f"{source}: artifact_sha256 must be 64 hexadecimal characters")
+    if "license_status" in record and record["license_status"] not in {"VERIFIED", "REVIEW_REQUIRED", "REJECTED", "UNKNOWN"}:
+        errors.append(f"{source}: invalid license_status")
+    if "decision" in record and record["decision"] not in {"APPROVED", "REVIEW_REQUIRED", "REJECTED", "UNKNOWN"}:
+        errors.append(f"{source}: invalid licensing decision")
+    if "outcome" in record and record["outcome"] not in {"PASS", "FAIL", "INCONCLUSIVE"}:
+        errors.append(f"{source}: invalid failure/rollback outcome")
+    if "reviewer_independent" in record and not isinstance(record["reviewer_independent"], bool):
+        errors.append(f"{source}: reviewer_independent must be boolean")
+    if "limitations" in record and (not isinstance(record["limitations"], list) or any(not isinstance(x, str) or not x.strip() for x in record["limitations"])):
+        errors.append(f"{source}: limitations must be an array of non-empty strings")
     if record["status"] == "PASSED_WITH_LIMITATIONS" and not record.get("limitations"):
         errors.append(f"{source}: PASSED_WITH_LIMITATIONS requires explicit limitations")
     if record["status"] == "FAILED":
@@ -102,6 +114,7 @@ def validate_record(record, source="<record>"):
 
 def validate_paths(paths):
     errors = []
+    seen_ids = set()
     for path in sorted((Path(p) for p in paths), key=lambda p: str(p)):
         try:
             data = json.loads(path.read_text(encoding="utf-8"))
@@ -109,6 +122,10 @@ def validate_paths(paths):
             errors.append(f"{path}: cannot safely parse UTF-8 JSON: {exc.__class__.__name__}")
             continue
         errors.extend(validate_record(data, str(path)))
+        if isinstance(data, dict) and isinstance(data.get("evidence_id"), str):
+            if data["evidence_id"] in seen_ids:
+                errors.append(f"{path}: duplicate evidence_id {data['evidence_id']}")
+            seen_ids.add(data["evidence_id"])
     return sorted(set(errors))
 
 
