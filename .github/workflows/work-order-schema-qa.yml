@@ -40,6 +40,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Parse versioned JSON schemas
+        run: python -m json.tool schemas/work-order.schema.json > /dev/null && python -m json.tool schemas/evidence-record.schema.json > /dev/null
       - name: Compile validator and tests
         run: python -m py_compile scripts/validate_work_orders.py scripts/validate_evidence.py tests/test_work_order_validator.py tests/test_evidence_validator.py
       - name: Run deterministic adversarial tests
